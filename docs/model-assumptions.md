@@ -60,8 +60,37 @@ remove the jump. Nothing from the prior run goes on screen as a forecast.
 - Fleet CO2 for 2025 from the model: Germany 101 g/km, France 95, Spain 107, Italy 114,
   Netherlands 57, Belgium 80, all reference-car WLTP values weighted by the observed mix.
 
+## EAFO cost calculator cross-check (run in Chrome, 1 Dec 2026)
+
+Segment C, Germany: VW ID.3 Pure Performance against VW Golf 1.5 TSI, set to 13,000 km a year,
+6 years, no subsidy, normal driving. The calculator gives BEV €42,880 and Golf €41,292 (ratio
+1.038). Its defaults (24,000 km, 4 years, a €9,000 subsidy from the old Umweltbonus) give 0.79,
+which is out of date.
+
+1. **Arithmetic:** with the calculator's own inputs, our `tco()` returns €42,880 and €41,292 to
+   the euro (unit test in `tests/unit/tco.test.ts`).
+2. **Inputs:** our model for the same case (Germany 2026, medium, private buyer with home
+   charging, grant switched off) gives a ratio of **1.020**, 1.8 points below the calculator, well
+   inside the 5-point tolerance. The differences that matter, swapped in one at a time:
+
+| Calculator input instead of ours                                                    | Ratio after | Change | Which is right?                                                                                |
+| ----------------------------------------------------------------------------------- | ----------- | ------ | ---------------------------------------------------------------------------------------------- |
+| (start: our model)                                                                  | 1.020       |        |                                                                                                |
+| No discounting (rate 0 instead of 5% real)                                          | 1.009       | −0.012 | Ours: money has a time value.                                                                  |
+| No dealer discount (0 instead of 7%)                                                | 1.015       | +0.006 | Ours: list prices are rarely paid.                                                             |
+| Prices €38,000 / €31,000 (ours €35,968 / €32,291 after VAT)                         | 1.074       | +0.059 | Theirs is the ID.3 at list; our medium BEV is a mix with MG4 and Megane. Plausible either way. |
+| Mileage 13,000 km                                                                   | 1.068       | −0.006 | Same.                                                                                          |
+| Energy: €0.63/kWh × 14 kWh vs our home-heavy mix at €0.36 with 19.6 kWh at the plug | 1.107       | +0.038 | Ours for home chargers; theirs is a public-charging price.                                     |
+| Maintenance €480 / €600 a year                                                      | 1.119       | +0.013 | Close.                                                                                         |
+| Insurance €960 both (ours 2.8% / 2.5% of price)                                     | 1.085       | −0.034 | Unclear; ours charges BEVs more.                                                               |
+| Road tax                                                                            | 1.083       | −0.002 | Same.                                                                                          |
+| Residual 28% for both (ours BEV 32%, ICE 38%)                                       | 1.038       | −0.044 | Ours: BEVs have weaker residuals today.                                                        |
+
+The two models agree on the answer (a C-segment BEV costs about the same as the Golf for a German
+private buyer without a grant) and the differences cancel out. The calculator assumes a public-
+charging electricity price and equal residuals; we assume a home-charging mix and a BEV
+residual gap.
+
 ## Still open
 
-- The EAFO cost calculator check (ID.3 against Golf, Germany) needs the calculator's numbers; its
-  page computes in the browser. Either Nico reads off one run, or it waits until Chrome is
-  connected.
+- Nothing from day 2. The EAFO cross-check is done (above).

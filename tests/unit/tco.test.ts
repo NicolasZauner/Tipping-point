@@ -95,3 +95,43 @@ describe("tco", () => {
     expect(() => tco({ ...ice, residualShare: 1.2 })).toThrow();
   });
 });
+
+// EAFO cost calculator, Segment C, Germany, read on 1 Dec 2026 in Chrome: ID.3 Pure Performance
+// against Golf 1.5 TSI, 13,000 km, 6 years, no subsidy, normal driving. The calculator doesn't
+// discount and has no dealer discount; with its own inputs our function must give its totals.
+describe("EAFO cost calculator cross-check", () => {
+  const six = (x: number) => Array(6).fill(x);
+  const common = {
+    dealerDiscount: 0,
+    registrationTax: 0,
+    grant: 0,
+    km: 13_000,
+    years: 6,
+    rate: 0,
+    company: null,
+  };
+  it("reproduces the calculator's totals to the euro on its inputs", () => {
+    const bev = tco({
+      ...common,
+      price: 38_000,
+      energyPerKm: six(0.14 * 0.63),
+      maintenancePerKm: 480 / 13_000,
+      insurancePerYear: 960,
+      annualTax: six(0),
+      residualShare: 10_640 / 38_000,
+      residualBase: 38_000,
+    });
+    const ice = tco({
+      ...common,
+      price: 31_000,
+      energyPerKm: six(0.06 * 1.9),
+      maintenancePerKm: 600 / 13_000,
+      insurancePerYear: 960,
+      annualTax: six(120),
+      residualShare: 8_680 / 31_000,
+      residualBase: 31_000,
+    });
+    expect(Math.round(bev.total)).toBe(42_880);
+    expect(Math.round(ice.total)).toBe(41_292);
+  });
+});
