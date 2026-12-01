@@ -51,7 +51,8 @@ export const SCENARIOS: ScenarioDef[] = [
   // S1 Bonus cliff: Germany, fitted on data to 2023, then the bonus ends on 17 Dec 2023.
   { id: "S1", markets: ["DE"], kind: "hindcast", diff: () => [] },
   // S2 Plan Auto+ kept to 2030: €4,000 for private BEV buyers under the €45,000 net price cap
-  // (small, medium and large classes; premium cars are mostly above the cap).
+  // (small, medium and large classes; premium cars are mostly above the cap). The bonus runs to
+  // the end of 2031 so 2030, the year we read, holds no rush before the deadline (Nico, 1 Dec).
   {
     id: "S2",
     markets: ["ES"],
@@ -63,7 +64,7 @@ export const SCENARIOS: ScenarioDef[] = [
             "grant-extra",
             4_000,
             { market: "ES", powertrain: "BEV", vehicleClass: c, buyerType: b },
-            [2027, 2030],
+            [2027, 2031],
           ),
         ),
       ),
@@ -182,8 +183,9 @@ export function goalSeek(
   return { status: "ok", value: mid, result: evaluate(mid), steps: maxSteps };
 }
 
-/** S2's question: what private BEV bonus (small to large classes, 2027-2030) gets Spain's BEV
- * share to `target` in `year`? Bisection on the grant-extra lever between €0 and its €15,000 cap. */
+/** S2's question: what private BEV bonus (small to large classes, from 2027) gets Spain's BEV
+ * share to `target` in `year`? The bonus runs a year past `year`, so the answer isn't inflated by
+ * buyers rushing before the deadline. Bisection on the grant-extra lever between €0 and its €15,000 cap. */
 export function seekSpainBonus(
   inp: Inputs,
   target: number,
@@ -197,7 +199,7 @@ export function seekSpainBonus(
           "grant-extra",
           eur,
           { market: "ES", powertrain: "BEV", vehicleClass: c, buyerType: b },
-          [2027, year],
+          [2027, year + 1],
         ),
       ),
     );

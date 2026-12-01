@@ -76,10 +76,10 @@ Flags, worst first:
 - **C1 Slow adjustment and noisy choice.** λ = 0.15 (prior 0.6) and choice noise τ = 0.064 (prior
   0.03). The data prefer a market that drifts slowly towards a fuzzy equilibrium. Scenario effects
   build up over years rather than appearing at once, and the 2025 rebound in Germany comes late.
-- **C2 Scenario deadlines show a rush.** Any grant that ends on an announced date now pulls
-  demand into its last year. S2 (Spanish bonus to 2030) therefore reads high in 2030 itself: the
-  goal seek for 20% in 2030 says €1,410, partly because 2030 contains buyers from 2031. Reading
-  2029, or running the bonus to 2031, avoids that. Your call which the app shows.
+- **C2 Scenario deadlines show a rush.** Any grant that ends on an announced date pulls demand
+  into its last year. S2 therefore runs the Spanish bonus to the end of 2031, so 2030, the year we
+  read, is clean (Nico, 1 Dec). Planners building their own grant scenarios in the app should do
+  the same; the app will say so next to the grant levers.
 - **C3 Parameters at their bounds.** PHEV novelty went to 1.0 and full-hybrid novelty to 0 (as
   before); the taste spread σ fell to 0.02 and the no-home-charger hurdle to almost zero. The
   appeal constants and market shifts do that work instead. Forecasts are fine; these parameters
@@ -99,6 +99,9 @@ Flags, worst first:
 
 ## Scenario results (calibrated, BEV share of new cars in 2030)
 
+Golden numbers approved by Nico on 1 Dec 2026 **without a thorough review**. Belgium and the
+Netherlands fit worst (C4) and need a proper review before their numbers are used.
+
 Before → after the pull-forward and the grant fixes.
 
 |                                                 | DE          | FR          | ES          | IT          | NL          | BE          |
@@ -111,8 +114,8 @@ Before → after the pull-forward and the grant fixes.
 | S6 Conflict persists (2026 fuel to 2030)        | 31.8 → 25.7 | 31.3 → 33.1 | 15.6 → 16.7 | 12.7 → 14.9 | 38.0 → 35.9 | 50.1 → 51.8 |
 
 S1 (Germany, hindcast from 2023): 2024 predicted 19.9% → 13.6% against 13.5% actual; 2025 21.4% →
-16.2% against 19.1%. Goal seek on S2: Spain reaches 20% BEV in 2030 with €1,410 and 25% with
-€3,810 (C2 applies); 15% needs no bonus. Driver chart for Germany 2030, largest swing first: BEV
+16.2% against 19.1%. Goal seek on S2: Spain reaches 20% BEV in 2030 with a €2,230 private bonus
+running to the end of 2031; 15% needs no bonus. Driver chart for Germany 2030, largest swing first: BEV
 price ±15% (36.8% to 14.6%), BEV residual value ±10 points (17.3% to 32.2%), a €3,000 BEV grant
 (24.1% to 33.2%), the company-car tax on BEVs (28.6% at zero, 19.6% doubled), fuel price ±25%
 (19.8% to 28.4%). Golden snapshot: `tests/golden/__snapshots__/scenarios.json`.
