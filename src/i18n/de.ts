@@ -316,7 +316,7 @@ export const de: Record<Key, string> = {
   "market.read1":
     "Die Prognose startet beim beobachteten Mix 2025 und bewegt sich auf den Mix zu, den Kosten und Adoptergruppen nahelegen, mit etwa 15 % der Lücke pro Jahr. So verhalten sich die Märkte laut Anpassung an 2019 bis 2025.",
   "market.read2":
-    "Angekündigte Förderenden ziehen Käufe vor: Das Jahr vor dem Ende steigt, das Jahr danach fällt ab. Mit Daten bis 2023 angepasst, schätzt das Modell den deutschen BEV-Anteil 2024 auf 14,0 % gegenüber 13,5 % tatsächlich.",
+    "Angekündigte Förderenden ziehen Käufe vor: Das Jahr vor dem Ende steigt, das Jahr danach fällt ab. Nur mit Daten bis 2023 angepasst, trifft das Modell den deutschen Einbruch 2024 auf einen halben Punkt genau.",
   "market.read3":
     "Ab 2035 dürfen nach geltendem Recht nur emissionsfreie Autos verkauft werden; der Sprung auf 100 % ist also Recht, keine Nachfrageprognose. Szenario S5 zeigt den Markt ohne die Regel.",
   "tco.title": "TCO-Labor",

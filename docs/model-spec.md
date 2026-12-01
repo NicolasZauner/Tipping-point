@@ -185,8 +185,9 @@ Parameters θ and their priors (mean, standard deviation):
 | No-home-charger hurdle                 | 0.08 (0.05)          | Non-negative                                                                        |
 | Adjustment speed λ                     | 0.6 (0.2)            | In (0, 1]                                                                           |
 | Pull-forward φ                         | 0.15 (0.10)          | In (0, 1); share of the next 12 months bought ahead when a grant ends completely    |
+| BEV preference β (charging)            | 0 (0.05)             | Times the centred log of public charging points per 1,000 cars (ACEA, end 2023)     |
 
-That's 21 parameters against 144 observations (6 markets × 8 years × 3 shares). The objective
+That's 22 parameters against 144 observations (6 markets × 8 years × 3 shares). The objective
 is penalised least squares:
 
 ```latex

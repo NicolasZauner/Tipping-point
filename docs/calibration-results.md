@@ -1,84 +1,86 @@
 # Calibration results (generated)
 
-Written by `scripts/calibration-report.ts` from `src/data/generated/calibration.json`. Method in docs/model-spec.md sections 6 and 7: penalised least squares on BEV, PHEV and full-hybrid shares 2019-2025 in six markets (126 points, observation sd 1 point), 20 parameters, Nelder–Mead from 8 seeded starts, 6000 evaluations each.
+Written by `scripts/calibration-report.ts` from `src/data/generated/calibration.json`. Method in docs/model-spec.md sections 6 and 7: penalised least squares on BEV, PHEV and full-hybrid shares 2019-2025 in six markets (126 points, observation sd 1 point), 20 parameters, Nelder–Mead from 8 seeded starts, 9000 evaluations each.
 
 ## Recovery test
 
-Shares simulated from known parameters plus 0.5-point noise, then fitted. Worst parameter miss: 0.72 prior sd (pass: under 2). Worst noise-free share miss: 0.6 points (pass: under 0.5). Worst fit against the noisy data: 1.22 points.
+Shares simulated from known parameters plus 0.5-point noise, then fitted. Worst parameter miss: 0.83 prior sd (pass: under 2). Worst noise-free share miss: 0.5 points (pass: under 0.5). Worst fit against the noisy data: 1.22 points.
 
-| Parameter          | Truth  | Recovered | Miss in prior sd |
-| ------------------ | ------ | --------- | ---------------- |
-| laggard threshold  | 0.800  | 0.742     | 0.72             |
-| gap 1              | 0.130  | 0.124     | 0.11             |
-| gap 2              | 0.090  | 0.092     | 0.05             |
-| gap 3              | 0.130  | 0.134     | 0.08             |
-| gap 4              | 0.200  | 0.208     | 0.15             |
-| market shift DE    | 0.050  | 0.053     | 0.03             |
-| market shift FR    | 0.000  | 0.005     | 0.05             |
-| market shift ES    | -0.120 | -0.121    | 0.01             |
-| market shift IT    | -0.100 | -0.100    | 0.00             |
-| market shift NL    | 0.120  | 0.125     | 0.05             |
-| market shift BE    | 0.020  | 0.029     | 0.09             |
-| taste spread σ     | 0.080  | 0.074     | 0.21             |
-| novelty PHEV       | 0.600  | 0.609     | 0.04             |
-| novelty FHEV       | 0.200  | 0.190     | 0.10             |
-| appeal BEV         | -0.120 | -0.065    | 0.55             |
-| appeal PHEV        | -0.050 | -0.013    | 0.37             |
-| appeal FHEV        | 0.040  | 0.049     | 0.09             |
-| choice noise τ     | 0.030  | 0.030     | 0.01             |
-| no-home hurdle     | 0.080  | 0.078     | 0.04             |
-| adjustment speed λ | 0.450  | 0.453     | 0.01             |
-| pull-forward φ     | 0.200  | 0.211     | 0.11             |
+| Parameter                               | Truth  | Recovered | Miss in prior sd |
+| --------------------------------------- | ------ | --------- | ---------------- |
+| laggard threshold                       | 0.800  | 0.734     | 0.83             |
+| gap 1                                   | 0.130  | 0.109     | 0.41             |
+| gap 2                                   | 0.090  | 0.103     | 0.26             |
+| gap 3                                   | 0.130  | 0.128     | 0.04             |
+| gap 4                                   | 0.200  | 0.204     | 0.07             |
+| market shift DE                         | 0.050  | 0.056     | 0.06             |
+| market shift FR                         | 0.000  | 0.008     | 0.08             |
+| market shift ES                         | -0.120 | -0.115    | 0.05             |
+| market shift IT                         | -0.100 | -0.095    | 0.05             |
+| market shift NL                         | 0.120  | 0.123     | 0.03             |
+| market shift BE                         | 0.020  | 0.029     | 0.09             |
+| taste spread σ                          | 0.080  | 0.074     | 0.20             |
+| novelty PHEV                            | 0.600  | 0.576     | 0.12             |
+| novelty FHEV                            | 0.200  | 0.192     | 0.08             |
+| appeal BEV                              | -0.120 | -0.050    | 0.70             |
+| appeal PHEV                             | -0.050 | -0.001    | 0.49             |
+| appeal FHEV                             | 0.040  | 0.052     | 0.12             |
+| choice noise τ                          | 0.030  | 0.030     | 0.01             |
+| no-home hurdle                          | 0.080  | 0.084     | 0.07             |
+| adjustment speed λ                      | 0.450  | 0.452     | 0.01             |
+| pull-forward φ                          | 0.200  | 0.212     | 0.12             |
+| BEV preference per log charging density | 0.040  | 0.042     | 0.04             |
 
 ## Fitted parameters
 
-Objective 1236.3; starts: seed 1 → 1236, seed 2 → 1238, seed 3 → 1260, seed 4 → 1288, seed 5 → 1690, seed 6 → 1249, seed 7 → 1244, seed 8 → 1258.
+Objective 1169.8; starts: seed 1 → 1170, seed 2 → 1170, seed 3 → 1170, seed 4 → 1170, seed 5 → 1170, seed 6 → 1170, seed 7 → 1170, seed 8 → 1171.
 
-| Parameter          | Prior | Fitted | Shift in prior sd |
-| ------------------ | ----- | ------ | ----------------- |
-| laggard threshold  | 0.800 | 0.729  | -0.9              |
-| gap 1              | 0.130 | 0.206  | 1.5               |
-| gap 2              | 0.090 | 0.053  | -0.7              |
-| gap 3              | 0.130 | 0.108  | -0.4              |
-| gap 4              | 0.200 | 0.178  | -0.4              |
-| market shift DE    | 0.000 | -0.060 | -0.6              |
-| market shift FR    | 0.000 | -0.039 | -0.4              |
-| market shift ES    | 0.000 | -0.130 | -1.3              |
-| market shift IT    | 0.000 | -0.136 | -1.4              |
-| market shift NL    | 0.000 | 0.017  | 0.2               |
-| market shift BE    | 0.000 | 0.206  | 2.1               |
-| taste spread σ     | 0.080 | 0.089  | 0.3               |
-| novelty PHEV       | 0.600 | 1.000  | 2.0               |
-| novelty FHEV       | 0.200 | 0.001  | -2.0              |
-| appeal BEV         | 0.000 | 0.006  | 0.1               |
-| appeal PHEV        | 0.000 | 0.152  | 1.5               |
-| appeal FHEV        | 0.000 | -0.047 | -0.5              |
-| choice noise τ     | 0.030 | 0.076  | 2.3               |
-| no-home hurdle     | 0.080 | 0.003  | -1.5              |
-| adjustment speed λ | 0.600 | 0.143  | -2.3              |
-| pull-forward φ     | 0.150 | 0.136  | -0.1              |
+| Parameter                               | Prior | Fitted | Shift in prior sd |
+| --------------------------------------- | ----- | ------ | ----------------- |
+| laggard threshold                       | 0.800 | 0.823  | 0.3               |
+| gap 1                                   | 0.130 | 0.125  | -0.1              |
+| gap 2                                   | 0.090 | 0.060  | -0.6              |
+| gap 3                                   | 0.130 | 0.103  | -0.5              |
+| gap 4                                   | 0.200 | 0.197  | -0.1              |
+| market shift DE                         | 0.000 | -0.026 | -0.3              |
+| market shift FR                         | 0.000 | 0.007  | 0.1               |
+| market shift ES                         | 0.000 | -0.089 | -0.9              |
+| market shift IT                         | 0.000 | -0.081 | -0.8              |
+| market shift NL                         | 0.000 | 0.012  | 0.1               |
+| market shift BE                         | 0.000 | 0.207  | 2.1               |
+| taste spread σ                          | 0.080 | 0.090  | 0.3               |
+| novelty PHEV                            | 0.600 | 1.000  | 2.0               |
+| novelty FHEV                            | 0.200 | 0.000  | -2.0              |
+| appeal BEV                              | 0.000 | -0.071 | -0.7              |
+| appeal PHEV                             | 0.000 | 0.090  | 0.9               |
+| appeal FHEV                             | 0.000 | -0.053 | -0.5              |
+| choice noise τ                          | 0.030 | 0.081  | 2.5               |
+| no-home hurdle                          | 0.080 | 0.000  | -1.6              |
+| adjustment speed λ                      | 0.600 | 0.147  | -2.3              |
+| pull-forward φ                          | 0.150 | 0.131  | -0.2              |
+| BEV preference per log charging density | 0.000 | 0.021  | 0.4               |
 
 ## In-sample fit, 2019-2025 (mean absolute error, points)
 
 | Market | MAE |
 | ------ | --- |
-| DE     | 1.8 |
-| FR     | 2.2 |
-| ES     | 0.9 |
-| IT     | 1.1 |
-| NL     | 3.3 |
-| BE     | 4.1 |
+| DE     | 1.9 |
+| FR     | 2.0 |
+| ES     | 1.1 |
+| IT     | 1.0 |
+| NL     | 2.9 |
+| BE     | 4.3 |
 
 BEV share, observed against fitted:
 
 | Market | 2019        | 2020        | 2021        | 2022        | 2023        | 2024        | 2025        |
 | ------ | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
-| DE     | 1.8 / 3.3   | 6.7 / 7.1   | 13.6 / 11.8 | 17.7 / 16.5 | 18.4 / 19.1 | 13.5 / 17.2 | 19.1 / 18.8 |
-| FR     | 1.9 / 4.6   | 6.7 / 7.8   | 9.8 / 11.2  | 13.3 / 14.6 | 16.8 / 15.7 | 16.9 / 18.0 | 20.0 / 20.2 |
-| ES     | 0.8 / 0.7   | 2.1 / 1.2   | 2.8 / 2.1   | 3.8 / 3.1   | 5.4 / 4.6   | 5.6 / 6.5   | 8.8 / 8.5   |
-| IT     | 0.6 / 1.1   | 2.4 / 2.2   | 4.6 / 3.4   | 3.7 / 3.8   | 4.2 / 4.6   | 4.2 / 5.5   | 6.2 / 6.3   |
-| NL     | 13.9 / 12.5 | 20.5 / 17.6 | 19.9 / 21.7 | 23.5 / 24.1 | 30.8 / 25.8 | 34.6 / 28.9 | 40.2 / 27.1 |
-| BE     | 1.6 / 5.7   | 3.5 / 10.4  | 5.9 / 15.1  | 10.3 / 19.4 | 19.6 / 23.6 | 28.5 / 28.5 | 34.7 / 32.3 |
+| DE     | 1.8 / 3.0   | 6.7 / 6.7   | 13.6 / 11.2 | 17.7 / 15.6 | 18.4 / 17.9 | 13.5 / 15.9 | 19.1 / 17.3 |
+| FR     | 1.9 / 4.5   | 6.7 / 7.7   | 9.8 / 11.0  | 13.3 / 14.3 | 16.8 / 15.4 | 16.9 / 17.6 | 20.0 / 19.8 |
+| ES     | 0.8 / 0.6   | 2.1 / 1.0   | 2.8 / 1.7   | 3.8 / 2.4   | 5.4 / 3.6   | 5.6 / 5.1   | 8.8 / 6.6   |
+| IT     | 0.6 / 1.0   | 2.4 / 1.8   | 4.6 / 2.8   | 3.7 / 3.2   | 4.2 / 3.8   | 4.2 / 4.6   | 6.2 / 5.2   |
+| NL     | 13.9 / 12.9 | 20.5 / 18.3 | 19.9 / 22.7 | 23.5 / 25.3 | 30.8 / 27.1 | 34.6 / 30.4 | 40.2 / 28.7 |
+| BE     | 1.6 / 5.7   | 3.5 / 10.4  | 5.9 / 15.1  | 10.3 / 19.5 | 19.6 / 23.8 | 28.5 / 28.7 | 34.7 / 32.6 |
 
 ## Rolling-origin backtest (origins 2021, 2022, 2023; one and two years ahead)
 
@@ -86,13 +88,13 @@ Mean absolute error in points. The model is refitted on data to each origin and 
 
 |      | Model | Last value | Trend |
 | ---- | ----- | ---------- | ----- |
-| All  | 2.5   | 3.4        | 3.5   |
-| BEV  | 3.6   | 4.8        | 3.4   |
-| PHEV | 2.8   | 2.7        | 4.8   |
-| FHEV | 1.2   | 2.6        | 2.4   |
-| DE   | 2.4   | 3.2        | 5.9   |
+| All  | 2.7   | 3.4        | 3.5   |
+| BEV  | 3.8   | 4.8        | 3.4   |
+| PHEV | 2.9   | 2.7        | 4.8   |
+| FHEV | 1.3   | 2.6        | 2.4   |
+| DE   | 2.6   | 3.2        | 5.9   |
 | FR   | 2.3   | 3.2        | 2.7   |
-| ES   | 1.7   | 2.2        | 1.9   |
+| ES   | 1.8   | 2.2        | 1.9   |
 | IT   | 1.4   | 1.3        | 2.6   |
-| NL   | 2.2   | 4.0        | 3.6   |
+| NL   | 2.4   | 4.0        | 3.6   |
 | BE   | 5.3   | 6.2        | 4.5   |

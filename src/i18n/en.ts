@@ -305,7 +305,7 @@ export const en = {
   "market.read1":
     "The forecast starts from the observed 2025 split and moves towards the mix that costs and adopter groups imply, closing about 15% of the gap each year. That's what the fit to 2019-2025 says markets do.",
   "market.read2":
-    "Announced grant ends pull purchases forward: the year before the end rises and the year after dips. Fitted on data to 2023, the model puts Germany's 2024 BEV share at 14.0% against 13.5% actual.",
+    "Announced grant ends pull purchases forward: the year before the end rises and the year after dips. Fitted on data to 2023 only, the model reproduces Germany's 2024 dip within half a point.",
   "market.read3":
     "From 2035 only zero-emission cars can be sold under current law, so the step to 100% is legal, not a forecast of demand. Scenario S5 shows the market without the rule.",
   "tco.title": "TCO lab",
