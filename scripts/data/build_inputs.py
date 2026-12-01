@@ -85,6 +85,26 @@ S = {
                   "url": "https://theicct.org/publication/real-world-phev-use-jun22/"},
     "eu_co2": {"title": "Regulation (EU) 2023/851 amending Regulation (EU) 2019/631 (CO2 standards for new cars and vans)",
                "publisher": "EUR-Lex", "url": "https://eur-lex.europa.eu/eli/reg/2023/851/oj"},
+    "anfac25": {"title": "2025 cierra con 1.148.650 ventas de turismos (nota de prensa completa, diciembre 2025)", "publisher": "ANFAC",
+                "url": "https://anfac.com/wp-content/uploads/2026/01/Nota-de-Prensa-Completa-Diciembre-2025-1.pdf"},
+    "unrae25": {"title": "Mercato Italia dicembre 2025 (comunicato stampa e infografica)", "publisher": "UNRAE",
+                "url": "https://unrae.it/files/01%20Comunicato%20Stampa%20UNRAE%20mercato%20Italia%20Dicembre%202025%20e%20infografica_6957f54f33d3b.pdf"},
+    "unrae_book25": {"title": "Book UNRAE 2025: analisi del mercato autoveicoli in Italia", "publisher": "UNRAE",
+                     "url": "https://www.unrae.it/files/Book_UNRAE_2025_69a1881ec0b09.pdf"},
+    "febiac25": {"title": "Communiqué de presse: immatriculations 2025", "publisher": "FEBIAC",
+                 "url": "https://www.febiac.be/sites/default/files/media/file/2026-01/Communiqu%C3%A9%20de%20presse%202025%20FR.pdf"},
+    "febiac_brands25": {"title": "Immatriculations de voitures neuves par marque, décembre 2025 (cumul)", "publisher": "FEBIAC",
+                        "url": "https://febiac.be/sites/default/files/media/file/2026-01/dec25-Car_Mpc_By_Brand_Pers.pdf"},
+    "pfa25": {"title": "Dossier de presse marché automobile décembre 2025 (gammes et carrosseries VP)", "publisher": "PFA, via FIEV",
+              "url": "https://www.fiev.fr/media/2026/01/Dossier-de-presse-PFA-12-2025.pdf"},
+    "aaa_brands25": {"title": "Ventes auto par marque en France en 2025 (table from AAA DATA)", "publisher": "Fiches-auto.fr, citing AAA DATA",
+                     "url": "https://www.fiches-auto.fr/articles-auto/nouveautes-automobiles/s-3992-ventes-auto-par-marque-en-france-en-2025-qui-monte-qui-decroche.php"},
+    "ja_fr25": {"title": "Les clients particuliers désertent le marché automobile français (20 Aug 2025)", "publisher": "Journal de l'Automobile",
+                "url": "https://journalauto.com/data-center/les-clients-particuliers-desertent-le-marche-automobile-francais/"},
+    "mic_nl": {"title": "Mobiliteit in Cijfers Auto's 2025-2026 (2024 registrations by owner and segment)", "publisher": "BOVAG and RAI Vereniging",
+               "url": "https://lavoie.nl/onewebmedia/MiC%20Auto%2010_10_25%20CLICK%20DEF.pdf"},
+    "rdw_brands": {"title": "Personenauto's op kenteken per merk naar registratiedatum (RDW open data)", "publisher": "AlleCijfers.nl, from RDW",
+                   "url": "https://allecijfers.nl/nieuws/autoregistraties-per-merk/"},
     "kba25": {"title": "Kfz-Zulassungen im Dezember 2025 - Jahresbilanz (KBA press release, republished)", "publisher": "Kraftfahrt-Bundesamt via kfz-auskunft.de",
               "url": "https://www.kfz-auskunft.de/news/32521.html"},
     "behg": {"title": "Brennstoffemissionshandelsgesetz (BEHG), §10 price path", "publisher": "Bundesministerium der Justiz",
@@ -416,6 +436,49 @@ _move = 0.29 - _cls["premium"]
 DE_CLASSMIX = (_cls["small"], _cls["medium"] - 0.4 * _move, _cls["large"] - 0.6 * _move, 0.29)
 CLASSMIX["DE"] = DE_CLASSMIX
 BUYERS["DE"] = (0.336, 0.444, 0.22)
+
+# The other five markets from national statistics (researched 1 Dec 2026), mapped to the four
+# classes the KBA way: A/B cars small; C/D cars, estates and small MPVs medium; all SUVs and large
+# MPVs large; E/F, luxury and sports cars premium. Then the premium override: premium brands
+# (src/model/classMapping.ts list) move into premium, taken 40/60 from medium and large.
+def premium_override(small, medium, large, premium, brand_share):
+    tot = small + medium + large + premium
+    small, medium, large, premium = (x / tot for x in (small, medium, large, premium))
+    move = max(0.0, brand_share - premium)
+    out = [round(x, 4) for x in (small, medium - 0.4 * move, large - 0.6 * move)]
+    return (*out, round(1 - sum(out), 4))
+
+# market: (private, company, tactical), confidence, sources, note
+BUYER_DATA = {
+    "FR": ((0.43, 0.37, 0.20), "medium", "ja_fr25",
+           "Private buyers 43% of registrations (Jan-Jul 2025, Journal de l'Automobile; 45% in Aug). Short-term rental plus demonstration cars made one sale in five in Aug 2025, used as the tactical share; companies and long-term lease are the rest."),
+    "ES": ((0.47, 0.294, 0.236), "medium", "anfac25",
+           "ANFAC 2025: particular 539,642 (47.0%), empresa 418,574 (36.4%), alquilador 190,434 (16.6%). Tactical = rental plus an assumed 7 points of self-registrations inside ANFAC's empresa channel (not reported separately)."),
+    "IT": ((0.538, 0.286, 0.176), "high", "unrae25",
+           "UNRAE 2025: privati 53.8%; noleggio lungo termine 22.7% plus società 5.9% = company; autoimmatricolazioni 11.8% plus noleggio breve termine 5.8% = tactical."),
+    "NL": ((0.339, 0.481, 0.18), "medium", "mic_nl",
+           "BOVAG/RAI, 2024 registrations (latest full split): particulier 22.1% plus private lease 11.7% = private; vehicle trade 11.8% plus rental 6.2% = tactical; lease companies, fleets and small business the rest."),
+    "BE": ((0.417, 0.503, 0.08), "medium", "febiac25",
+           "FEBIAC 2025: particuliers 173,004 (41.7%), professionnels 241,767 (58.3%). Professionnels split into company cars and an assumed 8 points of self-registrations and rental (not reported)."),
+}
+for _m, (_v, *_rest) in BUYER_DATA.items():
+    BUYERS[_m] = _v
+
+# market: (small, medium, large, premium before the override), premium-brand share, confidence, source, note
+CLASS_DATA = {
+    "FR": ((32.5, 12.9, 46.6, 8.0), 0.11, "low", "pfa25",
+           "PFA 2025 by range: économique et inférieure 56%, moyenne inférieure 23%, moyenne supérieure 13%, supérieure 8%; SUV and off-road bodies 52%. The range-by-body split isn't published, so SUVs are spread over ranges in Italy's 2025 pattern, scaled to 52%. Premium brands 10.9% (AAA DATA brand table; Audi, BMW, Mercedes, Porsche, Volvo, Lexus, Land Rover), rounded to 11%."),
+    "ES": ((20.8, 15.8, 61.8, 1.6), 0.148, "high", "anfac25",
+           "ANFAC 2025 segments: urbano 1.4 + utilitario 19.4 = small; compacto 12.5 + medio 3.0 + small MPV 0.3 = medium; SUV pequeño 19.1 + medio 37.4 + grande 4.7 + todoterreno 0.3 + large MPV 0.3 = large; grande 0.4 + premium 0.1 + deportivo 0.2 + SUV premium 0.9 = premium. Premium brands 14.8% (ANFAC brand table)."),
+    "IT": ((26.9, 10.7, 60.1, 2.5), 0.155, "medium", "unrae25",
+           "UNRAE 2025: saloons A 9.2 + B 17.7 = small; saloons C 4.8 + D 1.0, estates 2.8, MPVs 2.1 = medium; SUVs A to D 60.1 = large; high-end saloons 0.2, high-end SUVs 1.5, sports 0.8 = premium. Premium brands about 15.5%: Audi, BMW and Mercedes 12.8% (UNRAE Book 2025), smaller premium brands estimated at 2.7 points."),
+    "NL": ((21.6, 19.0, 52.9, 5.1), 0.22, "low", "mic_nl",
+           "BOVAG/RAI 2024 segments: A 8.1 + B 13.5 = small; C 11.0 + C MPV 0.3 + D 7.7 = medium; B, C and D SUV/CUV 52.9 = large; E, F, I and sports 5.1 = premium (commercial bodies 1.4 out of scope). Premium-brand share estimated at 22%: RDW first registrations put it near 26%, but those include used imports."),
+    "BE": ((18.0, 24.0, 30.0, 28.0), 0.32, "low", "febiac_brands25",
+           "Premium brands 32.0% of 2025 registrations (FEBIAC brand table: BMW 44,731, Mercedes 30,490, Audi 28,094, Volvo 16,394, Land Rover 4,872, Porsche 3,550, Polestar 2,901, Lexus 1,375). The split of the rest into small, medium and large is still an estimate: FEBIAC publishes no segment table."),
+}
+for _m, (_seg, _brand, *_rest) in CLASS_DATA.items():
+    CLASSMIX[_m] = premium_override(*_seg, _brand)
 # Share of ACEA's HEV that are mild hybrids (48 V), whose running costs are ICE-like. The model's
 # FHEV is a full hybrid; calibration compares FHEV + mild with ACEA HEV (model spec 6).
 MILD = {"DE": 0.65, "FR": 0.45, "ES": 0.45, "IT": 0.55, "NL": 0.35, "BE": 0.45}
@@ -453,9 +516,14 @@ for m in MARKETS:
             "private": (passport(priv, "share of registrations", "kba25", confidence="high", low=priv - 0.02, high=priv + 0.02,
                                  note="KBA 2025: 33.6% of new cars registered to private holders (includes private lease).")
                         if m == "DE" else
-                        assume(priv, "share of registrations", "Private owners and private lease. Not yet checked against national holder statistics (AAA, ANFAC, UNRAE, RAI/BOVAG, FEBIAC).", priv - 0.08, priv + 0.08)),
-            "company": assume(comp, "share of registrations", "Company cars and long-term business lease." + (" Germany: KBA's 66.1% commercial holders split into company cars and tactical registrations." if m == "DE" else ""), comp - 0.08, comp + 0.08),
-            "tactical": assume(tact, "share of registrations", "Dealer and manufacturer self-registrations and short-term rental; follow the market's average mix.", tact - 0.07, tact + 0.07),
+                        passport(priv, "share of registrations", BUYER_DATA[m][2], confidence=BUYER_DATA[m][1], low=priv - 0.03, high=priv + 0.03,
+                                 note=BUYER_DATA[m][3])),
+            "company": (assume(comp, "share of registrations", "Company cars and long-term business lease. Germany: KBA's 66.1% commercial holders split into company cars and tactical registrations.", comp - 0.08, comp + 0.08)
+                        if m == "DE" else
+                        passport(comp, "share of registrations", BUYER_DATA[m][2], method="derived", confidence="medium", low=comp - 0.05, high=comp + 0.05, note=BUYER_DATA[m][3], frm=[f"{BUYER_DATA[m][2]}.channels"])),
+            "tactical": (assume(tact, "share of registrations", "Dealer and manufacturer self-registrations and short-term rental; follow the market's average mix.", tact - 0.07, tact + 0.07)
+                         if m == "DE" else
+                         passport(tact, "share of registrations", BUYER_DATA[m][2], method="derived", confidence="medium", low=max(0, tact - 0.05), high=tact + 0.05, note=BUYER_DATA[m][3], frm=[f"{BUYER_DATA[m][2]}.channels"])),
         },
         "homeChargingShare": passport(home, "share of private buyers", "eafo23", method="derived", confidence="medium",
                                       frm=[f"eafo2023.{m}.parking-possibilities"], low=max(0, home - 0.1), high=min(1, home + 0.1),
@@ -465,7 +533,10 @@ for m in MARKETS:
                                   note="KBA 2025 segment shares through the app's KBA default mapping, then the premium override with premium brands at 29% of registrations (assumption).")
                       for c, v in zip(CLASSES, (small, medium, large, premium))}
                      if m == "DE" else
-                     {c: assume(v, "share of registrations", "Estimate from memory of national segment statistics, premium brands counted as premium (scope D14). Replace with a confirmed segment-mapper result.", max(0, v - 0.06), v + 0.06)
+                     {c: passport(v, "share of in-scope registrations", CLASS_DATA[m][3], method="derived", confidence=CLASS_DATA[m][2],
+                                  low=max(0, v - (0.03 if CLASS_DATA[m][2] != "low" else 0.06)), high=v + (0.03 if CLASS_DATA[m][2] != "low" else 0.06),
+                                  note=CLASS_DATA[m][4] + " Mapped the KBA way, then premium brands moved into premium (taken 40/60 from medium and large).",
+                                  frm=[f"{CLASS_DATA[m][3]}.segments", "classMapping.kba", "classMapping.premiumBrands"])
                       for c, v in zip(CLASSES, (small, medium, large, premium))}),
         "mildShareOfHev": assume(MILD[m], "share of ACEA HEV registrations", "Mild hybrids among ACEA's hybrid figure. They count as ICE in the model (their TCO is ICE-like); calibration compares FHEV + mild with ACEA HEV. Higher where German and Stellantis 48 V systems dominate, lower where Toyota and Renault full hybrids do.", MILD[m] - 0.15, MILD[m] + 0.15),
         "privateMileage": passport(km["Mean"], "km per year", "eafo23", method="derived", confidence="medium", frm=[f"eafo2023.{m}.km-per-year-all"],
@@ -615,8 +686,8 @@ grants = [
     grant("DE", "2023-01-01", "2023-08-31", 4500, 0, 77350, "de_bmwk_2022", "Company buyers, 2023 upper tier, until 31 August 2023.", buyer="company", floor=47600),
     grant("DE", "2026-01-01", "2029-12-31", 3600, 1900, None, "de_grant26", "Income-tested: €3,000 BEV / €1,500 PHEV base, up to €6,000 with low income and children, household taxable income under €80,000. Amount shown is the expected value per eligible buyer; about 55% of private new-car buyers qualify (doubt D4).", confidence="medium", reach=0.55),
     grant("FR", "2018-01-01", "2020-05-31", 6000, 0, None, "fr_bonus", "Bonus écologique for BEVs (PHEV €1,000 in 2018 only, ignored).", end_notice="successor"),
-    grant("FR", "2020-06-01", "2021-06-30", 7000, 2000, 54000, "fr_bonus", "Recovery-plan bonus; PHEV with range ≥ 50 km and price under €50,000."),
-    grant("FR", "2021-07-01", "2022-12-31", 6000, 1000, 56400, "fr_bonus", "PHEV €1,000 until 30 June 2022."),
+    grant("FR", "2020-06-01", "2021-06-30", 7000, 2000, 54000, "fr_bonus", "Recovery-plan bonus; PHEV with range ≥ 50 km and price under €50,000. The cut to €6,000 from 1 July 2021 was set by decree 2020-1526, published 7 Dec 2020 (L'argus, 8 Dec 2020)."),
+    grant("FR", "2021-07-01", "2022-12-31", 6000, 1000, 56400, "fr_bonus", "PHEV €1,000 until 30 June 2022. The 2023 scheme (€5,000, €7,000 for the lower-income half of households) was announced by the President at the Paris motor show on 17 Oct 2022; for low-income buyers it was a rise, so the cut applies to about half of buyers (doubt D14)."),
     grant("FR", "2023-01-01", "2024-02-13", 5000, 0, 47000, "fr_bonus", "€7,000 for low-income households; price cap €47,000 gross. Cut by a decree published on 13 February 2024, in force the next day.", end_notice="surprise"),
     grant("FR", "2024-02-14", "2024-12-01", 4000, 0, 47000, "fr_bonus", "Environmental score required; €7,000 for low incomes. Cut by a decree published on 1 December 2024, in force the next day.", end_notice="surprise"),
     grant("FR", "2024-12-02", "2025-06-30", 2000, 0, 47000, "acea_tax", "€2,000 / €3,000 / €4,000 by household income; €2,000 for most buyers.", end_notice="successor"),
@@ -633,7 +704,7 @@ grants = [
     grant("NL", "2020-07-01", "2020-12-31", 4000, 0, 54450, "nl_sepp", "SEPP for private buyers, list price €12,000-45,000.", end_notice="successor"),
     grant("NL", "2021-01-01", "2021-12-31", 4000, 0, 54450, "nl_sepp", "SEPP; budget ran out in summer.", end_notice="budget"),
     grant("NL", "2022-01-01", "2022-12-31", 3350, 0, 54450, "nl_sepp", "SEPP for private buyers, €3,350; the year's budget was used up early.", end_notice="budget"),
-    grant("NL", "2023-01-01", "2024-12-31", 2950, 0, 54450, "nl_sepp", "SEPP; ended after 2024."),
+    grant("NL", "2023-01-01", "2024-12-31", 2950, 0, 54450, "nl_sepp", "SEPP; ended after 2024. The end for new cars was in the coalition agreement of 16 May 2024, after the April 2024 spring memorandum had cut it for used cars."),
     grant("BE", "2024-01-01", "2024-11-22", 5000, 0, 40000, "be_vlaio", "Flanders zero-emission premium for natural persons, gross price ≤ €40,000. The planned 2025-2026 extension was dropped in February 2024, and the last purchase date was brought forward from 31 December to 22 November 2024, announced days ahead (corrected 1 Dec 2026: the workbook had a €4,000 premium for 2025).", end_notice="surprise"),
 ]
 

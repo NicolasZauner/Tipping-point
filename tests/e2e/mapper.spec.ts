@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 
-const url = pathToFileURL(resolve("dist/index.html")).href;
+const url = pathToFileURL(resolve("dist/index.html")).href + "#/mapper";
 const fake = resolve("tests/e2e/fake-claude.js");
 
 test("without AI, the default KBA mapping fills in, reconciles and can be confirmed", async ({

@@ -1,11 +1,33 @@
 /// <reference lib="webworker" />
-import type { SpikeRequest } from "./protocol";
+import { loadInputs } from "../data/inputs";
+import { forecast } from "../model/forecast";
+import type { ForecastReply, ForecastRequest, SpikeRequest } from "./protocol";
 import { runSpike } from "./spike";
 
-// Entry point for heavy model runs (Monte Carlo, calibration). P1 only answers the spike.
-self.onmessage = (event: MessageEvent<SpikeRequest>) => {
+// Entry point for heavy model runs: the P1 spike and whole-scenario forecasts.
+self.onmessage = (event: MessageEvent<SpikeRequest | ForecastRequest>) => {
   const req = event.data;
   if (req?.kind === "spike") {
     self.postMessage(runSpike(req, "worker", () => performance.now()));
+  } else if (req?.kind === "forecast") {
+    const t0 = performance.now();
+    let reply: ForecastReply;
+    try {
+      reply = {
+        kind: "forecast",
+        id: req.id,
+        ok: true,
+        forecast: forecast(loadInputs(), req.scenario),
+        millis: performance.now() - t0,
+      };
+    } catch (e) {
+      reply = {
+        kind: "forecast",
+        id: req.id,
+        ok: false,
+        error: e instanceof Error ? e.message : String(e),
+      };
+    }
+    self.postMessage(reply);
   }
 };

@@ -1,0 +1,59 @@
+import { describe, expect, it } from "vitest";
+import { loadInputs } from "../../src/data/inputs";
+import { MARKETS, POWERTRAINS } from "../../src/domain/types";
+import { forecast, marketForecast, scenarioDiff } from "../../src/model/forecast";
+import { observedShares } from "../../src/model/market";
+
+const inp = loadInputs();
+const base = forecast(inp, "base");
+
+describe("forecast facade", () => {
+  it("covers 2018 to 2040 in every market, history observed to 2025", () => {
+    for (const m of MARKETS) {
+      const f = base.markets[m];
+      expect(f.years.map((y) => y.year)).toEqual(Array.from({ length: 23 }, (_, i) => 2018 + i));
+      expect(f.years.filter((y) => y.observed).map((y) => y.year)).toEqual([
+        2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025,
+      ]);
+      expect(f.stock.length).toBe(23);
+    }
+  });
+  it("shows observed shares as ACEA reports them (mild hybrids as ICE) and keeps every split at 1", () => {
+    const de = base.markets.DE;
+    expect(de.years[2]?.shares).toEqual(observedShares(inp, "DE", 2020));
+    for (const m of MARKETS)
+      for (const y of base.markets[m].years) {
+        expect(POWERTRAINS.reduce((a, k) => a + y.shares[k], 0)).toBeCloseTo(1, 9);
+        expect(POWERTRAINS.reduce((a, k) => a + y.volumes[k], 0)).toBeCloseTo(y.total, 3);
+      }
+  });
+  it("starts the forecast from the observed 2025 split", () => {
+    for (const m of MARKETS) {
+      const y25 = base.markets[m].years.find((y) => y.year === 2025);
+      for (const k of POWERTRAINS)
+        expect(y25?.shares[k]).toBeCloseTo(observedShares(inp, m, 2025)[k], 6);
+    }
+  });
+  it("calls parity only once the BEV stays at or below the petrol car", () => {
+    for (const m of MARKETS) {
+      const f = base.markets[m];
+      for (const b of ["private-home", "private-no-home", "company"] as const) {
+        const p = f.parityYear[b];
+        if (p === null) continue;
+        expect(f.bevRatio[b].filter((r) => r.year >= p).every((r) => r.ratio <= 1)).toBe(true);
+      }
+    }
+  });
+  it("leaves markets outside a one-market scenario at the base", () => {
+    const s2 = forecast(inp, "S2");
+    expect(s2.markets.DE.years).toEqual(base.markets.DE.years);
+    expect(s2.markets.ES.years.find((y) => y.year === 2030)?.shares.BEV).toBeGreaterThan(
+      base.markets.ES.years.find((y) => y.year === 2030)?.shares.BEV ?? 1,
+    );
+  });
+  it("is deterministic", () => {
+    expect(marketForecast(inp, "IT", scenarioDiff(inp, "S6"))).toEqual(
+      marketForecast(inp, "IT", scenarioDiff(inp, "S6")),
+    );
+  });
+});

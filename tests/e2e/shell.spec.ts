@@ -14,7 +14,9 @@ test("shell loads offline with no errors and no sideways scroll", async ({ page 
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.goto(url);
   await expect(page).toHaveTitle("Tipping Point");
-  await expect(page.getByRole("heading", { level: 1, name: "Segment mapper" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Six markets at a glance" }),
+  ).toBeVisible();
   await page.locator("#nav-checks").click();
   // Outside a Claude viewer, live AI must report itself absent, not hang.
   await expect(page.getByText("Not here").first()).toBeVisible();

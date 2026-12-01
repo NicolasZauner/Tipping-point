@@ -6039,49 +6039,55 @@
    },
    "buyerMix": {
     "private": {
-     "value": 0.38,
+     "value": 0.43,
      "unit": "share of registrations",
-     "method": "assumption",
+     "method": "data",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "Les clients particuliers désertent le marché automobile français (20 Aug 2025)",
+      "publisher": "Journal de l'Automobile",
+      "url": "https://journalauto.com/data-center/les-clients-particuliers-desertent-le-marche-automobile-francais/"
      },
      "retrieved": "2026-12-01",
-     "confidence": "low",
-     "low": 0.3,
+     "confidence": "medium",
+     "low": 0.4,
      "high": 0.46,
-     "note": "Private owners and private lease. Not yet checked against national holder statistics (AAA, ANFAC, UNRAE, RAI/BOVAG, FEBIAC)."
+     "note": "Private buyers 43% of registrations (Jan-Jul 2025, Journal de l'Automobile; 45% in Aug). Short-term rental plus demonstration cars made one sale in five in Aug 2025, used as the tactical share; companies and long-term lease are the rest."
     },
     "company": {
-     "value": 0.4,
+     "value": 0.37,
      "unit": "share of registrations",
-     "method": "assumption",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "Les clients particuliers désertent le marché automobile français (20 Aug 2025)",
+      "publisher": "Journal de l'Automobile",
+      "url": "https://journalauto.com/data-center/les-clients-particuliers-desertent-le-marche-automobile-francais/"
      },
      "retrieved": "2026-12-01",
-     "confidence": "low",
+     "confidence": "medium",
      "low": 0.32,
-     "high": 0.48,
-     "note": "Company cars and long-term business lease."
+     "high": 0.42,
+     "from": [
+      "ja_fr25.channels"
+     ],
+     "note": "Private buyers 43% of registrations (Jan-Jul 2025, Journal de l'Automobile; 45% in Aug). Short-term rental plus demonstration cars made one sale in five in Aug 2025, used as the tactical share; companies and long-term lease are the rest."
     },
     "tactical": {
-     "value": 0.22,
+     "value": 0.2,
      "unit": "share of registrations",
-     "method": "assumption",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "Les clients particuliers désertent le marché automobile français (20 Aug 2025)",
+      "publisher": "Journal de l'Automobile",
+      "url": "https://journalauto.com/data-center/les-clients-particuliers-desertent-le-marche-automobile-francais/"
      },
      "retrieved": "2026-12-01",
-     "confidence": "low",
+     "confidence": "medium",
      "low": 0.15,
-     "high": 0.29,
-     "note": "Dealer and manufacturer self-registrations and short-term rental; follow the market's average mix."
+     "high": 0.25,
+     "from": [
+      "ja_fr25.channels"
+     ],
+     "note": "Private buyers 43% of registrations (Jan-Jul 2025, Journal de l'Automobile; 45% in Aug). Short-term rental plus demonstration cars made one sale in five in Aug 2025, used as the tactical share; companies and long-term lease are the rest."
     }
    },
    "homeChargingShare": {
@@ -6104,64 +6110,84 @@
    },
    "classMix": {
     "small": {
-     "value": 0.33,
-     "unit": "share of registrations",
-     "method": "assumption",
+     "value": 0.325,
+     "unit": "share of in-scope registrations",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "Dossier de presse marché automobile décembre 2025 (gammes et carrosseries VP)",
+      "publisher": "PFA, via FIEV",
+      "url": "https://www.fiev.fr/media/2026/01/Dossier-de-presse-PFA-12-2025.pdf"
      },
      "retrieved": "2026-12-01",
      "confidence": "low",
-     "low": 0.27,
-     "high": 0.39,
-     "note": "Estimate from memory of national segment statistics, premium brands counted as premium (scope D14). Replace with a confirmed segment-mapper result."
+     "low": 0.265,
+     "high": 0.385,
+     "from": [
+      "pfa25.segments",
+      "classMapping.kba",
+      "classMapping.premiumBrands"
+     ],
+     "note": "PFA 2025 by range: économique et inférieure 56%, moyenne inférieure 23%, moyenne supérieure 13%, supérieure 8%; SUV and off-road bodies 52%. The range-by-body split isn't published, so SUVs are spread over ranges in Italy's 2025 pattern, scaled to 52%. Premium brands 10.9% (AAA DATA brand table; Audi, BMW, Mercedes, Porsche, Volvo, Lexus, Land Rover), rounded to 11%. Mapped the KBA way, then premium brands moved into premium (taken 40/60 from medium and large)."
     },
     "medium": {
-     "value": 0.22,
-     "unit": "share of registrations",
-     "method": "assumption",
+     "value": 0.117,
+     "unit": "share of in-scope registrations",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "Dossier de presse marché automobile décembre 2025 (gammes et carrosseries VP)",
+      "publisher": "PFA, via FIEV",
+      "url": "https://www.fiev.fr/media/2026/01/Dossier-de-presse-PFA-12-2025.pdf"
      },
      "retrieved": "2026-12-01",
      "confidence": "low",
-     "low": 0.16,
-     "high": 0.28,
-     "note": "Estimate from memory of national segment statistics, premium brands counted as premium (scope D14). Replace with a confirmed segment-mapper result."
+     "low": 0.057,
+     "high": 0.177,
+     "from": [
+      "pfa25.segments",
+      "classMapping.kba",
+      "classMapping.premiumBrands"
+     ],
+     "note": "PFA 2025 by range: économique et inférieure 56%, moyenne inférieure 23%, moyenne supérieure 13%, supérieure 8%; SUV and off-road bodies 52%. The range-by-body split isn't published, so SUVs are spread over ranges in Italy's 2025 pattern, scaled to 52%. Premium brands 10.9% (AAA DATA brand table; Audi, BMW, Mercedes, Porsche, Volvo, Lexus, Land Rover), rounded to 11%. Mapped the KBA way, then premium brands moved into premium (taken 40/60 from medium and large)."
     },
     "large": {
-     "value": 0.35,
-     "unit": "share of registrations",
-     "method": "assumption",
+     "value": 0.448,
+     "unit": "share of in-scope registrations",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "Dossier de presse marché automobile décembre 2025 (gammes et carrosseries VP)",
+      "publisher": "PFA, via FIEV",
+      "url": "https://www.fiev.fr/media/2026/01/Dossier-de-presse-PFA-12-2025.pdf"
      },
      "retrieved": "2026-12-01",
      "confidence": "low",
-     "low": 0.29,
-     "high": 0.41,
-     "note": "Estimate from memory of national segment statistics, premium brands counted as premium (scope D14). Replace with a confirmed segment-mapper result."
+     "low": 0.388,
+     "high": 0.508,
+     "from": [
+      "pfa25.segments",
+      "classMapping.kba",
+      "classMapping.premiumBrands"
+     ],
+     "note": "PFA 2025 by range: économique et inférieure 56%, moyenne inférieure 23%, moyenne supérieure 13%, supérieure 8%; SUV and off-road bodies 52%. The range-by-body split isn't published, so SUVs are spread over ranges in Italy's 2025 pattern, scaled to 52%. Premium brands 10.9% (AAA DATA brand table; Audi, BMW, Mercedes, Porsche, Volvo, Lexus, Land Rover), rounded to 11%. Mapped the KBA way, then premium brands moved into premium (taken 40/60 from medium and large)."
     },
     "premium": {
-     "value": 0.1,
-     "unit": "share of registrations",
-     "method": "assumption",
+     "value": 0.11,
+     "unit": "share of in-scope registrations",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "Dossier de presse marché automobile décembre 2025 (gammes et carrosseries VP)",
+      "publisher": "PFA, via FIEV",
+      "url": "https://www.fiev.fr/media/2026/01/Dossier-de-presse-PFA-12-2025.pdf"
      },
      "retrieved": "2026-12-01",
      "confidence": "low",
-     "low": 0.04,
-     "high": 0.16,
-     "note": "Estimate from memory of national segment statistics, premium brands counted as premium (scope D14). Replace with a confirmed segment-mapper result."
+     "low": 0.05,
+     "high": 0.17,
+     "from": [
+      "pfa25.segments",
+      "classMapping.kba",
+      "classMapping.premiumBrands"
+     ],
+     "note": "PFA 2025 by range: économique et inférieure 56%, moyenne inférieure 23%, moyenne supérieure 13%, supérieure 8%; SUV and off-road bodies 52%. The range-by-body split isn't published, so SUVs are spread over ranges in Italy's 2025 pattern, scaled to 52%. Premium brands 10.9% (AAA DATA brand table; Audi, BMW, Mercedes, Porsche, Volvo, Lexus, Land Rover), rounded to 11%. Mapped the KBA way, then premium brands moved into premium (taken 40/60 from medium and large)."
     }
    },
    "mildShareOfHev": {
@@ -6355,49 +6381,55 @@
    },
    "buyerMix": {
     "private": {
-     "value": 0.45,
+     "value": 0.47,
      "unit": "share of registrations",
-     "method": "assumption",
+     "method": "data",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "2025 cierra con 1.148.650 ventas de turismos (nota de prensa completa, diciembre 2025)",
+      "publisher": "ANFAC",
+      "url": "https://anfac.com/wp-content/uploads/2026/01/Nota-de-Prensa-Completa-Diciembre-2025-1.pdf"
      },
      "retrieved": "2026-12-01",
-     "confidence": "low",
-     "low": 0.37,
-     "high": 0.53,
-     "note": "Private owners and private lease. Not yet checked against national holder statistics (AAA, ANFAC, UNRAE, RAI/BOVAG, FEBIAC)."
+     "confidence": "medium",
+     "low": 0.44,
+     "high": 0.5,
+     "note": "ANFAC 2025: particular 539,642 (47.0%), empresa 418,574 (36.4%), alquilador 190,434 (16.6%). Tactical = rental plus an assumed 7 points of self-registrations inside ANFAC's empresa channel (not reported separately)."
     },
     "company": {
-     "value": 0.25,
+     "value": 0.294,
      "unit": "share of registrations",
-     "method": "assumption",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "2025 cierra con 1.148.650 ventas de turismos (nota de prensa completa, diciembre 2025)",
+      "publisher": "ANFAC",
+      "url": "https://anfac.com/wp-content/uploads/2026/01/Nota-de-Prensa-Completa-Diciembre-2025-1.pdf"
      },
      "retrieved": "2026-12-01",
-     "confidence": "low",
-     "low": 0.17,
-     "high": 0.33,
-     "note": "Company cars and long-term business lease."
+     "confidence": "medium",
+     "low": 0.244,
+     "high": 0.344,
+     "from": [
+      "anfac25.channels"
+     ],
+     "note": "ANFAC 2025: particular 539,642 (47.0%), empresa 418,574 (36.4%), alquilador 190,434 (16.6%). Tactical = rental plus an assumed 7 points of self-registrations inside ANFAC's empresa channel (not reported separately)."
     },
     "tactical": {
-     "value": 0.3,
+     "value": 0.236,
      "unit": "share of registrations",
-     "method": "assumption",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "2025 cierra con 1.148.650 ventas de turismos (nota de prensa completa, diciembre 2025)",
+      "publisher": "ANFAC",
+      "url": "https://anfac.com/wp-content/uploads/2026/01/Nota-de-Prensa-Completa-Diciembre-2025-1.pdf"
      },
      "retrieved": "2026-12-01",
-     "confidence": "low",
-     "low": 0.23,
-     "high": 0.37,
-     "note": "Dealer and manufacturer self-registrations and short-term rental; follow the market's average mix."
+     "confidence": "medium",
+     "low": 0.186,
+     "high": 0.286,
+     "from": [
+      "anfac25.channels"
+     ],
+     "note": "ANFAC 2025: particular 539,642 (47.0%), empresa 418,574 (36.4%), alquilador 190,434 (16.6%). Tactical = rental plus an assumed 7 points of self-registrations inside ANFAC's empresa channel (not reported separately)."
     }
    },
    "homeChargingShare": {
@@ -6420,64 +6452,84 @@
    },
    "classMix": {
     "small": {
-     "value": 0.28,
-     "unit": "share of registrations",
-     "method": "assumption",
+     "value": 0.208,
+     "unit": "share of in-scope registrations",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "2025 cierra con 1.148.650 ventas de turismos (nota de prensa completa, diciembre 2025)",
+      "publisher": "ANFAC",
+      "url": "https://anfac.com/wp-content/uploads/2026/01/Nota-de-Prensa-Completa-Diciembre-2025-1.pdf"
      },
      "retrieved": "2026-12-01",
-     "confidence": "low",
-     "low": 0.22,
-     "high": 0.34,
-     "note": "Estimate from memory of national segment statistics, premium brands counted as premium (scope D14). Replace with a confirmed segment-mapper result."
+     "confidence": "high",
+     "low": 0.178,
+     "high": 0.238,
+     "from": [
+      "anfac25.segments",
+      "classMapping.kba",
+      "classMapping.premiumBrands"
+     ],
+     "note": "ANFAC 2025 segments: urbano 1.4 + utilitario 19.4 = small; compacto 12.5 + medio 3.0 + small MPV 0.3 = medium; SUV pequeño 19.1 + medio 37.4 + grande 4.7 + todoterreno 0.3 + large MPV 0.3 = large; grande 0.4 + premium 0.1 + deportivo 0.2 + SUV premium 0.9 = premium. Premium brands 14.8% (ANFAC brand table). Mapped the KBA way, then premium brands moved into premium (taken 40/60 from medium and large)."
     },
     "medium": {
-     "value": 0.22,
-     "unit": "share of registrations",
-     "method": "assumption",
+     "value": 0.1052,
+     "unit": "share of in-scope registrations",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "2025 cierra con 1.148.650 ventas de turismos (nota de prensa completa, diciembre 2025)",
+      "publisher": "ANFAC",
+      "url": "https://anfac.com/wp-content/uploads/2026/01/Nota-de-Prensa-Completa-Diciembre-2025-1.pdf"
      },
      "retrieved": "2026-12-01",
-     "confidence": "low",
-     "low": 0.16,
-     "high": 0.28,
-     "note": "Estimate from memory of national segment statistics, premium brands counted as premium (scope D14). Replace with a confirmed segment-mapper result."
+     "confidence": "high",
+     "low": 0.0752,
+     "high": 0.1352,
+     "from": [
+      "anfac25.segments",
+      "classMapping.kba",
+      "classMapping.premiumBrands"
+     ],
+     "note": "ANFAC 2025 segments: urbano 1.4 + utilitario 19.4 = small; compacto 12.5 + medio 3.0 + small MPV 0.3 = medium; SUV pequeño 19.1 + medio 37.4 + grande 4.7 + todoterreno 0.3 + large MPV 0.3 = large; grande 0.4 + premium 0.1 + deportivo 0.2 + SUV premium 0.9 = premium. Premium brands 14.8% (ANFAC brand table). Mapped the KBA way, then premium brands moved into premium (taken 40/60 from medium and large)."
     },
     "large": {
-     "value": 0.38,
-     "unit": "share of registrations",
-     "method": "assumption",
+     "value": 0.5388,
+     "unit": "share of in-scope registrations",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "2025 cierra con 1.148.650 ventas de turismos (nota de prensa completa, diciembre 2025)",
+      "publisher": "ANFAC",
+      "url": "https://anfac.com/wp-content/uploads/2026/01/Nota-de-Prensa-Completa-Diciembre-2025-1.pdf"
      },
      "retrieved": "2026-12-01",
-     "confidence": "low",
-     "low": 0.32,
-     "high": 0.44,
-     "note": "Estimate from memory of national segment statistics, premium brands counted as premium (scope D14). Replace with a confirmed segment-mapper result."
+     "confidence": "high",
+     "low": 0.5088,
+     "high": 0.5688,
+     "from": [
+      "anfac25.segments",
+      "classMapping.kba",
+      "classMapping.premiumBrands"
+     ],
+     "note": "ANFAC 2025 segments: urbano 1.4 + utilitario 19.4 = small; compacto 12.5 + medio 3.0 + small MPV 0.3 = medium; SUV pequeño 19.1 + medio 37.4 + grande 4.7 + todoterreno 0.3 + large MPV 0.3 = large; grande 0.4 + premium 0.1 + deportivo 0.2 + SUV premium 0.9 = premium. Premium brands 14.8% (ANFAC brand table). Mapped the KBA way, then premium brands moved into premium (taken 40/60 from medium and large)."
     },
     "premium": {
-     "value": 0.12,
-     "unit": "share of registrations",
-     "method": "assumption",
+     "value": 0.148,
+     "unit": "share of in-scope registrations",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "2025 cierra con 1.148.650 ventas de turismos (nota de prensa completa, diciembre 2025)",
+      "publisher": "ANFAC",
+      "url": "https://anfac.com/wp-content/uploads/2026/01/Nota-de-Prensa-Completa-Diciembre-2025-1.pdf"
      },
      "retrieved": "2026-12-01",
-     "confidence": "low",
-     "low": 0.06,
-     "high": 0.18,
-     "note": "Estimate from memory of national segment statistics, premium brands counted as premium (scope D14). Replace with a confirmed segment-mapper result."
+     "confidence": "high",
+     "low": 0.118,
+     "high": 0.178,
+     "from": [
+      "anfac25.segments",
+      "classMapping.kba",
+      "classMapping.premiumBrands"
+     ],
+     "note": "ANFAC 2025 segments: urbano 1.4 + utilitario 19.4 = small; compacto 12.5 + medio 3.0 + small MPV 0.3 = medium; SUV pequeño 19.1 + medio 37.4 + grande 4.7 + todoterreno 0.3 + large MPV 0.3 = large; grande 0.4 + premium 0.1 + deportivo 0.2 + SUV premium 0.9 = premium. Premium brands 14.8% (ANFAC brand table). Mapped the KBA way, then premium brands moved into premium (taken 40/60 from medium and large)."
     }
    },
    "mildShareOfHev": {
@@ -6671,49 +6723,55 @@
    },
    "buyerMix": {
     "private": {
-     "value": 0.55,
+     "value": 0.538,
      "unit": "share of registrations",
-     "method": "assumption",
+     "method": "data",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "Mercato Italia dicembre 2025 (comunicato stampa e infografica)",
+      "publisher": "UNRAE",
+      "url": "https://unrae.it/files/01%20Comunicato%20Stampa%20UNRAE%20mercato%20Italia%20Dicembre%202025%20e%20infografica_6957f54f33d3b.pdf"
      },
      "retrieved": "2026-12-01",
-     "confidence": "low",
-     "low": 0.47,
-     "high": 0.63,
-     "note": "Private owners and private lease. Not yet checked against national holder statistics (AAA, ANFAC, UNRAE, RAI/BOVAG, FEBIAC)."
+     "confidence": "high",
+     "low": 0.508,
+     "high": 0.568,
+     "note": "UNRAE 2025: privati 53.8%; noleggio lungo termine 22.7% plus società 5.9% = company; autoimmatricolazioni 11.8% plus noleggio breve termine 5.8% = tactical."
     },
     "company": {
-     "value": 0.3,
+     "value": 0.286,
      "unit": "share of registrations",
-     "method": "assumption",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "Mercato Italia dicembre 2025 (comunicato stampa e infografica)",
+      "publisher": "UNRAE",
+      "url": "https://unrae.it/files/01%20Comunicato%20Stampa%20UNRAE%20mercato%20Italia%20Dicembre%202025%20e%20infografica_6957f54f33d3b.pdf"
      },
      "retrieved": "2026-12-01",
-     "confidence": "low",
-     "low": 0.22,
-     "high": 0.38,
-     "note": "Company cars and long-term business lease."
+     "confidence": "medium",
+     "low": 0.236,
+     "high": 0.336,
+     "from": [
+      "unrae25.channels"
+     ],
+     "note": "UNRAE 2025: privati 53.8%; noleggio lungo termine 22.7% plus società 5.9% = company; autoimmatricolazioni 11.8% plus noleggio breve termine 5.8% = tactical."
     },
     "tactical": {
-     "value": 0.15,
+     "value": 0.176,
      "unit": "share of registrations",
-     "method": "assumption",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "Mercato Italia dicembre 2025 (comunicato stampa e infografica)",
+      "publisher": "UNRAE",
+      "url": "https://unrae.it/files/01%20Comunicato%20Stampa%20UNRAE%20mercato%20Italia%20Dicembre%202025%20e%20infografica_6957f54f33d3b.pdf"
      },
      "retrieved": "2026-12-01",
-     "confidence": "low",
-     "low": 0.08,
-     "high": 0.22,
-     "note": "Dealer and manufacturer self-registrations and short-term rental; follow the market's average mix."
+     "confidence": "medium",
+     "low": 0.126,
+     "high": 0.226,
+     "from": [
+      "unrae25.channels"
+     ],
+     "note": "UNRAE 2025: privati 53.8%; noleggio lungo termine 22.7% plus società 5.9% = company; autoimmatricolazioni 11.8% plus noleggio breve termine 5.8% = tactical."
     }
    },
    "homeChargingShare": {
@@ -6736,64 +6794,84 @@
    },
    "classMix": {
     "small": {
-     "value": 0.4,
-     "unit": "share of registrations",
-     "method": "assumption",
+     "value": 0.2685,
+     "unit": "share of in-scope registrations",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "Mercato Italia dicembre 2025 (comunicato stampa e infografica)",
+      "publisher": "UNRAE",
+      "url": "https://unrae.it/files/01%20Comunicato%20Stampa%20UNRAE%20mercato%20Italia%20Dicembre%202025%20e%20infografica_6957f54f33d3b.pdf"
      },
      "retrieved": "2026-12-01",
-     "confidence": "low",
-     "low": 0.34,
-     "high": 0.46,
-     "note": "Estimate from memory of national segment statistics, premium brands counted as premium (scope D14). Replace with a confirmed segment-mapper result."
+     "confidence": "medium",
+     "low": 0.2385,
+     "high": 0.2985,
+     "from": [
+      "unrae25.segments",
+      "classMapping.kba",
+      "classMapping.premiumBrands"
+     ],
+     "note": "UNRAE 2025: saloons A 9.2 + B 17.7 = small; saloons C 4.8 + D 1.0, estates 2.8, MPVs 2.1 = medium; SUVs A to D 60.1 = large; high-end saloons 0.2, high-end SUVs 1.5, sports 0.8 = premium. Premium brands about 15.5%: Audi, BMW and Mercedes 12.8% (UNRAE Book 2025), smaller premium brands estimated at 2.7 points. Mapped the KBA way, then premium brands moved into premium (taken 40/60 from medium and large)."
     },
     "medium": {
-     "value": 0.18,
-     "unit": "share of registrations",
-     "method": "assumption",
+     "value": 0.0548,
+     "unit": "share of in-scope registrations",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "Mercato Italia dicembre 2025 (comunicato stampa e infografica)",
+      "publisher": "UNRAE",
+      "url": "https://unrae.it/files/01%20Comunicato%20Stampa%20UNRAE%20mercato%20Italia%20Dicembre%202025%20e%20infografica_6957f54f33d3b.pdf"
      },
      "retrieved": "2026-12-01",
-     "confidence": "low",
-     "low": 0.12,
-     "high": 0.24,
-     "note": "Estimate from memory of national segment statistics, premium brands counted as premium (scope D14). Replace with a confirmed segment-mapper result."
+     "confidence": "medium",
+     "low": 0.0248,
+     "high": 0.0848,
+     "from": [
+      "unrae25.segments",
+      "classMapping.kba",
+      "classMapping.premiumBrands"
+     ],
+     "note": "UNRAE 2025: saloons A 9.2 + B 17.7 = small; saloons C 4.8 + D 1.0, estates 2.8, MPVs 2.1 = medium; SUVs A to D 60.1 = large; high-end saloons 0.2, high-end SUVs 1.5, sports 0.8 = premium. Premium brands about 15.5%: Audi, BMW and Mercedes 12.8% (UNRAE Book 2025), smaller premium brands estimated at 2.7 points. Mapped the KBA way, then premium brands moved into premium (taken 40/60 from medium and large)."
     },
     "large": {
-     "value": 0.32,
-     "unit": "share of registrations",
-     "method": "assumption",
+     "value": 0.5218,
+     "unit": "share of in-scope registrations",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "Mercato Italia dicembre 2025 (comunicato stampa e infografica)",
+      "publisher": "UNRAE",
+      "url": "https://unrae.it/files/01%20Comunicato%20Stampa%20UNRAE%20mercato%20Italia%20Dicembre%202025%20e%20infografica_6957f54f33d3b.pdf"
      },
      "retrieved": "2026-12-01",
-     "confidence": "low",
-     "low": 0.26,
-     "high": 0.38,
-     "note": "Estimate from memory of national segment statistics, premium brands counted as premium (scope D14). Replace with a confirmed segment-mapper result."
+     "confidence": "medium",
+     "low": 0.4918,
+     "high": 0.5518,
+     "from": [
+      "unrae25.segments",
+      "classMapping.kba",
+      "classMapping.premiumBrands"
+     ],
+     "note": "UNRAE 2025: saloons A 9.2 + B 17.7 = small; saloons C 4.8 + D 1.0, estates 2.8, MPVs 2.1 = medium; SUVs A to D 60.1 = large; high-end saloons 0.2, high-end SUVs 1.5, sports 0.8 = premium. Premium brands about 15.5%: Audi, BMW and Mercedes 12.8% (UNRAE Book 2025), smaller premium brands estimated at 2.7 points. Mapped the KBA way, then premium brands moved into premium (taken 40/60 from medium and large)."
     },
     "premium": {
-     "value": 0.1,
-     "unit": "share of registrations",
-     "method": "assumption",
+     "value": 0.1549,
+     "unit": "share of in-scope registrations",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "Mercato Italia dicembre 2025 (comunicato stampa e infografica)",
+      "publisher": "UNRAE",
+      "url": "https://unrae.it/files/01%20Comunicato%20Stampa%20UNRAE%20mercato%20Italia%20Dicembre%202025%20e%20infografica_6957f54f33d3b.pdf"
      },
      "retrieved": "2026-12-01",
-     "confidence": "low",
-     "low": 0.04,
-     "high": 0.16,
-     "note": "Estimate from memory of national segment statistics, premium brands counted as premium (scope D14). Replace with a confirmed segment-mapper result."
+     "confidence": "medium",
+     "low": 0.1249,
+     "high": 0.1849,
+     "from": [
+      "unrae25.segments",
+      "classMapping.kba",
+      "classMapping.premiumBrands"
+     ],
+     "note": "UNRAE 2025: saloons A 9.2 + B 17.7 = small; saloons C 4.8 + D 1.0, estates 2.8, MPVs 2.1 = medium; SUVs A to D 60.1 = large; high-end saloons 0.2, high-end SUVs 1.5, sports 0.8 = premium. Premium brands about 15.5%: Audi, BMW and Mercedes 12.8% (UNRAE Book 2025), smaller premium brands estimated at 2.7 points. Mapped the KBA way, then premium brands moved into premium (taken 40/60 from medium and large)."
     }
    },
    "mildShareOfHev": {
@@ -6987,49 +7065,55 @@
    },
    "buyerMix": {
     "private": {
-     "value": 0.35,
+     "value": 0.339,
      "unit": "share of registrations",
-     "method": "assumption",
+     "method": "data",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "Mobiliteit in Cijfers Auto's 2025-2026 (2024 registrations by owner and segment)",
+      "publisher": "BOVAG and RAI Vereniging",
+      "url": "https://lavoie.nl/onewebmedia/MiC%20Auto%2010_10_25%20CLICK%20DEF.pdf"
      },
      "retrieved": "2026-12-01",
-     "confidence": "low",
-     "low": 0.27,
-     "high": 0.43,
-     "note": "Private owners and private lease. Not yet checked against national holder statistics (AAA, ANFAC, UNRAE, RAI/BOVAG, FEBIAC)."
+     "confidence": "medium",
+     "low": 0.309,
+     "high": 0.369,
+     "note": "BOVAG/RAI, 2024 registrations (latest full split): particulier 22.1% plus private lease 11.7% = private; vehicle trade 11.8% plus rental 6.2% = tactical; lease companies, fleets and small business the rest."
     },
     "company": {
-     "value": 0.5,
+     "value": 0.481,
      "unit": "share of registrations",
-     "method": "assumption",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "Mobiliteit in Cijfers Auto's 2025-2026 (2024 registrations by owner and segment)",
+      "publisher": "BOVAG and RAI Vereniging",
+      "url": "https://lavoie.nl/onewebmedia/MiC%20Auto%2010_10_25%20CLICK%20DEF.pdf"
      },
      "retrieved": "2026-12-01",
-     "confidence": "low",
-     "low": 0.42,
-     "high": 0.58,
-     "note": "Company cars and long-term business lease."
+     "confidence": "medium",
+     "low": 0.431,
+     "high": 0.531,
+     "from": [
+      "mic_nl.channels"
+     ],
+     "note": "BOVAG/RAI, 2024 registrations (latest full split): particulier 22.1% plus private lease 11.7% = private; vehicle trade 11.8% plus rental 6.2% = tactical; lease companies, fleets and small business the rest."
     },
     "tactical": {
-     "value": 0.15,
+     "value": 0.18,
      "unit": "share of registrations",
-     "method": "assumption",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "Mobiliteit in Cijfers Auto's 2025-2026 (2024 registrations by owner and segment)",
+      "publisher": "BOVAG and RAI Vereniging",
+      "url": "https://lavoie.nl/onewebmedia/MiC%20Auto%2010_10_25%20CLICK%20DEF.pdf"
      },
      "retrieved": "2026-12-01",
-     "confidence": "low",
-     "low": 0.08,
-     "high": 0.22,
-     "note": "Dealer and manufacturer self-registrations and short-term rental; follow the market's average mix."
+     "confidence": "medium",
+     "low": 0.13,
+     "high": 0.23,
+     "from": [
+      "mic_nl.channels"
+     ],
+     "note": "BOVAG/RAI, 2024 registrations (latest full split): particulier 22.1% plus private lease 11.7% = private; vehicle trade 11.8% plus rental 6.2% = tactical; lease companies, fleets and small business the rest."
     }
    },
    "homeChargingShare": {
@@ -7052,64 +7136,84 @@
    },
    "classMix": {
     "small": {
-     "value": 0.22,
-     "unit": "share of registrations",
-     "method": "assumption",
+     "value": 0.2191,
+     "unit": "share of in-scope registrations",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "Mobiliteit in Cijfers Auto's 2025-2026 (2024 registrations by owner and segment)",
+      "publisher": "BOVAG and RAI Vereniging",
+      "url": "https://lavoie.nl/onewebmedia/MiC%20Auto%2010_10_25%20CLICK%20DEF.pdf"
+     },
+     "retrieved": "2026-12-01",
+     "confidence": "low",
+     "low": 0.1591,
+     "high": 0.2791,
+     "from": [
+      "mic_nl.segments",
+      "classMapping.kba",
+      "classMapping.premiumBrands"
+     ],
+     "note": "BOVAG/RAI 2024 segments: A 8.1 + B 13.5 = small; C 11.0 + C MPV 0.3 + D 7.7 = medium; B, C and D SUV/CUV 52.9 = large; E, F, I and sports 5.1 = premium (commercial bodies 1.4 out of scope). Premium-brand share estimated at 22%: RDW first registrations put it near 26%, but those include used imports. Mapped the KBA way, then premium brands moved into premium (taken 40/60 from medium and large)."
+    },
+    "medium": {
+     "value": 0.1254,
+     "unit": "share of in-scope registrations",
+     "method": "derived",
+     "source": {
+      "title": "Mobiliteit in Cijfers Auto's 2025-2026 (2024 registrations by owner and segment)",
+      "publisher": "BOVAG and RAI Vereniging",
+      "url": "https://lavoie.nl/onewebmedia/MiC%20Auto%2010_10_25%20CLICK%20DEF.pdf"
+     },
+     "retrieved": "2026-12-01",
+     "confidence": "low",
+     "low": 0.0654,
+     "high": 0.1854,
+     "from": [
+      "mic_nl.segments",
+      "classMapping.kba",
+      "classMapping.premiumBrands"
+     ],
+     "note": "BOVAG/RAI 2024 segments: A 8.1 + B 13.5 = small; C 11.0 + C MPV 0.3 + D 7.7 = medium; B, C and D SUV/CUV 52.9 = large; E, F, I and sports 5.1 = premium (commercial bodies 1.4 out of scope). Premium-brand share estimated at 22%: RDW first registrations put it near 26%, but those include used imports. Mapped the KBA way, then premium brands moved into premium (taken 40/60 from medium and large)."
+    },
+    "large": {
+     "value": 0.4355,
+     "unit": "share of in-scope registrations",
+     "method": "derived",
+     "source": {
+      "title": "Mobiliteit in Cijfers Auto's 2025-2026 (2024 registrations by owner and segment)",
+      "publisher": "BOVAG and RAI Vereniging",
+      "url": "https://lavoie.nl/onewebmedia/MiC%20Auto%2010_10_25%20CLICK%20DEF.pdf"
+     },
+     "retrieved": "2026-12-01",
+     "confidence": "low",
+     "low": 0.3755,
+     "high": 0.4955,
+     "from": [
+      "mic_nl.segments",
+      "classMapping.kba",
+      "classMapping.premiumBrands"
+     ],
+     "note": "BOVAG/RAI 2024 segments: A 8.1 + B 13.5 = small; C 11.0 + C MPV 0.3 + D 7.7 = medium; B, C and D SUV/CUV 52.9 = large; E, F, I and sports 5.1 = premium (commercial bodies 1.4 out of scope). Premium-brand share estimated at 22%: RDW first registrations put it near 26%, but those include used imports. Mapped the KBA way, then premium brands moved into premium (taken 40/60 from medium and large)."
+    },
+    "premium": {
+     "value": 0.22,
+     "unit": "share of in-scope registrations",
+     "method": "derived",
+     "source": {
+      "title": "Mobiliteit in Cijfers Auto's 2025-2026 (2024 registrations by owner and segment)",
+      "publisher": "BOVAG and RAI Vereniging",
+      "url": "https://lavoie.nl/onewebmedia/MiC%20Auto%2010_10_25%20CLICK%20DEF.pdf"
      },
      "retrieved": "2026-12-01",
      "confidence": "low",
      "low": 0.16,
      "high": 0.28,
-     "note": "Estimate from memory of national segment statistics, premium brands counted as premium (scope D14). Replace with a confirmed segment-mapper result."
-    },
-    "medium": {
-     "value": 0.25,
-     "unit": "share of registrations",
-     "method": "assumption",
-     "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
-     },
-     "retrieved": "2026-12-01",
-     "confidence": "low",
-     "low": 0.19,
-     "high": 0.31,
-     "note": "Estimate from memory of national segment statistics, premium brands counted as premium (scope D14). Replace with a confirmed segment-mapper result."
-    },
-    "large": {
-     "value": 0.35,
-     "unit": "share of registrations",
-     "method": "assumption",
-     "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
-     },
-     "retrieved": "2026-12-01",
-     "confidence": "low",
-     "low": 0.29,
-     "high": 0.41,
-     "note": "Estimate from memory of national segment statistics, premium brands counted as premium (scope D14). Replace with a confirmed segment-mapper result."
-    },
-    "premium": {
-     "value": 0.18,
-     "unit": "share of registrations",
-     "method": "assumption",
-     "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
-     },
-     "retrieved": "2026-12-01",
-     "confidence": "low",
-     "low": 0.12,
-     "high": 0.24,
-     "note": "Estimate from memory of national segment statistics, premium brands counted as premium (scope D14). Replace with a confirmed segment-mapper result."
+     "from": [
+      "mic_nl.segments",
+      "classMapping.kba",
+      "classMapping.premiumBrands"
+     ],
+     "note": "BOVAG/RAI 2024 segments: A 8.1 + B 13.5 = small; C 11.0 + C MPV 0.3 + D 7.7 = medium; B, C and D SUV/CUV 52.9 = large; E, F, I and sports 5.1 = premium (commercial bodies 1.4 out of scope). Premium-brand share estimated at 22%: RDW first registrations put it near 26%, but those include used imports. Mapped the KBA way, then premium brands moved into premium (taken 40/60 from medium and large)."
     }
    },
    "mildShareOfHev": {
@@ -7303,49 +7407,55 @@
    },
    "buyerMix": {
     "private": {
-     "value": 0.4,
+     "value": 0.417,
      "unit": "share of registrations",
-     "method": "assumption",
+     "method": "data",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "Communiqué de presse: immatriculations 2025",
+      "publisher": "FEBIAC",
+      "url": "https://www.febiac.be/sites/default/files/media/file/2026-01/Communiqu%C3%A9%20de%20presse%202025%20FR.pdf"
      },
      "retrieved": "2026-12-01",
-     "confidence": "low",
-     "low": 0.32,
-     "high": 0.48,
-     "note": "Private owners and private lease. Not yet checked against national holder statistics (AAA, ANFAC, UNRAE, RAI/BOVAG, FEBIAC)."
+     "confidence": "medium",
+     "low": 0.387,
+     "high": 0.447,
+     "note": "FEBIAC 2025: particuliers 173,004 (41.7%), professionnels 241,767 (58.3%). Professionnels split into company cars and an assumed 8 points of self-registrations and rental (not reported)."
     },
     "company": {
-     "value": 0.5,
+     "value": 0.503,
      "unit": "share of registrations",
-     "method": "assumption",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "Communiqué de presse: immatriculations 2025",
+      "publisher": "FEBIAC",
+      "url": "https://www.febiac.be/sites/default/files/media/file/2026-01/Communiqu%C3%A9%20de%20presse%202025%20FR.pdf"
      },
      "retrieved": "2026-12-01",
-     "confidence": "low",
-     "low": 0.42,
-     "high": 0.58,
-     "note": "Company cars and long-term business lease."
+     "confidence": "medium",
+     "low": 0.453,
+     "high": 0.553,
+     "from": [
+      "febiac25.channels"
+     ],
+     "note": "FEBIAC 2025: particuliers 173,004 (41.7%), professionnels 241,767 (58.3%). Professionnels split into company cars and an assumed 8 points of self-registrations and rental (not reported)."
     },
     "tactical": {
-     "value": 0.1,
+     "value": 0.08,
      "unit": "share of registrations",
-     "method": "assumption",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "Communiqué de presse: immatriculations 2025",
+      "publisher": "FEBIAC",
+      "url": "https://www.febiac.be/sites/default/files/media/file/2026-01/Communiqu%C3%A9%20de%20presse%202025%20FR.pdf"
      },
      "retrieved": "2026-12-01",
-     "confidence": "low",
+     "confidence": "medium",
      "low": 0.03,
-     "high": 0.17,
-     "note": "Dealer and manufacturer self-registrations and short-term rental; follow the market's average mix."
+     "high": 0.13,
+     "from": [
+      "febiac25.channels"
+     ],
+     "note": "FEBIAC 2025: particuliers 173,004 (41.7%), professionnels 241,767 (58.3%). Professionnels split into company cars and an assumed 8 points of self-registrations and rental (not reported)."
     }
    },
    "homeChargingShare": {
@@ -7369,63 +7479,83 @@
    "classMix": {
     "small": {
      "value": 0.18,
-     "unit": "share of registrations",
-     "method": "assumption",
+     "unit": "share of in-scope registrations",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "Immatriculations de voitures neuves par marque, décembre 2025 (cumul)",
+      "publisher": "FEBIAC",
+      "url": "https://febiac.be/sites/default/files/media/file/2026-01/dec25-Car_Mpc_By_Brand_Pers.pdf"
      },
      "retrieved": "2026-12-01",
      "confidence": "low",
      "low": 0.12,
      "high": 0.24,
-     "note": "Estimate from memory of national segment statistics, premium brands counted as premium (scope D14). Replace with a confirmed segment-mapper result."
+     "from": [
+      "febiac_brands25.segments",
+      "classMapping.kba",
+      "classMapping.premiumBrands"
+     ],
+     "note": "Premium brands 32.0% of 2025 registrations (FEBIAC brand table: BMW 44,731, Mercedes 30,490, Audi 28,094, Volvo 16,394, Land Rover 4,872, Porsche 3,550, Polestar 2,901, Lexus 1,375). The split of the rest into small, medium and large is still an estimate: FEBIAC publishes no segment table. Mapped the KBA way, then premium brands moved into premium (taken 40/60 from medium and large)."
     },
     "medium": {
-     "value": 0.24,
-     "unit": "share of registrations",
-     "method": "assumption",
+     "value": 0.224,
+     "unit": "share of in-scope registrations",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "Immatriculations de voitures neuves par marque, décembre 2025 (cumul)",
+      "publisher": "FEBIAC",
+      "url": "https://febiac.be/sites/default/files/media/file/2026-01/dec25-Car_Mpc_By_Brand_Pers.pdf"
      },
      "retrieved": "2026-12-01",
      "confidence": "low",
-     "low": 0.18,
-     "high": 0.3,
-     "note": "Estimate from memory of national segment statistics, premium brands counted as premium (scope D14). Replace with a confirmed segment-mapper result."
+     "low": 0.164,
+     "high": 0.284,
+     "from": [
+      "febiac_brands25.segments",
+      "classMapping.kba",
+      "classMapping.premiumBrands"
+     ],
+     "note": "Premium brands 32.0% of 2025 registrations (FEBIAC brand table: BMW 44,731, Mercedes 30,490, Audi 28,094, Volvo 16,394, Land Rover 4,872, Porsche 3,550, Polestar 2,901, Lexus 1,375). The split of the rest into small, medium and large is still an estimate: FEBIAC publishes no segment table. Mapped the KBA way, then premium brands moved into premium (taken 40/60 from medium and large)."
     },
     "large": {
-     "value": 0.3,
-     "unit": "share of registrations",
-     "method": "assumption",
+     "value": 0.276,
+     "unit": "share of in-scope registrations",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "Immatriculations de voitures neuves par marque, décembre 2025 (cumul)",
+      "publisher": "FEBIAC",
+      "url": "https://febiac.be/sites/default/files/media/file/2026-01/dec25-Car_Mpc_By_Brand_Pers.pdf"
      },
      "retrieved": "2026-12-01",
      "confidence": "low",
-     "low": 0.24,
-     "high": 0.36,
-     "note": "Estimate from memory of national segment statistics, premium brands counted as premium (scope D14). Replace with a confirmed segment-mapper result."
+     "low": 0.216,
+     "high": 0.336,
+     "from": [
+      "febiac_brands25.segments",
+      "classMapping.kba",
+      "classMapping.premiumBrands"
+     ],
+     "note": "Premium brands 32.0% of 2025 registrations (FEBIAC brand table: BMW 44,731, Mercedes 30,490, Audi 28,094, Volvo 16,394, Land Rover 4,872, Porsche 3,550, Polestar 2,901, Lexus 1,375). The split of the rest into small, medium and large is still an estimate: FEBIAC publishes no segment table. Mapped the KBA way, then premium brands moved into premium (taken 40/60 from medium and large)."
     },
     "premium": {
-     "value": 0.28,
-     "unit": "share of registrations",
-     "method": "assumption",
+     "value": 0.32,
+     "unit": "share of in-scope registrations",
+     "method": "derived",
      "source": {
-      "title": "Tipping Point assumption, set by the builder for Nico's review",
-      "publisher": "Tipping Point",
-      "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+      "title": "Immatriculations de voitures neuves par marque, décembre 2025 (cumul)",
+      "publisher": "FEBIAC",
+      "url": "https://febiac.be/sites/default/files/media/file/2026-01/dec25-Car_Mpc_By_Brand_Pers.pdf"
      },
      "retrieved": "2026-12-01",
      "confidence": "low",
-     "low": 0.22,
-     "high": 0.34,
-     "note": "Estimate from memory of national segment statistics, premium brands counted as premium (scope D14). Replace with a confirmed segment-mapper result."
+     "low": 0.26,
+     "high": 0.38,
+     "from": [
+      "febiac_brands25.segments",
+      "classMapping.kba",
+      "classMapping.premiumBrands"
+     ],
+     "note": "Premium brands 32.0% of 2025 registrations (FEBIAC brand table: BMW 44,731, Mercedes 30,490, Audi 28,094, Volvo 16,394, Land Rover 4,872, Porsche 3,550, Polestar 2,901, Lexus 1,375). The split of the rest into small, medium and large is still an estimate: FEBIAC publishes no segment table. Mapped the KBA way, then premium brands moved into premium (taken 40/60 from medium and large)."
     }
    },
    "mildShareOfHev": {
@@ -8563,7 +8693,7 @@
     "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F39188"
    },
    "confidence": "medium",
-   "note": "Recovery-plan bonus; PHEV with range ≥ 50 km and price under €50,000."
+   "note": "Recovery-plan bonus; PHEV with range ≥ 50 km and price under €50,000. The cut to €6,000 from 1 July 2021 was set by decree 2020-1526, published 7 Dec 2020 (L'argus, 8 Dec 2020)."
   },
   {
    "market": "FR",
@@ -8582,7 +8712,7 @@
     "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F39188"
    },
    "confidence": "medium",
-   "note": "PHEV €1,000 until 30 June 2022."
+   "note": "PHEV €1,000 until 30 June 2022. The 2023 scheme (€5,000, €7,000 for the lower-income half of households) was announced by the President at the Paris motor show on 17 Oct 2022; for low-income buyers it was a rise, so the cut applies to about half of buyers (doubt D14)."
   },
   {
    "market": "FR",
@@ -8905,7 +9035,7 @@
     "url": "https://www.rvo.nl/subsidies-financiering/sepp"
    },
    "confidence": "medium",
-   "note": "SEPP; ended after 2024."
+   "note": "SEPP; ended after 2024. The end for new cars was in the coalition agreement of 16 May 2024, after the April 2024 spring memorandum had cut it for used cars."
   },
   {
    "market": "BE",

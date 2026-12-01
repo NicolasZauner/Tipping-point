@@ -63,14 +63,14 @@ export const de: Record<Key, string> = {
   "scenario.S1.point": "Deutschland nach dem Ende des Umweltbonus im Dezember 2023",
   "scenario.S2": "Plan Auto+",
   "scenario.S2.point": "Spaniens Förderung mit Preisgrenze von 45.000 €",
-  "scenario.S3": "Dienstwagen",
-  "scenario.S3.point": "Belgiens Steuerregeln gegenüber der deutschen 0,25-%-Regel",
+  "scenario.S3": "Firmenflotten-Schub",
+  "scenario.S3.point": "Ab 2030 ein Vorteil von 5.000 € für BEV-Dienstwagen in allen sechs Märkten",
   "scenario.S4": "Preiskrieg aus China",
   "scenario.S4.point": "BEV-Preise ab 2027 15 % niedriger: wer kippt zuerst",
   "scenario.S5": "2035 abgeschwächt",
-  "scenario.S5.point": "Ein 90-%-CO2-Ziel hält Plug-in-Hybride am Leben",
-  "scenario.S6": "Ölschock und ETS2",
-  "scenario.S6.point": "Gleiche EU-Regel, gegenteilige Wirkung in Deutschland",
+  "scenario.S5.point": "Keine Nullemissionsregel 2035 und kleinere BEV-Rabatte",
+  "scenario.S6": "Konflikt hält an",
+  "scenario.S6.point": "Kraftstoff bleibt bis 2030 auf dem Niveau von 2026",
 
   "nav.mapper": "Segment-Mapper",
   "nav.checks": "Pipeline-Checks",
@@ -187,4 +187,219 @@ export const de: Record<Key, string> = {
   "mapper.issue.missing":
     "Claude hat diese Zeile ausgelassen; das Standard-Mapping ist eingetragen.",
   "mapper.issue.no-default": "Kein Standard-Mapping für diesen Eintrag. Wähle eine Klasse.",
+  "app.footer":
+    "Tipping Point · Neuzulassungen: ACEA 2018 bis 2025, danach Prognose des kalibrierten Modells. Beträge in realen Euro von 2025. Adoptergruppen aus der EAFO-Verbraucherumfrage 2023. Jede Eingabe hat ihre Quelle in der Annahmen-Arbeitsmappe.",
+  "nav.overview": "Überblick",
+  "nav.market": "Markt",
+  "nav.tco": "TCO-Labor",
+  "nav.segments": "Adoptergruppen",
+  "nav.skip": "Zum Inhalt springen",
+  "scenario.label": "Szenario",
+  "scenario.base": "Basis (geltendes Recht)",
+  "scenario.S2.detail":
+    "Spanien zahlt privaten BEV-Käufern unter der Preisgrenze von 45.000 € von 2027 bis Ende 2031 einen Bonus von 4.000 €. Die anderen Märkte bleiben auf der Basis.",
+  "scenario.S3.detail":
+    "Ab 2030 haben BEV-Dienstwagen in allen sechs Märkten einen Kostenvorteil von 5.000 €, stellvertretend für die geplanten EU-Regeln für Firmenflotten.",
+  "scenario.S4.detail": "Kleine und mittlere BEV kosten ab 2027 in allen Märkten 15 % weniger.",
+  "scenario.S5.detail":
+    "Die Nullemissionsregel ab 2035 entfällt, und BEV werden ab 2030 um 5 % teurer, weil die Hersteller weniger Rabatt geben.",
+  "scenario.S6.detail":
+    "Kraftstoff bleibt bis 2030 auf dem Niveau von 2026 und fällt dann auf die Preise von 2025 zurück; ETS2 startet trotzdem 2028.",
+  "theme.label": "Darstellung: {theme}. Ändern",
+  "theme.system": "System",
+  "theme.light": "hell",
+  "theme.dark": "dunkel",
+  "state.computing": "Das Modell rechnet…",
+  "state.error": "Die Modellrechnung ist fehlgeschlagen: {error}",
+  "chart.view": "Ansicht",
+  "chart.chart": "Diagramm",
+  "chart.table": "Tabelle",
+  "chart.forecast": "Prognose",
+  "chart.observed": "Beobachtet",
+  "table.year": "Jahr",
+  "table.total": "Gesamt",
+  "table.asterisk":
+    "* Prognosejahr (in Tabellen). Jahre bis 2025 sind ACEA-Zulassungen, Mild-Hybride zählen als Verbrenner.",
+  "pt.ICE": "Verbrenner",
+  "pt.FHEV": "Vollhybrid",
+  "pt.PHEV": "Plug-in-Hybrid",
+  "pt.BEV": "Batterieelektrisch",
+  "buyer.private-home": "Privat, mit Wallbox",
+  "buyer.private-no-home": "Privat, ohne Wallbox",
+  "buyer.company": "Dienstwagen",
+  "pick.market": "Markt",
+  "pick.class": "Fahrzeugklasse",
+  "pick.buyer": "Käufer",
+  "note.zev2035":
+    "Nach geltendem Recht dürfen ab 2035 nur emissionsfreie Autos verkauft werden, daher zeigen alle Märkte 100 % BEV. Die Kernzahlen enden 2034; Szenario S5 streicht die Regel.",
+  "overview.title": "Sechs Märkte auf einen Blick",
+  "overview.lead":
+    "Anteil batterieelektrischer Autos an den Neuzulassungen, beobachtet bis 2025, danach Prognose. Mit Abspielen läuft 2018 bis 2035 durch, oder ein Jahr wählen. Einen Markt auf der Karte auswählen oder seine Kachel öffnen.",
+  "overview.play": "2018 bis 2035 abspielen",
+  "overview.pause": "Anhalten",
+  "overview.year": "Jahr",
+  "overview.mapTitle": "BEV-Anteil an den Neuwagen, {year}",
+  "overview.mapLabel":
+    "Karte der sechs Märkte, eingefärbt nach BEV-Anteil {year}. Ein Land auswählen, um den Markt zu wählen.",
+  "overview.rampLabel": "BEV-Anteil an den Neuzulassungen",
+  "overview.tiles": "Märkte",
+  "overview.open": "Öffnen",
+  "overview.bevIn": "BEV-Anteil {year}",
+  "overview.bev2030": "BEV-Anteil 2030",
+  "overview.parityPrivate": "Kostengleichheit privat, mit Wallbox",
+  "overview.parityNoHome": "Kostengleichheit privat, ohne",
+  "overview.parityCompany": "Kostengleichheit Dienstwagen",
+  "overview.noParity": "nicht bis 2040",
+  "overview.co2gap": "Neuwagen-CO2 im Jahr 2030",
+  "overview.co2gapValue": "{value} g/km ({gap})",
+  "overview.footnote":
+    "Kostengleichheit: das erste Jahr, ab dem ein mittelgroßes BEV über die Haltedauer nicht mehr kostet als sein Benziner-Pendant, Förderung und Steuern eingerechnet. Das CO2-Ziel gilt je Hersteller EU-weit; je Markt ist es eine Orientierung, keine gesetzliche Grenze.",
+  "market.title": "{market}: Verkäufe nach Antriebsart",
+  "market.lead":
+    "Wie sich die Neuwagenverkäufe auf Verbrenner, Vollhybrid, Plug-in-Hybrid und batterieelektrische Autos verteilen. Die Historie ist die ACEA-Zählung; ab 2026 prognostiziert das kalibrierte Modell aus Kosten und den fünf Adoptergruppen.",
+  "market.tabs": "Ansichten",
+  "market.tab.shares": "Anteile",
+  "market.tab.volumes": "Stückzahlen",
+  "market.tab.fleet": "Bestand",
+  "market.tab.co2": "CO2",
+  "market.kpi.bev2025": "BEV-Anteil 2025",
+  "market.kpi.bev2030": "BEV-Anteil 2030",
+  "market.kpi.bev2034": "BEV-Anteil 2034",
+  "market.kpi.observed": "beobachtet (ACEA)",
+  "market.kpi.forecast": "Prognose",
+  "market.kpi.vsBase": "Basis: {value}",
+  "market.kpi.before2035": "letztes Jahr vor der Regel 2035",
+  "market.kpi.co2": "Neuwagen-CO2 2030",
+  "market.kpi.co2note": "EU-Flottenziel {target} g/km",
+  "market.chart.shares": "{market}: Anteil an den Neuzulassungen nach Antriebsart",
+  "market.chart.sharesSub":
+    "2018 bis 2034; ab 2035 erlaubt das geltende Recht nur emissionsfreie Autos. Mit der Maus oder den Pfeiltasten die Werte jedes Jahres anzeigen.",
+  "market.chart.sharesAria":
+    "Gestapeltes Flächendiagramm der Neuzulassungen in {market} nach Antriebsart, 2018 bis 2034. BEV-Anteil {b25} im Jahr 2025 und {b30} im Jahr 2030. Die Tabellenansicht enthält alle Werte.",
+  "market.chart.volumes": "{market}: Neuzulassungen nach Antriebsart",
+  "market.chart.volumesSub":
+    "Autos pro Jahr. Der Gesamtmarkt folgt ab 2026 der Wachstumsannahme des Markts.",
+  "market.chart.volumesAria":
+    "Gestapeltes Flächendiagramm der Neuzulassungen in {market} nach Antriebsart in Autos pro Jahr, 2018 bis 2034.",
+  "market.chart.fleet": "{market}: Pkw-Bestand nach Antriebsart",
+  "market.chart.fleetSub":
+    "Bestand aus den Zulassungen seit 2018, Verschrottung und Export junger Gebrauchtwagen; Autos von vor 2018 zählen als Verbrenner.",
+  "market.chart.fleetAria":
+    "Gestapeltes Flächendiagramm des Pkw-Bestands in {market} nach Antriebsart, 2018 bis 2040.",
+  "market.chart.afir": "{market}: öffentliche Ladeleistung nach AFIR",
+  "market.chart.afirSub":
+    "1,3 kW je BEV und 0,8 kW je Plug-in-Hybrid im Bestand (EU-Verordnung 2023/1804). Die installierte Leistung ist noch nicht geladen.",
+  "market.chart.afirAria":
+    "Liniendiagramm der öffentlichen Ladeleistung, die {market} nach AFIR braucht, 2018 bis 2040.",
+  "market.chart.co2": "{market}: durchschnittliches CO2 der Neuwagen",
+  "market.chart.co2Sub":
+    "WLTP-Gramm pro km, gewichtet mit dem prognostizierten Mix, gegenüber den EU-Flottenzielen.",
+  "market.chart.co2Aria":
+    "Liniendiagramm des durchschnittlichen Neuwagen-CO2 in {market}, {value} g/km im Jahr 2030, gegenüber den EU-Zielen.",
+  "market.co2": "Neuwagen-CO2",
+  "market.co2Short": "CO2",
+  "market.co2Base": "Basisszenario",
+  "market.baseShort": "Basis",
+  "market.target": "EU-Flottenziel",
+  "market.targetLabel": "EU-Ziel {value}",
+  "market.co2Note":
+    "Das EU-Ziel gilt für die Verkäufe jedes Herstellers in der ganzen EU, nicht für ein Land. Die Lücke zeigt, wie weit die Nachfrage allein zurückbleibt; Hersteller schließen sie über Preise und Mix, was dieses Modell nicht simuliert.",
+  "market.fleetTotal": "Bestand",
+  "market.afir": "AFIR-Leistung",
+  "market.afirShort": "AFIR",
+  "market.baseBev": "BEV-Grenze in der Basis",
+  "market.baseNote":
+    "Die gestrichelte Linie zeigt, wo das BEV-Band im Basisszenario beginnen würde; der Abstand zum Band ist die Wirkung dieses Szenarios.",
+  "market.note.bonusEnd": "Bonus endet",
+  "market.note.zev": "Regel 2035",
+  "market.readingNotes": "So liest man das",
+  "market.read1":
+    "Die Prognose startet beim beobachteten Mix 2025 und bewegt sich auf den Mix zu, den Kosten und Adoptergruppen nahelegen, mit etwa 15 % der Lücke pro Jahr. So verhalten sich die Märkte laut Anpassung an 2019 bis 2025.",
+  "market.read2":
+    "Angekündigte Förderenden ziehen Käufe vor: Das Jahr vor dem Ende steigt, das Jahr danach fällt ab. Mit Daten bis 2023 angepasst, schätzt das Modell den deutschen BEV-Anteil 2024 auf 14,0 % gegenüber 13,5 % tatsächlich.",
+  "market.read3":
+    "Ab 2035 dürfen nach geltendem Recht nur emissionsfreie Autos verkauft werden; der Sprung auf 100 % ist also Recht, keine Nachfrageprognose. Szenario S5 zeigt den Markt ohne die Regel.",
+  "tco.title": "TCO-Labor",
+  "tco.lead":
+    "Was ein Auto über die Haltedauer kostet, Posten für Posten, für einen Markt, eine Klasse und einen Käufer. Das Verhältnis zum Benziner treibt die Prognose: unter 1 ist die Alternative günstiger.",
+  "tco.yearLabel": "Kaufjahr",
+  "tco.kpi.ratio": "Kostenverhältnis BEV zu Benziner",
+  "tco.kpi.cheaper": "das BEV ist günstiger",
+  "tco.kpi.dearer": "das BEV ist teurer",
+  "tco.kpi.diff": "BEV minus Benziner über {years} Jahre",
+  "tco.kpi.diffNote": "negativ = BEV günstiger",
+  "tco.kpi.parity": "Kostengleichheit ab",
+  "tco.kpi.parityNote": "erstes Jahr, ab dem das BEV bei höchstens 1 bleibt",
+  "tco.notOffered": "in dieser Klasse nicht angeboten",
+  "tco.chart.components": "Gesamtbetriebskosten nach Posten",
+  "tco.chart.componentsSub":
+    "Barwert über {years} Jahre für ein {year} gekauftes Auto. Kosten nach rechts, Gutschriften (Förderung, Restwert, Steuerersparnis) nach links.",
+  "tco.chart.componentsAria":
+    "Balkendiagramm der Gesamtbetriebskosten nach Posten und Antriebsart. Summe: Benziner {ice}, BEV {bev}. Die Tabellenansicht enthält alle Werte.",
+  "tco.chart.ratio": "Kostenverhältnis zum Benziner",
+  "tco.chart.ratioSub":
+    "Gesamtkosten jeder Antriebsart geteilt durch die des Benziners, nach Kaufjahr. Unter der Linie ist die Alternative günstiger.",
+  "tco.chart.ratioAria":
+    "Liniendiagramm der Kostenverhältnisse zum Benziner, 2018 bis 2040. BEV-Verhältnis {ratio} im Jahr {year}.",
+  "tco.iceLine": "Benziner = 1",
+  "tco.parityMark": "Gleichheit {year}",
+  "tco.component": "Posten",
+  "tco.c.price": "Kaufpreis",
+  "tco.c.registrationTax": "Zulassungssteuer",
+  "tco.c.grant": "Förderung",
+  "tco.c.energy": "Energie",
+  "tco.c.maintenance": "Wartung",
+  "tco.c.insurance": "Versicherung",
+  "tco.c.tax": "Kfz-Steuer",
+  "tco.c.bik": "Dienstwagensteuer",
+  "tco.c.shield": "Steuerersparnis",
+  "tco.c.residual": "Restwert",
+  "tco.c.total": "Summe",
+  "tco.howTitle": "Was in der Zahl steckt",
+  "tco.how.private":
+    "Privatkäufer: Preis mit Mehrwertsteuer nach Händlerrabatt, {years} Jahre Haltedauer, Kosten real abgezinst, Restwert am Ende.",
+  "tco.how.company":
+    "Dienstwagen: Preis ohne Mehrwertsteuer, {years} Jahre, Kosten abzüglich der Steuerersparnis des Unternehmens, plus die Steuer des Fahrers auf den geldwerten Vorteil.",
+  "tco.how.real":
+    "Alle Beträge in realen Euro von 2025; Kraftstoff kehrt nach 2026 auf den Preis von 2025 zurück (die Spitze 2026 ist Szenario S6), dazu ETS2 ab 2028.",
+  "tco.how.energy":
+    "Der BEV-Strom folgt dem Mix aus Laden zu Hause und öffentlich im jeweiligen Markt; der reale Verbrauch liegt über dem WLTP-Wert.",
+  "tco.how.noHome":
+    "Ohne Wallbox zahlt das BEV öffentliche Ladepreise; das Modell legt zusätzlich eine kalibrierte Hürde auf dieses Verhältnis.",
+  "tco.how.sources":
+    "Preise, Steuern, Förderungen und Energie haben jeweils eine Quelle in der Annahmen-Arbeitsmappe (Datenbericht, D1 bis D15).",
+  "seg.title": "Adoptergruppen",
+  "seg.lead":
+    "Fünf Gruppen je Markt, jede wechselt bei ihrem eigenen Kostenverhältnis. Ihre Größe stammt aus dem, was Fahrer in der EU-Verbraucherumfrage zum BEV-Kauf gesagt haben.",
+  "seg.vintage.title": "Umfragedaten von 2023",
+  "seg.vintage.body":
+    "Die Gruppengrößen stammen aus dem {survey} (Feldzeit {fieldwork}). Einstellungen können sich seitdem verschoben haben; die veröffentlichten Anteile der Welle 2025 weichen nur um wenige Punkte ab, ihre Mikrodaten sind aber noch nicht verfügbar. Innovatoren sind der BEV-Anteil am Pkw-Bestand 2023 (ACEA).",
+  "seg.chart.title": "Gruppengrößen nach Markt",
+  "seg.chart.sub": "Anteil der Fahrer je Gruppe mit 95-%-Intervall (Stichprobengröße n).",
+  "seg.group": "Gruppe",
+  "seg.question.title": "Die Umfragefrage",
+  "seg.question.body":
+    "Fahrer ohne BEV wurden gefragt, ob sie den Kauf eines BEV erwägen und wann: in 0 bis 2, 2 bis 3, 3 bis 5 oder 5 bis 10 Jahren, ja ohne Zeitrahmen, weiß nicht oder nein.",
+  "seg.question.mapping":
+    "Die Antworten werden als Stufen der Festlegung zugeordnet: ein Plan innerhalb von 3 Jahren macht einen frühen Adopter, 3 bis 10 Jahre die frühe Mehrheit, offen ohne Plan die späte Mehrheit, nein einen Nachzügler.",
+  "seg.thresholds.title": "Wo jede Gruppe wechselt",
+  "seg.thresholds.body":
+    "Kalibriertes Kostenverhältnis, ab dem ein typisches Mitglied jeder Gruppe das BEV wählt (Benziner = 1). Die Gruppen streuen um diese Werte, und jeder Markt verschiebt sie etwas.",
+  "seg.thresholds.note": "Angepasst an die Zulassungen 2019 bis 2025 in allen sechs Märkten.",
+  "seg.credit":
+    "EAFO Consumer Monitor 2023, VUB-MOBI für die Europäische Kommission (GD MOVE), CC BY-SA 4.0 · ACEA, Vehicles on European roads 2025.",
+  "group.innovators": "Innovatoren",
+  "group.early-adopters": "Frühe Adopter",
+  "group.early-majority": "Frühe Mehrheit",
+  "group.late-majority": "Späte Mehrheit",
+  "group.laggards": "Nachzügler",
+  "group.innovators.answers": "fahren schon ein BEV",
+  "group.early-adopters.answers": "Plan innerhalb von 3 Jahren",
+  "group.early-majority.answers": "in 3 bis 10 Jahren",
+  "group.late-majority.answers": "ja ohne Zeitrahmen oder weiß nicht",
+  "group.laggards.answers": "nein",
+  "overview.bev2025": "BEV-Anteil 2025 (beobachtet)",
+  "overview.parity": "Kostengleichheit, Mittelklasse",
+  "overview.parityBy": "bis {year}",
+  "overview.co2vsTarget": "zum EU-Ziel {target} g/km",
 };

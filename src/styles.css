@@ -26,7 +26,10 @@
 
 /* Layout concept: a market planner's model room. Monochrome zinc surfaces, one accent, mono for
    every share, ratio, year and euro. Tokens are light on :root, dark redefined twice (system +
-   toggle). The accent is a placeholder until TP P11 picks it from three options. */
+   toggle). Accent: violet, chosen on day 4 because the powertrain series already use amber, blue
+   and teal (alternatives offered to Nico: rose, slate). Powertrain colours were validated with
+   the dataviz validator on white and on #18181b (adjacent CVD ΔE ≥ 18); ICE is a neutral grey on
+   purpose: it is "the incumbent", and every series is also labelled directly. */
 :root {
   --bg: #fafafa;
   --surface: #ffffff;
@@ -34,8 +37,16 @@
   --fg: #18181b;
   --fg-muted: #52525b;
   --border: #e4e4e7;
-  --accent: #0f766e; /* placeholder until the accent is picked in TP P11 */
+  --accent: #6d28d9;
   --accent-fg: #ffffff;
+  --accent-soft: #ede9fe;
+  --pt-ice: #a1a1aa;
+  --pt-fhev: #f2a600;
+  --pt-phev: #257de0;
+  --pt-bev: #00b894;
+  --chart-grid: #e4e4e7;
+  --chart-axis: #71717a;
+  --forecast-tint: rgba(109, 40, 217, 0.04);
   --ok: #15803d;
   --warn: #b45309;
   --block: #b91c1c;
@@ -50,8 +61,16 @@
     --fg: #fafafa;
     --fg-muted: #a1a1aa;
     --border: #3f3f46;
-    --accent: #2dd4bf;
+    --accent: #a78bfa;
     --accent-fg: #09090b;
+    --accent-soft: #2e1065;
+    --pt-ice: #71717a;
+    --pt-fhev: #d28e05;
+    --pt-phev: #338ced;
+    --pt-bev: #00a888;
+    --chart-grid: #27272a;
+    --chart-axis: #a1a1aa;
+    --forecast-tint: rgba(167, 139, 250, 0.05);
     --ok: #4ade80;
     --warn: #fbbf24;
     --block: #f87171;
@@ -65,8 +84,16 @@
   --fg: #fafafa;
   --fg-muted: #a1a1aa;
   --border: #3f3f46;
-  --accent: #2dd4bf;
+  --accent: #a78bfa;
   --accent-fg: #09090b;
+  --accent-soft: #2e1065;
+  --pt-ice: #71717a;
+  --pt-fhev: #d28e05;
+  --pt-phev: #338ced;
+  --pt-bev: #00a888;
+  --chart-grid: #27272a;
+  --chart-axis: #a1a1aa;
+  --forecast-tint: rgba(167, 139, 250, 0.05);
   --ok: #4ade80;
   --warn: #fbbf24;
   --block: #f87171;
@@ -82,6 +109,11 @@
   --color-line: var(--border);
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-pt-ice: var(--pt-ice);
+  --color-pt-fhev: var(--pt-fhev);
+  --color-pt-phev: var(--pt-phev);
+  --color-pt-bev: var(--pt-bev);
   --color-ok: var(--ok);
   --color-warn: var(--warn);
   --color-block: var(--block);
@@ -122,5 +154,19 @@ code {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Charts scroll inside their frame on narrow screens; the page never scrolls sideways. */
+.chart-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+@media (forced-colors: active) {
+  .pt-swatch {
+    forced-color-adjust: none;
   }
 }

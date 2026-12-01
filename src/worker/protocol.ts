@@ -1,3 +1,5 @@
+import type { Forecast, ForecastScenario } from "../model/forecast";
+
 // Messages between the page and the model worker. Plain data only, so the same functions can
 // also run on the main thread when a frame refuses workers.
 
@@ -12,3 +14,8 @@ export type SpikeResult = {
   millis: number;
   where: "worker" | "main thread";
 };
+
+export type ForecastRequest = { kind: "forecast"; id: number; scenario: ForecastScenario };
+export type ForecastReply =
+  | { kind: "forecast"; id: number; ok: true; forecast: Forecast; millis: number }
+  | { kind: "forecast"; id: number; ok: false; error: string };
