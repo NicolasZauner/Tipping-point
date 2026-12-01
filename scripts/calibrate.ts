@@ -22,9 +22,18 @@ import { PRIOR, type Params } from "../src/model/market";
 import { normalQuantile } from "../src/model/normal";
 import { createRng } from "../src/model/rng";
 
+import { existsSync, readFileSync } from "node:fs";
 const quick = process.argv.includes("--quick");
+// Warm start from the previous fit when there is one (new parameters start at their prior).
+const prev = existsSync("src/data/generated/calibration.json")
+  ? (JSON.parse(readFileSync("src/data/generated/calibration.json", "utf8")) as {
+      params?: Partial<Params>;
+      backtest?: { params?: Record<string, Partial<Params>> };
+    })
+  : {};
+const warm = (p?: Partial<Params>): Params => ({ ...PRIOR, ...p });
 const STARTS = quick ? 2 : 8;
-const EVALS = quick ? 1500 : 6000;
+const EVALS = quick ? 1500 : 9000;
 const inp = loadInputs();
 const log = (...a: unknown[]) => console.log(new Date().toISOString().slice(11, 19), ...a);
 const keys = ["BEV", "PHEV", "FHEV"] as const;
@@ -54,6 +63,7 @@ const truth: Params = {
   gamma: { DE: 0.05, FR: 0.0, ES: -0.12, IT: -0.1, NL: 0.12, BE: 0.02 },
   lambda: 0.45,
   pullForward: 0.2,
+  appealBevMarket: { DE: 0, FR: -0.03, ES: -0.05, IT: -0.06, NL: 0.1, BE: 0.04 },
 };
 const rng = createRng(2026);
 const synthetic = history(2025).map((h) => {
@@ -84,7 +94,7 @@ log(
 // 2. Calibration on 2018-2025.
 log("calibration", STARTS, "starts", EVALS, "evals");
 const hist = history(2025);
-const fit = calibrate(hist, { starts: STARTS, maxEvals: EVALS });
+const fit = calibrate(hist, { starts: STARTS, maxEvals: EVALS, start: warm(prev.params) });
 log(
   "calibrated",
   fit.objective.toFixed(1),
@@ -109,7 +119,11 @@ const rows: BacktestRow[] = [];
 const fits: Record<number, Params> = {};
 for (const origin of [2021, 2022, 2023]) {
   log("backtest origin", origin);
-  const f = calibrate(history(origin), { starts: quick ? 1 : 4, maxEvals: EVALS });
+  const f = calibrate(history(origin), {
+    starts: quick ? 1 : 4,
+    maxEvals: EVALS,
+    start: warm(prev.backtest?.params?.[String(origin)]),
+  });
   fits[origin] = f.params;
   for (const m of MARKETS)
     rows.push(...backtestForecast(inp, m, groupSizesFor(m), f.params, origin, 2));

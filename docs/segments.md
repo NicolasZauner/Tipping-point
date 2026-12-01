@@ -147,3 +147,9 @@ CC BY-SA 4.0. The dataset holds EU totals only, no market breakdown.
 2. Is "I don't know" better placed with the late majority (default) or the laggards?
 3. Does Spain's and Italy's large early group, absorbed by γ, sit right with you, or would you
    rather cap the early group at the "BEV as next car" share plus the 2 to 3 year planners?
+
+## To do: newer consumer data (Nico, 1 Dec 2026)
+
+The groups rest on the 2023 wave. Nico wants newer data soon; see data report D16 for the
+candidates and the plan. Statista is out. The 2025 EAFO wave is too thin per country (about 100
+respondents each) until VUB shares the microdata or country tables.
