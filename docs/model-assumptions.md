@@ -47,14 +47,63 @@ calibration (day 3) replaces the priors.
 | M18 | S3 (company push) is a proxy: the proposed EU rules for corporate fleets aren't final, so the scenario gives company BEVs a €5,000 cost advantage from 2030 in all six markets.                                                                              | `scenarios.ts`          | Shows the size of the lever; swap in the real rule once it's adopted.                                                                                   |
 | M19 | S5 (2035 softened) drops the 2035 switch entirely and raises BEV prices 5% from 2030 (smaller OEM compliance discounts). The real proposal keeps a 90% (Commission) or 87.5% plus steel credits (ENVI) cut, so S5 overstates the non-BEV share after 2035.   | `scenarios.ts`          | The model has no fleet-CO2 constraint per OEM; S5 is the "no 2035 rule" bound.                                                                          |
 
-## What the uncalibrated prior run shows (to be fixed on day 3)
+## What calibration found (day 3, full run)
 
-With the spec's priors (no appeal constants, no market shifts), BEV jumps from its 2025 level to
-about 38-42% in 2026 in Germany, France and Spain. That is the behaviour the spec predicted:
-TCO alone says BEVs already pay off for most private buyers with a home charger (Germany 2026,
-medium car: BEV at 0.97 of ICE), yet most buyers still don't buy one. Calibration on 2018-2025
-fits the appeal constants and market shifts that capture range, charging and habit, and should
-remove the jump. Nothing from the prior run goes on screen as a forecast.
+Numbers are in `docs/calibration-results.md`, generated from `calibration.json`. The prior-run jump
+to about 40% BEV in 2026 is gone: Germany now goes 19% (2025) → 21% (2026) → 30% (2030).
+
+The model beats both naive baselines out of sample: one- and two-year-ahead error of 2.4 points,
+against 3.4 for "last value" and 3.5 for "last trend". It wins in every market except Germany,
+where carrying 2023 forward happens to beat it (3.4 against 3.2), and on PHEV (2.9 against 2.7).
+
+Flags, worst first:
+
+- **C1 Germany's 2024 bonus cliff isn't reproduced (S1).** Fitted on data to 2023, the model
+  predicts 19.9% BEV for 2024; the actual was 13.5%. Two reasons. The fitted adjustment speed is slow
+  (λ = 0.15, so only 15% of the gap to equilibrium closes each year), and the model has no
+  pull-forward: buyers rushed to register in December 2023 before the bonus ended, which emptied
+  early 2024. A pull-forward term (a share of next year's demand moved into the last year of a
+  grant) would fix this; it's a model change, so it waits for your call.
+- **C2 Slow adjustment and noisy choice.** λ = 0.15 and choice noise τ = 0.095 (prior 0.6 and
+  0.03) both sit more than 2 prior sd from their priors. The data prefer a market that drifts
+  slowly towards a fuzzy equilibrium over one that jumps to a sharp one. That damps every scenario
+  effect in the first years, so scenario gaps grow towards 2030 rather than appearing at once.
+- **C3 Novelty constants hit their bounds.** PHEV novelty went to 1.0 (PHEVs cost no novelty)
+  and full-hybrid novelty went to 0. The data don't support a separate novelty step for the two
+  hybrids; the appeal constants do that work. Harmless for forecasts, but the novelty parameter
+  shouldn't be shown as a finding.
+- **C4 The Netherlands and Belgium fit worst.** The Netherlands 2024-2025 runs 6 to 11 points
+  below observed BEV (40% observed, 30% fitted in 2025), and Belgium 2019-2021 runs 4 to 9 points
+  above observed. Belgium is the company-car tax history (M2); the Netherlands is probably the 2025
+  rush before the 2026 bijtelling and MRB changes. Both markets start the forecast from the
+  observed 2025 split, so the gap doesn't carry into 2026, but the Dutch forecast drifts down
+  (39% → 37% by 2030) as its tax advantages shrink.
+- **C5 Recovery is a near pass.** Every parameter comes back within 0.63 prior sd of the truth (pass:
+  2), but the worst noise-free share is 0.6 points off (pass: 0.5). BEV appeal and the laggard
+  threshold trade off against each other (both shift BEV utility), so their individual values are
+  less certain than their combined effect.
+- **C6 The 2035 step (M17).** All six markets jump to 100% BEV in 2035 from 22% (Spain) to 59%
+  (Belgium) in 2034. That's current law in a demand-only model. The fleet-CO2 chart will show the
+  gap to the 2030 target (49.5 g/km), which this demand forecast misses by a wide margin; real OEMs
+  would discount BEVs to close it.
+
+## Scenario results (calibrated, BEV share of new cars in 2030)
+
+|                                                 | DE   | FR   | ES   | IT   | NL   | BE   |
+| ----------------------------------------------- | ---- | ---- | ---- | ---- | ---- | ---- |
+| Base                                            | 30.4 | 30.3 | 15.3 | 12.4 | 36.9 | 49.3 |
+| S2 Plan Auto+ to 2030 (€4,000)                  |      |      | 19.6 |      |      |      |
+| S3 Company push (€5,000 from 2030)              | 32.3 | 31.9 | 16.4 | 13.7 | 38.5 | 50.3 |
+| S4 China price war (−15% small and medium BEVs) | 33.3 | 34.4 | 19.1 | 15.9 | 40.7 | 52.2 |
+| S5 2035 softened                                | 29.5 | 29.5 | 14.6 | 11.8 | 36.1 | 48.4 |
+| S6 Conflict persists (2026 fuel to 2030)        | 31.8 | 31.3 | 15.6 | 12.7 | 38.0 | 50.1 |
+
+S1 (Germany, hindcast from 2023): 2024 predicted 19.9% against 13.5% actual; 2025 predicted 21.4%
+against 19.1%. Goal seek on S2: Spain reaches 20% BEV in 2030 with a €4,340 private bonus and 25%
+with €8,200; 15% needs no bonus (the base already gets there), and 40% is out of reach under the
+€15,000 lever cap. Driver chart for Germany 2030, largest swing first: BEV price ±15% (41.9% to
+20.7%), BEV residual value ±10 points (23.9% to 37.7%), fuel price ±25% (26.5% to 34.2%), a €3,000
+BEV grant (30.4% to 38.0%). Golden snapshot: `tests/golden/__snapshots__/scenarios.json`.
 
 ## Cross-checks done
 

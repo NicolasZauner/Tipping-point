@@ -17,7 +17,7 @@ import { LEVERS, type LeverKey } from "./levers";
 import { PRIOR, runMarket, type Params, type YearResult } from "./market";
 
 type CalibrationFile = { params?: Params; backtest?: { params?: Record<string, Params> } };
-const cal = calibration as CalibrationFile;
+const cal = calibration as unknown as CalibrationFile;
 /** Parameters fitted on 2018-2025 (scripts/calibrate.ts); the prior if the file has none. */
 export const CALIBRATED: Params = cal.params ?? PRIOR;
 /** Parameters fitted on data to 2023 only, for the bonus-cliff hindcast. */
