@@ -117,6 +117,23 @@ This keeps every share in [0, 1] and every cell summing to 1. The 2025 starting 
 are the fitted 2025 cell shares raked (iterative proportional fitting) so that, summed over
 cells, they match the observed 2025 powertrain split exactly.
 
+### Pull-forward from announced grant cuts (added 1 Dec 2026)
+
+When a grant end or cut is known ahead (`endNotice` = announced, or a scenario's own grant lever
+dropping), some buyers who would have bought in the next 12 months buy before the deadline. For
+a cut on day c that removes the share r of the cell's grant for powertrain k:
+
+```latex
+M = \varphi\, r\, S_{y+1,k}, \qquad \Delta S_{y,k} = +M\,(1-f), \qquad \Delta S_{y+1,k} = -M\,(1-f)
+```
+
+where f is the part of the 12-month window after c that still falls in year y (0 for a cut on
+31 December, 122/365 for one on 31 August). The shift is laid on top of the adjusted shares and
+doesn't enter the adjustment state: it changes timing, not taste. The other powertrains in the
+cell scale so it still sums to 1. If the start year holds a rush (a backtest from 2022, say),
+the start is de-rushed first so that the observed start split is still matched. Surprise ends
+and budgets that ran out move nothing.
+
 Registrations:
 
 ```latex
@@ -167,8 +184,9 @@ Parameters θ and their priors (mean, standard deviation):
 | Taste spread τ                         | 0.03 (0.02)          | Positive                                                                            |
 | No-home-charger hurdle                 | 0.08 (0.05)          | Non-negative                                                                        |
 | Adjustment speed λ                     | 0.6 (0.2)            | In (0, 1]                                                                           |
+| Pull-forward φ                         | 0.15 (0.10)          | In (0, 1); share of the next 12 months bought ahead when a grant ends completely    |
 
-That's 20 parameters against 144 observations (6 markets × 8 years × 3 shares). The objective
+That's 21 parameters against 144 observations (6 markets × 8 years × 3 shares). The objective
 is penalised least squares:
 
 ```latex

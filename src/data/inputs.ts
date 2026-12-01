@@ -100,8 +100,12 @@ const grant = z
     bev: z.number().nonnegative(),
     phev: z.number().nonnegative(),
     priceCapGross: z.number().positive().nullable(),
+    /** Lower price bound of an upper tier (gross); null = no floor. */
+    priceFloorGross: z.number().positive().nullable(),
     buyer: z.enum(["private", "company"]),
     reach: z.number().gt(0).lte(1),
+    /** How buyers learned of the end date; only "announced" ends pull demand forward. */
+    endNotice: z.enum(["announced", "surprise", "budget", "successor"]),
     source: sourceSchema,
     confidence: z.enum(["high", "medium", "low"]),
     note: z.string().min(10),

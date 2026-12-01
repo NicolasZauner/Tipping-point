@@ -53,6 +53,7 @@ const truth: Params = {
   appeal: { BEV: -0.12, PHEV: -0.05, FHEV: 0.04 },
   gamma: { DE: 0.05, FR: 0.0, ES: -0.12, IT: -0.1, NL: 0.12, BE: 0.02 },
   lambda: 0.45,
+  pullForward: 0.2,
 };
 const rng = createRng(2026);
 const synthetic = history(2025).map((h) => {

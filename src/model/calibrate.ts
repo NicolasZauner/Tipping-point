@@ -33,11 +33,12 @@ export const PRIOR_SD = {
   tau: 0.02,
   hurdle: 0.05,
   lambda: 0.2,
+  pullForward: 0.1,
 };
 
 const logit = (p: number) => Math.log(p / (1 - p));
 const expit = (z: number) => 1 / (1 + Math.exp(-z));
-export const N_PARAMS = 20;
+export const N_PARAMS = 21;
 
 /** Natural parameters to the unconstrained vector the optimiser moves in. */
 export function toVector(p: Params): number[] {
@@ -54,6 +55,7 @@ export function toVector(p: Params): number[] {
     Math.log(p.tau),
     Math.log(p.hurdle),
     logit(p.lambda),
+    logit(p.pullForward),
   ];
 }
 
@@ -69,6 +71,7 @@ export function fromVector(x: number[]): Params {
     tau: Math.exp(g(17)),
     hurdle: Math.exp(g(18)),
     lambda: expit(g(19)),
+    pullForward: expit(g(20)),
   };
 }
 
@@ -85,6 +88,7 @@ export function penalty(p: Params): number {
   t += sq(p.tau, PRIOR.tau, PRIOR_SD.tau);
   t += sq(p.hurdle, PRIOR.hurdle, PRIOR_SD.hurdle);
   t += sq(p.lambda, PRIOR.lambda, PRIOR_SD.lambda);
+  t += sq(p.pullForward, PRIOR.pullForward, PRIOR_SD.pullForward);
   return t;
 }
 

@@ -8250,7 +8250,9 @@
    "phev": 3000,
    "priceCapGross": 71400,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 1.0,
+   "endNotice": "successor",
    "source": {
     "title": "Elektromobilität (Umweltbonus, bis 18.12.2023)",
     "publisher": "BAFA",
@@ -8267,14 +8269,35 @@
    "phev": 4500,
    "priceCapGross": 47600,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 1.0,
+   "endNotice": "successor",
    "source": {
     "title": "Elektromobilität (Umweltbonus, bis 18.12.2023)",
     "publisher": "BAFA",
     "url": "https://www.bafa.de/DE/Energie/Energieeffizienz/Elektromobilitaet/elektromobilitaet_node.html"
    },
    "confidence": "medium",
-   "note": "Raised Umweltbonus; €5,000 / €3,750 between €40,000 and €65,000 net (cap shown for the lower tier)."
+   "note": "Raised Umweltbonus, lower tier (net price up to €40,000)."
+  },
+  {
+   "market": "DE",
+   "start": "2020-02-18",
+   "end": "2020-07-07",
+   "bev": 5000,
+   "phev": 3750,
+   "priceCapGross": 77350,
+   "buyer": "private",
+   "priceFloorGross": 47600,
+   "reach": 1.0,
+   "endNotice": "successor",
+   "source": {
+    "title": "Elektromobilität (Umweltbonus, bis 18.12.2023)",
+    "publisher": "BAFA",
+    "url": "https://www.bafa.de/DE/Energie/Energieeffizienz/Elektromobilitaet/elektromobilitaet_node.html"
+   },
+   "confidence": "medium",
+   "note": "Raised Umweltbonus, upper tier (net price €40,000 to €65,000)."
   },
   {
    "market": "DE",
@@ -8284,14 +8307,35 @@
    "phev": 6750,
    "priceCapGross": 47600,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 1.0,
+   "endNotice": "announced",
    "source": {
     "title": "Elektromobilität (Umweltbonus, bis 18.12.2023)",
     "publisher": "BAFA",
     "url": "https://www.bafa.de/DE/Energie/Energieeffizienz/Elektromobilitaet/elektromobilitaet_node.html"
    },
    "confidence": "medium",
-   "note": "Innovationsprämie doubled the federal share; €7,500 / €5,625 between €40,000 and €65,000 net."
+   "note": "Innovationsprämie doubled the federal share, lower tier (net price up to €40,000). The 2023 cut (BEV to €6,750, PHEV to zero) was announced on 26 July 2022."
+  },
+  {
+   "market": "DE",
+   "start": "2020-07-08",
+   "end": "2022-12-31",
+   "bev": 7500,
+   "phev": 5625,
+   "priceCapGross": 77350,
+   "buyer": "private",
+   "priceFloorGross": 47600,
+   "reach": 1.0,
+   "endNotice": "announced",
+   "source": {
+    "title": "Elektromobilität (Umweltbonus, bis 18.12.2023)",
+    "publisher": "BAFA",
+    "url": "https://www.bafa.de/DE/Energie/Energieeffizienz/Elektromobilitaet/elektromobilitaet_node.html"
+   },
+   "confidence": "medium",
+   "note": "Innovationsprämie, upper tier (net price €40,000 to €65,000); cut announced on 26 July 2022."
   },
   {
    "market": "DE",
@@ -8301,14 +8345,168 @@
    "phev": 0,
    "priceCapGross": 47600,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 1.0,
+   "endNotice": "surprise",
    "source": {
     "title": "Elektromobilität (Umweltbonus, bis 18.12.2023)",
     "publisher": "BAFA",
     "url": "https://www.bafa.de/DE/Energie/Energieeffizienz/Elektromobilitaet/elektromobilitaet_node.html"
    },
    "confidence": "medium",
-   "note": "BEV only, €4,500 federal plus €2,250 manufacturer; private buyers only from September; applications stopped after 17 December 2023 (BAFA: ended as of 18 December)."
+   "note": "BEV only, €4,500 federal plus €2,250 manufacturer; private buyers only from September; applications stopped after 17 December 2023 (BAFA: ended as of 18 December). The end was announced on 16 December, a day ahead."
+  },
+  {
+   "market": "DE",
+   "start": "2023-01-01",
+   "end": "2023-12-17",
+   "bev": 4500,
+   "phev": 0,
+   "priceCapGross": 77350,
+   "buyer": "private",
+   "priceFloorGross": 47600,
+   "reach": 1.0,
+   "endNotice": "surprise",
+   "source": {
+    "title": "Elektromobilität (Umweltbonus, bis 18.12.2023)",
+    "publisher": "BAFA",
+    "url": "https://www.bafa.de/DE/Energie/Energieeffizienz/Elektromobilitaet/elektromobilitaet_node.html"
+   },
+   "confidence": "medium",
+   "note": "2023 upper tier (net price €40,000 to €65,000): €3,000 federal plus €1,500 manufacturer; ended at short notice."
+  },
+  {
+   "market": "DE",
+   "start": "2016-07-02",
+   "end": "2020-02-17",
+   "bev": 4000,
+   "phev": 3000,
+   "priceCapGross": 71400,
+   "buyer": "company",
+   "priceFloorGross": null,
+   "reach": 1.0,
+   "endNotice": "successor",
+   "source": {
+    "title": "Elektromobilität (Umweltbonus, bis 18.12.2023)",
+    "publisher": "BAFA",
+    "url": "https://www.bafa.de/DE/Energie/Energieeffizienz/Elektromobilitaet/elektromobilitaet_node.html"
+   },
+   "confidence": "medium",
+   "note": "Umweltbonus for company buyers (same amounts as private)."
+  },
+  {
+   "market": "DE",
+   "start": "2020-02-18",
+   "end": "2020-07-07",
+   "bev": 6000,
+   "phev": 4500,
+   "priceCapGross": 47600,
+   "buyer": "company",
+   "priceFloorGross": null,
+   "reach": 1.0,
+   "endNotice": "successor",
+   "source": {
+    "title": "Elektromobilität (Umweltbonus, bis 18.12.2023)",
+    "publisher": "BAFA",
+    "url": "https://www.bafa.de/DE/Energie/Energieeffizienz/Elektromobilitaet/elektromobilitaet_node.html"
+   },
+   "confidence": "medium",
+   "note": "Raised Umweltbonus for company buyers, lower tier."
+  },
+  {
+   "market": "DE",
+   "start": "2020-02-18",
+   "end": "2020-07-07",
+   "bev": 5000,
+   "phev": 3750,
+   "priceCapGross": 77350,
+   "buyer": "company",
+   "priceFloorGross": 47600,
+   "reach": 1.0,
+   "endNotice": "successor",
+   "source": {
+    "title": "Elektromobilität (Umweltbonus, bis 18.12.2023)",
+    "publisher": "BAFA",
+    "url": "https://www.bafa.de/DE/Energie/Energieeffizienz/Elektromobilitaet/elektromobilitaet_node.html"
+   },
+   "confidence": "medium",
+   "note": "Raised Umweltbonus for company buyers, upper tier."
+  },
+  {
+   "market": "DE",
+   "start": "2020-07-08",
+   "end": "2022-12-31",
+   "bev": 9000,
+   "phev": 6750,
+   "priceCapGross": 47600,
+   "buyer": "company",
+   "priceFloorGross": null,
+   "reach": 1.0,
+   "endNotice": "announced",
+   "source": {
+    "title": "Elektromobilität (Umweltbonus, bis 18.12.2023)",
+    "publisher": "BAFA",
+    "url": "https://www.bafa.de/DE/Energie/Energieeffizienz/Elektromobilitaet/elektromobilitaet_node.html"
+   },
+   "confidence": "medium",
+   "note": "Innovationsprämie for company buyers, lower tier; the 2023 cut was announced on 26 July 2022."
+  },
+  {
+   "market": "DE",
+   "start": "2020-07-08",
+   "end": "2022-12-31",
+   "bev": 7500,
+   "phev": 5625,
+   "priceCapGross": 77350,
+   "buyer": "company",
+   "priceFloorGross": 47600,
+   "reach": 1.0,
+   "endNotice": "announced",
+   "source": {
+    "title": "Elektromobilität (Umweltbonus, bis 18.12.2023)",
+    "publisher": "BAFA",
+    "url": "https://www.bafa.de/DE/Energie/Energieeffizienz/Elektromobilitaet/elektromobilitaet_node.html"
+   },
+   "confidence": "medium",
+   "note": "Innovationsprämie for company buyers, upper tier."
+  },
+  {
+   "market": "DE",
+   "start": "2023-01-01",
+   "end": "2023-08-31",
+   "bev": 6750,
+   "phev": 0,
+   "priceCapGross": 47600,
+   "buyer": "company",
+   "priceFloorGross": null,
+   "reach": 1.0,
+   "endNotice": "announced",
+   "source": {
+    "title": "Funding for electric cars from September 2023 for private individuals and non-profit organisations",
+    "publisher": "BMWK",
+    "url": "https://www.bundeswirtschaftsministerium.de/Redaktion/EN/Pressemitteilungen/2022/08/20220811-funding-for-electric-cars-from-september-2023-for-private-individuals-and-non-profit-organisations.html"
+   },
+   "confidence": "medium",
+   "note": "Company buyers lost eligibility from 1 September 2023, announced by the economy ministry in July and August 2022. Lower tier."
+  },
+  {
+   "market": "DE",
+   "start": "2023-01-01",
+   "end": "2023-08-31",
+   "bev": 4500,
+   "phev": 0,
+   "priceCapGross": 77350,
+   "buyer": "company",
+   "priceFloorGross": 47600,
+   "reach": 1.0,
+   "endNotice": "announced",
+   "source": {
+    "title": "Funding for electric cars from September 2023 for private individuals and non-profit organisations",
+    "publisher": "BMWK",
+    "url": "https://www.bundeswirtschaftsministerium.de/Redaktion/EN/Pressemitteilungen/2022/08/20220811-funding-for-electric-cars-from-september-2023-for-private-individuals-and-non-profit-organisations.html"
+   },
+   "confidence": "medium",
+   "note": "Company buyers, 2023 upper tier, until 31 August 2023."
   },
   {
    "market": "DE",
@@ -8318,7 +8516,9 @@
    "phev": 1900,
    "priceCapGross": null,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 0.55,
+   "endNotice": "announced",
    "source": {
     "title": "Fragen und Antworten zur E-Auto-Förderung",
     "publisher": "Bundesministerium für Umwelt (BMUKN)",
@@ -8335,7 +8535,9 @@
    "phev": 0,
    "priceCapGross": null,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 1.0,
+   "endNotice": "successor",
    "source": {
     "title": "Prime « coup de pouce Véhicules particuliers électriques » (successor of the bonus écologique)",
     "publisher": "Service Public",
@@ -8352,7 +8554,9 @@
    "phev": 2000,
    "priceCapGross": 54000,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 1.0,
+   "endNotice": "announced",
    "source": {
     "title": "Prime « coup de pouce Véhicules particuliers électriques » (successor of the bonus écologique)",
     "publisher": "Service Public",
@@ -8369,7 +8573,9 @@
    "phev": 1000,
    "priceCapGross": 56400,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 1.0,
+   "endNotice": "announced",
    "source": {
     "title": "Prime « coup de pouce Véhicules particuliers électriques » (successor of the bonus écologique)",
     "publisher": "Service Public",
@@ -8386,14 +8592,16 @@
    "phev": 0,
    "priceCapGross": 47000,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 1.0,
+   "endNotice": "surprise",
    "source": {
     "title": "Prime « coup de pouce Véhicules particuliers électriques » (successor of the bonus écologique)",
     "publisher": "Service Public",
     "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F39188"
    },
    "confidence": "medium",
-   "note": "€7,000 for low-income households; price cap €47,000 gross."
+   "note": "€7,000 for low-income households; price cap €47,000 gross. Cut by a decree published on 13 February 2024, in force the next day."
   },
   {
    "market": "FR",
@@ -8403,14 +8611,16 @@
    "phev": 0,
    "priceCapGross": 47000,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 1.0,
+   "endNotice": "surprise",
    "source": {
     "title": "Prime « coup de pouce Véhicules particuliers électriques » (successor of the bonus écologique)",
     "publisher": "Service Public",
     "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F39188"
    },
    "confidence": "medium",
-   "note": "Environmental score required; €7,000 for low incomes."
+   "note": "Environmental score required; €7,000 for low incomes. Cut by a decree published on 1 December 2024, in force the next day."
   },
   {
    "market": "FR",
@@ -8420,7 +8630,9 @@
    "phev": 0,
    "priceCapGross": 47000,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 1.0,
+   "endNotice": "successor",
    "source": {
     "title": "Electric cars: tax benefits and purchase incentives in the 27 EU member states (2025)",
     "publisher": "ACEA",
@@ -8437,7 +8649,9 @@
    "phev": 0,
    "priceCapGross": 47000,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 1.0,
+   "endNotice": "successor",
    "source": {
     "title": "Bonus écologique 2026 (coup de pouce véhicules particuliers électriques)",
     "publisher": "France Carte Grise",
@@ -8454,7 +8668,9 @@
    "phev": 0,
    "priceCapGross": 47000,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 1.0,
+   "endNotice": "announced",
    "source": {
     "title": "Bonus écologique 2026 (coup de pouce véhicules particuliers électriques)",
     "publisher": "France Carte Grise",
@@ -8471,7 +8687,9 @@
    "phev": 1900,
    "priceCapGross": 48400,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 1.0,
+   "endNotice": "successor",
    "source": {
     "title": "Programa MOVES III",
     "publisher": "IDAE",
@@ -8488,7 +8706,9 @@
    "phev": 3500,
    "priceCapGross": 54450,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 0.7,
+   "endNotice": "successor",
    "source": {
     "title": "Programa MOVES III",
     "publisher": "IDAE",
@@ -8505,7 +8725,9 @@
    "phev": 3000,
    "priceCapGross": 54450,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 0.8,
+   "endNotice": "announced",
    "source": {
     "title": "Electric cars: Tax benefits and incentives (2026)",
     "publisher": "ACEA",
@@ -8522,7 +8744,9 @@
    "phev": 2250,
    "priceCapGross": 54450,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 1.0,
+   "endNotice": "announced",
    "source": {
     "title": "Plan MOVES 2026: fin del MOVES III y ayudas del Programa Auto+",
     "publisher": "Movele",
@@ -8539,14 +8763,16 @@
    "phev": 2000,
    "priceCapGross": 61000,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 1.0,
+   "endNotice": "budget",
    "source": {
     "title": "Ecobonus",
     "publisher": "Ministero delle Imprese e del Made in Italy",
     "url": "https://ecobonus.mimit.gov.it/"
    },
    "confidence": "medium",
-   "note": "Ecobonus 0-20 g: €4,000 / €6,000 with scrapping (plus extra bonus in late 2020); 21-70 g: €1,500 / €2,500."
+   "note": "Ecobonus 0-20 g: €4,000 / €6,000 with scrapping (plus extra bonus in late 2020); 21-70 g: €1,500 / €2,500. Funds ran out before the end date."
   },
   {
    "market": "IT",
@@ -8556,7 +8782,9 @@
    "phev": 3000,
    "priceCapGross": 42700,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 1.0,
+   "endNotice": "budget",
    "source": {
     "title": "Ecobonus",
     "publisher": "Ministero delle Imprese e del Made in Italy",
@@ -8573,7 +8801,9 @@
    "phev": 5000,
    "priceCapGross": 42700,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 0.3,
+   "endNotice": "budget",
    "source": {
     "title": "Ecobonus",
     "publisher": "Ministero delle Imprese e del Made in Italy",
@@ -8590,7 +8820,9 @@
    "phev": 0,
    "priceCapGross": 42700,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 0.25,
+   "endNotice": "budget",
    "source": {
     "title": "Pubblicato il decreto incentivi auto elettriche 2025",
     "publisher": "InsideEVs Italia",
@@ -8607,7 +8839,9 @@
    "phev": 0,
    "priceCapGross": 54450,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 1.0,
+   "endNotice": "successor",
    "source": {
     "title": "Subsidieregeling Elektrische Personenauto's Particulieren (SEPP)",
     "publisher": "RVO",
@@ -8624,7 +8858,9 @@
    "phev": 0,
    "priceCapGross": 54450,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 1.0,
+   "endNotice": "budget",
    "source": {
     "title": "Subsidieregeling Elektrische Personenauto's Particulieren (SEPP)",
     "publisher": "RVO",
@@ -8641,14 +8877,16 @@
    "phev": 0,
    "priceCapGross": 54450,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 1.0,
+   "endNotice": "budget",
    "source": {
     "title": "Subsidieregeling Elektrische Personenauto's Particulieren (SEPP)",
     "publisher": "RVO",
     "url": "https://www.rvo.nl/subsidies-financiering/sepp"
    },
    "confidence": "medium",
-   "note": "SEPP for private buyers, €3,350."
+   "note": "SEPP for private buyers, €3,350; the year's budget was used up early."
   },
   {
    "market": "NL",
@@ -8658,7 +8896,9 @@
    "phev": 0,
    "priceCapGross": 54450,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 1.0,
+   "endNotice": "announced",
    "source": {
     "title": "Subsidieregeling Elektrische Personenauto's Particulieren (SEPP)",
     "publisher": "RVO",
@@ -8670,36 +8910,21 @@
   {
    "market": "BE",
    "start": "2024-01-01",
-   "end": "2024-12-31",
+   "end": "2024-11-22",
    "bev": 5000,
    "phev": 0,
    "priceCapGross": 40000,
    "buyer": "private",
+   "priceFloorGross": null,
    "reach": 1.0,
+   "endNotice": "surprise",
    "source": {
-    "title": "Electric cars: tax benefits and purchase incentives in the 27 EU member states (2025)",
-    "publisher": "ACEA",
-    "url": "https://www.acea.auto/fact/electric-cars-tax-benefits-and-incentives-2025/"
+    "title": "Premie voor aankoop van een zero-emissievoertuig (wijzigingen)",
+    "publisher": "VLAIO",
+    "url": "https://www.vlaio.be/nl/subsidies-financiering/subsidiedatabank/wijzigingen/9990"
    },
    "confidence": "medium",
-   "note": "Flanders zero-emission premium for natural persons, gross price ≤ €40,000."
-  },
-  {
-   "market": "BE",
-   "start": "2025-01-01",
-   "end": "2025-12-31",
-   "bev": 4000,
-   "phev": 0,
-   "priceCapGross": 40000,
-   "buyer": "private",
-   "reach": 1.0,
-   "source": {
-    "title": "Electric cars: tax benefits and purchase incentives in the 27 EU member states (2025)",
-    "publisher": "ACEA",
-    "url": "https://www.acea.auto/fact/electric-cars-tax-benefits-and-incentives-2025/"
-   },
-   "confidence": "medium",
-   "note": "Flanders premium reduced to €4,000."
+   "note": "Flanders zero-emission premium for natural persons, gross price ≤ €40,000. The planned 2025-2026 extension was dropped in February 2024, and the last purchase date was brought forward from 31 December to 22 November 2024, announced days ahead (corrected 1 Dec 2026: the workbook had a €4,000 premium for 2025)."
   }
  ],
  "companyCars": {

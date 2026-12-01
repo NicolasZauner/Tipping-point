@@ -64,6 +64,7 @@ const flat = (p: Params): [string, number, number][] => [
   ["choice noise τ", p.tau, PRIOR_SD.tau],
   ["no-home hurdle", p.hurdle, PRIOR_SD.hurdle],
   ["adjustment speed λ", p.lambda, PRIOR_SD.lambda],
+  ["pull-forward φ", p.pullForward ?? 0, PRIOR_SD.pullForward],
 ];
 const truth = flat(c.recovery.truth);
 const rec = flat(c.recovery.recovered);

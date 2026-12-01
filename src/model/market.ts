@@ -16,7 +16,14 @@ import {
 } from "../domain/types";
 import { groupShares, type Shares } from "./choice";
 import { leverValue } from "./levers";
-import { cellTco, effectiveRatios, type CellTco } from "./resolve";
+import {
+  cellTco,
+  dayNumber,
+  effectiveRatios,
+  grantCuts,
+  type CellTco,
+  type GrantCut,
+} from "./resolve";
 
 export type Params = {
   /** Laggard threshold plus four positive gaps upward (late majority … innovators). */
@@ -29,6 +36,9 @@ export type Params = {
   tau: number;
   hurdle: number;
   lambda: number;
+  /** Share of the next 12 months' grant-eligible demand bought before an announced grant end,
+   * scaled by the share of the grant that goes (model spec section 4, pull-forward). */
+  pullForward: number;
 };
 
 /** Priors from model spec section 6; the starting point until TP P10 calibrates. */
@@ -42,6 +52,7 @@ export const PRIOR: Params = {
   tau: 0.03,
   hurdle: 0.08,
   lambda: 0.6,
+  pullForward: 0.15,
 };
 
 /** Group thresholds μ_g from the laggard threshold and the gaps, in ADOPTER_GROUPS order. */
@@ -188,6 +199,8 @@ export type RatioPath = {
   zev: boolean;
   hurdleOverride: number | null;
   ratios: Record<string, Record<Powertrain, number | null>>;
+  /** Announced grant cuts in this year, per cell. */
+  cuts: Record<string, GrantCut[]>;
 }[];
 
 const ZEV_ONLY: Shares = { ICE: 0, FHEV: 0, PHEV: 0, BEV: 1 };
@@ -195,7 +208,7 @@ const ZEV_ONLY: Shares = { ICE: 0, FHEV: 0, PHEV: 0, BEV: 1 };
 /** The adjustment core shared by the full run and the calibration: equilibrium per cell, the
  * first year raked to `start`, then partial adjustment with speed λ. From the zero-emission year
  * (2035 under current EU law) only BEVs are registered. */
-export function simulateCells(
+function adjustCells(
   path: RatioPath,
   p: Params,
   sizes: GroupSizes,
@@ -241,6 +254,97 @@ export function simulateCells(
   return out;
 }
 
+/** Move `delta` of share into (or out of) powertrain k, scaling the others so the cell sums to 1. */
+function shift(s: Shares, k: Powertrain, delta: number): Shares {
+  const target = Math.min(1, Math.max(0, s[k] + delta));
+  const rest = 1 - s[k];
+  const out = {} as Shares;
+  for (const j of POWERTRAINS) {
+    if (j === k) out[j] = target;
+    else out[j] = rest > 0 ? (s[j] * (1 - target)) / rest : (1 - target) / (POWERTRAINS.length - 1);
+  }
+  return out;
+}
+
+/**
+ * Pull-forward from announced grant cuts, as change in share per year and cell. A cut on day c
+ * moves M = φ × cut × (the cell's share in the following year) of demand from the 12 months after
+ * c into the year of c: that year gains M minus the part of the window it contains itself, the
+ * next year loses the rest. It doesn't enter the adjustment state: it shifts timing, not taste.
+ */
+function pullForwardDeltas(
+  path: RatioPath,
+  sim: { cells: Record<string, Shares> }[],
+  phi: number,
+): Record<string, Shares>[] {
+  const zero = (): Shares => ({ ICE: 0, FHEV: 0, PHEV: 0, BEV: 0 });
+  const out = path.map(() => ({}) as Record<string, Shares>);
+  path.forEach((step, i) => {
+    for (const [id, cuts] of Object.entries(step.cuts)) {
+      for (const c of cuts) {
+        const next = sim[i + 1] ?? sim[i];
+        const base = (next?.cells[id] as Shares | undefined)?.[c.powertrain] ?? 0;
+        const mass = phi * c.cut * base;
+        const yearEnd = dayNumber(`${step.year}-12-31`);
+        const insideThisYear = Math.min(365, yearEnd - c.day) / 365;
+        const a = (out[i] as Record<string, Shares>)[id] ?? zero();
+        a[c.powertrain] += mass * (1 - insideThisYear);
+        (out[i] as Record<string, Shares>)[id] = a;
+        if (i + 1 < path.length) {
+          const b = (out[i + 1] as Record<string, Shares>)[id] ?? zero();
+          b[c.powertrain] -= mass * (1 - insideThisYear);
+          (out[i + 1] as Record<string, Shares>)[id] = b;
+        }
+      }
+    }
+  });
+  return out;
+}
+
+function applyDeltas(cells: Record<string, Shares>, d: Record<string, Shares> | undefined) {
+  if (!d) return cells;
+  const out: Record<string, Shares> = {};
+  for (const [id, s] of Object.entries(cells)) {
+    let t = s;
+    const dd = d[id];
+    if (dd) for (const k of ["BEV", "PHEV"] as const) if (dd[k] !== 0) t = shift(t, k, dd[k]);
+    out[id] = t;
+  }
+  return out;
+}
+
+/**
+ * The adjustment core plus pull-forward from announced grant cuts. When the start year itself
+ * holds a pull-forward (a backtest from 2022, say), the start is first de-rushed, so the observed
+ * start year is matched after the pull-forward is added back.
+ */
+export function simulateCells(
+  path: RatioPath,
+  p: Params,
+  sizes: GroupSizes,
+  w: Record<string, number>,
+  m: Market,
+  start: Shares,
+) {
+  let sim = adjustCells(path, p, sizes, w, m, start);
+  let deltas = pullForwardDeltas(path, sim, p.pullForward);
+  const d0 = deltas[0];
+  if (d0 && Object.keys(d0).length > 0 && !path[0]?.zev) {
+    const lift = weighted(applyDeltas(sim[0]?.cells ?? {}, d0), w);
+    const plain = weighted(sim[0]?.cells ?? {}, w);
+    const deRushed = {} as Shares;
+    for (const k of POWERTRAINS) deRushed[k] = Math.max(0, start[k] - (lift[k] - plain[k]));
+    const t = POWERTRAINS.reduce((a, k) => a + deRushed[k], 0);
+    for (const k of POWERTRAINS) deRushed[k] /= t;
+    sim = adjustCells(path, p, sizes, w, m, deRushed);
+    deltas = pullForwardDeltas(path, sim, p.pullForward);
+  }
+  return sim.map((step, i) => ({
+    ...step,
+    cells: path[i]?.zev ? step.cells : applyDeltas(step.cells, deltas[i]),
+  }));
+}
+
 export function ratioPath(
   inp: Inputs,
   m: Market,
@@ -253,14 +357,24 @@ export function ratioPath(
   for (let y = from; y <= to; y++) {
     const ratios: Record<string, Record<Powertrain, number | null>> = {};
     const tcoBy: Record<string, CellTco> = {};
+    const cuts: Record<string, GrantCut[]> = {};
     for (const c of CELLS) {
       const id = cellId(c);
-      tcoBy[id] = cellTco(inp, diff, { market: m, year: y, cls: c.cls, buyer: c.buyer });
+      const key = { market: m, year: y, cls: c.cls, buyer: c.buyer };
+      tcoBy[id] = cellTco(inp, diff, key);
       ratios[id] = effectiveRatios(tcoBy[id], c.buyer, 0);
+      const cc = grantCuts(inp, diff, key);
+      if (cc.length) cuts[id] = cc;
     }
     const h = leverValue(diff, "no-home-hurdle", { market: m, year: y }, Number.NaN);
     const zevYear = leverValue(diff, "zero-emission-year", { market: m, year: y }, 2035);
-    path.push({ year: y, zev: y >= zevYear, hurdleOverride: Number.isNaN(h) ? null : h, ratios });
+    path.push({
+      year: y,
+      zev: y >= zevYear,
+      hurdleOverride: Number.isNaN(h) ? null : h,
+      ratios,
+      cuts,
+    });
     tcos.push(tcoBy);
   }
   return { path, tco: tcos };

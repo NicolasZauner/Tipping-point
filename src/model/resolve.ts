@@ -85,7 +85,9 @@ function fuelPrice(
   const ets = c.ets2;
   if (yy >= v(ets.startYear)) {
     // ETS2 replaces a national CO2 price already in the 2025 fuel price (Germany's BEHG).
-    const perTonne = leverValue(diff, "ets2-price", { market: m, year: yy }, v(ets.pricePerTonne)) - v(inp.markets[m].nationalCo2PriceInFuel);
+    const perTonne =
+      leverValue(diff, "ets2-price", { market: m, year: yy }, v(ets.pricePerTonne)) -
+      v(inp.markets[m].nationalCo2PriceInFuel);
     const kg = v(fuel === "petrol" ? ets.petrolKgPerLitre : ets.dieselKgPerLitre);
     p += ((perTonne * kg) / 1000) * (1 + vat);
   }
@@ -255,12 +257,13 @@ function grant(
     buyerType: k.buyer,
   };
   const extra = leverValue(diff, "grant-extra", w);
-  if (k.buyer === "company" || (pt !== "BEV" && pt !== "PHEV")) return extra;
+  if (pt !== "BEV" && pt !== "PHEV") return extra;
   let g = 0;
   for (const p of inp.grants) {
-    if (p.market !== k.market || p.buyer !== "private") continue;
+    if (p.market !== k.market || !buyerMatches(p.buyer, k.buyer)) continue;
     const amount = pt === "BEV" ? p.bev : p.phev;
     if (!amount || (p.priceCapGross !== null && gross > p.priceCapGross)) continue; // a price at the cap is eligible
+    if (p.priceFloorGross !== null && gross <= p.priceFloorGross) continue; // upper tiers start above their floor
     const share = yearOverlap(p.start, p.end, k.year);
     // Nominal at the time; deflated with the registration year's factor (2026+ taken as 2025 euros).
     const defl = inp.deflators[k.market][String(Math.min(2025, k.year))] ?? 1;
@@ -268,6 +271,81 @@ function grant(
   }
   return g * leverValue(diff, "grant-scale", w) + extra;
 }
+
+const buyerMatches = (programme: "private" | "company", b: BuyerType) =>
+  programme === "company" ? b === "company" : b !== "company";
+
+/** One car's programme grant on a given day (cap and reach applied, before levers). */
+function grantOnDay(
+  inp: Inputs,
+  k: CellKey,
+  pt: "BEV" | "PHEV",
+  gross: number,
+  day: number,
+): number {
+  let g = 0;
+  for (const p of inp.grants) {
+    if (p.market !== k.market || !buyerMatches(p.buyer, k.buyer)) continue;
+    if (day < days(p.start) || day > days(p.end)) continue;
+    const amount = pt === "BEV" ? p.bev : p.phev;
+    if (!amount || (p.priceCapGross !== null && gross > p.priceCapGross)) continue;
+    if (p.priceFloorGross !== null && gross <= p.priceFloorGross) continue;
+    g += amount * p.reach;
+  }
+  return g;
+}
+
+/** A grant cut buyers saw coming: on `day` (the last day of the higher grant) the grant for this
+ * cell and powertrain falls by the share `cut` of its value. */
+export type GrantCut = { powertrain: "BEV" | "PHEV"; day: number; cut: number };
+
+/**
+ * Announced grant cuts that fall in registration year `k.year` (model spec 4, pull-forward).
+ * Two sources: programmes whose end was announced ahead (`endNotice`), and the scenario's own
+ * grant levers dropping between this year and the next (a planner's scenario is known ahead by
+ * construction). Surprise ends and budgets that ran out move nothing.
+ */
+export function grantCuts(inp: Inputs, diff: readonly LeverChange[], k: CellKey): GrantCut[] {
+  const out: GrantCut[] = [];
+  const yearEnd = days(`${k.year}-12-31`);
+  for (const pt of ["BEV", "PHEV"] as const) {
+    const net = netPrice(inp, diff, k, pt);
+    if (net === null) continue;
+    const gross = net * (1 + inp.markets[k.market].vat.value);
+    const w = (y: number): Where => ({
+      market: k.market,
+      year: y,
+      vehicleClass: k.cls,
+      powertrain: pt,
+      buyerType: k.buyer,
+    });
+    const total = (day: number, y: number) =>
+      grantOnDay(inp, k, pt, gross, day) * leverValue(diff, "grant-scale", w(y)) +
+      leverValue(diff, "grant-extra", w(y));
+    const candidates = new Set<number>();
+    for (const p of inp.grants) {
+      if (p.market !== k.market || !buyerMatches(p.buyer, k.buyer) || p.endNotice !== "announced")
+        continue;
+      const d = days(p.end);
+      if (d >= days(`${k.year}-01-01`) && d <= yearEnd) candidates.add(d);
+    }
+    const leversDrop =
+      leverValue(diff, "grant-scale", w(k.year)) !==
+        leverValue(diff, "grant-scale", w(k.year + 1)) ||
+      leverValue(diff, "grant-extra", w(k.year)) !== leverValue(diff, "grant-extra", w(k.year + 1));
+    if (leversDrop) candidates.add(yearEnd);
+    for (const d of [...candidates].sort((a, b) => a - b)) {
+      const before = total(d, k.year);
+      const after = total(d + 1, d === yearEnd ? k.year + 1 : k.year);
+      if (before > 0 && after < before)
+        out.push({ powertrain: pt, day: d, cut: (before - after) / before });
+    }
+  }
+  return out;
+}
+
+/** Day number of a civil date, exported for the pull-forward window. */
+export const dayNumber = days;
 
 function bikPerYear(
   inp: Inputs,

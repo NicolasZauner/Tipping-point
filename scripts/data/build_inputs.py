@@ -73,6 +73,10 @@ S = {
                "url": "https://www.anwb.nl/auto/autobelastingen/bpm"},
     "nl_2026": {"title": "Accijns, aanschafbelasting (bpm) en wegenbelasting (mrb) in 2026", "publisher": "AutoRAI",
                 "url": "https://autorai.nl/accijns-aanschafbelasting-bpm-en-wegenbelasting-mrb-in-2026/"},
+    "be_vlaio": {"title": "Premie voor aankoop van een zero-emissievoertuig (wijzigingen)", "publisher": "VLAIO",
+                 "url": "https://www.vlaio.be/nl/subsidies-financiering/subsidiedatabank/wijzigingen/9990"},
+    "de_bmwk_2022": {"title": "Funding for electric cars from September 2023 for private individuals and non-profit organisations", "publisher": "BMWK",
+                     "url": "https://www.bundeswirtschaftsministerium.de/Redaktion/EN/Pressemitteilungen/2022/08/20220811-funding-for-electric-cars-from-september-2023-for-private-individuals-and-non-profit-organisations.html"},
     "nl_sepp": {"title": "Subsidieregeling Elektrische Personenauto's Particulieren (SEPP)", "publisher": "RVO",
                 "url": "https://www.rvo.nl/subsidies-financiering/sepp"},
     "be_fl": {"title": "Verkeersbelasting elektrische auto's hervormd", "publisher": "KBC",
@@ -581,42 +585,56 @@ TAX_NOTES = {
     "BE": "Flanders taken as the reference region. BIV and road tax for ICE are rough averages (doubt D8); BEVs exempt until 2025, minimum rates from 2026 (BIV €61.50, road tax €102.96).",
 }
 
-# Purchase grants for private buyers, with effective dates (day-weighted in the model).
+# Purchase grants with effective dates (day-weighted in the model).
 # amount: BEV and PHEV for the typical eligible buyer; capGross = gross price cap in EUR.
-def grant(m, start, end, bev, phev, cap, source, note, confidence="medium", buyer="private", reach=1.0):
-    """reach: share of eligible private buyers who effectively get the grant (budget limits,
-    income tests, delayed payment). 1 = everyone under the price cap."""
+def grant(m, start, end, bev, phev, cap, source, note, confidence="medium", buyer="private", reach=1.0, end_notice="announced", floor=None):
+    """reach: share of eligible buyers who effectively get the grant (budget limits, income tests,
+    delayed payment). 1 = everyone under the price cap.
+    end_notice: how buyers learned of the end date. "announced": known a month or more ahead, so
+    buyers can pull purchases forward; "surprise": ended at short notice; "budget": funds ran out,
+    so nobody could buy ahead; "successor": a programme at least as generous follows, so there is
+    nothing to buy ahead of. Only "announced" ends move demand (pull-forward, model spec 4).
+    floor: gross price above which this tier starts (None = no lower bound)."""
     return {"market": m, "start": start, "end": end, "bev": bev, "phev": phev, "priceCapGross": cap, "buyer": buyer,
-            "reach": reach, "source": S[source], "confidence": confidence, "note": note}
+            "priceFloorGross": floor, "reach": reach, "endNotice": end_notice, "source": S[source], "confidence": confidence, "note": note}
 
 grants = [
-    grant("DE", "2016-07-02", "2020-02-17", 4000, 3000, 71400, "de_bafa", "Umweltbonus: €2,000 federal plus €2,000 manufacturer (PHEV €1,500 + €1,500); net list price cap €60,000."),
-    grant("DE", "2020-02-18", "2020-07-07", 6000, 4500, 47600, "de_bafa", "Raised Umweltbonus; €5,000 / €3,750 between €40,000 and €65,000 net (cap shown for the lower tier)."),
-    grant("DE", "2020-07-08", "2022-12-31", 9000, 6750, 47600, "de_bafa", "Innovationsprämie doubled the federal share; €7,500 / €5,625 between €40,000 and €65,000 net."),
-    grant("DE", "2023-01-01", "2023-12-17", 6750, 0, 47600, "de_bafa", "BEV only, €4,500 federal plus €2,250 manufacturer; private buyers only from September; applications stopped after 17 December 2023 (BAFA: ended as of 18 December)."),
+    grant("DE", "2016-07-02", "2020-02-17", 4000, 3000, 71400, "de_bafa", "Umweltbonus: €2,000 federal plus €2,000 manufacturer (PHEV €1,500 + €1,500); net list price cap €60,000.", end_notice="successor"),
+    grant("DE", "2020-02-18", "2020-07-07", 6000, 4500, 47600, "de_bafa", "Raised Umweltbonus, lower tier (net price up to €40,000).", end_notice="successor"),
+    grant("DE", "2020-02-18", "2020-07-07", 5000, 3750, 77350, "de_bafa", "Raised Umweltbonus, upper tier (net price €40,000 to €65,000).", end_notice="successor", floor=47600),
+    grant("DE", "2020-07-08", "2022-12-31", 9000, 6750, 47600, "de_bafa", "Innovationsprämie doubled the federal share, lower tier (net price up to €40,000). The 2023 cut (BEV to €6,750, PHEV to zero) was announced on 26 July 2022."),
+    grant("DE", "2020-07-08", "2022-12-31", 7500, 5625, 77350, "de_bafa", "Innovationsprämie, upper tier (net price €40,000 to €65,000); cut announced on 26 July 2022.", floor=47600),
+    grant("DE", "2023-01-01", "2023-12-17", 6750, 0, 47600, "de_bafa", "BEV only, €4,500 federal plus €2,250 manufacturer; private buyers only from September; applications stopped after 17 December 2023 (BAFA: ended as of 18 December). The end was announced on 16 December, a day ahead.", end_notice="surprise"),
+    grant("DE", "2023-01-01", "2023-12-17", 4500, 0, 77350, "de_bafa", "2023 upper tier (net price €40,000 to €65,000): €3,000 federal plus €1,500 manufacturer; ended at short notice.", end_notice="surprise", floor=47600),
+    grant("DE", "2016-07-02", "2020-02-17", 4000, 3000, 71400, "de_bafa", "Umweltbonus for company buyers (same amounts as private).", buyer="company", end_notice="successor"),
+    grant("DE", "2020-02-18", "2020-07-07", 6000, 4500, 47600, "de_bafa", "Raised Umweltbonus for company buyers, lower tier.", buyer="company", end_notice="successor"),
+    grant("DE", "2020-02-18", "2020-07-07", 5000, 3750, 77350, "de_bafa", "Raised Umweltbonus for company buyers, upper tier.", buyer="company", end_notice="successor", floor=47600),
+    grant("DE", "2020-07-08", "2022-12-31", 9000, 6750, 47600, "de_bafa", "Innovationsprämie for company buyers, lower tier; the 2023 cut was announced on 26 July 2022.", buyer="company"),
+    grant("DE", "2020-07-08", "2022-12-31", 7500, 5625, 77350, "de_bafa", "Innovationsprämie for company buyers, upper tier.", buyer="company", floor=47600),
+    grant("DE", "2023-01-01", "2023-08-31", 6750, 0, 47600, "de_bmwk_2022", "Company buyers lost eligibility from 1 September 2023, announced by the economy ministry in July and August 2022. Lower tier.", buyer="company"),
+    grant("DE", "2023-01-01", "2023-08-31", 4500, 0, 77350, "de_bmwk_2022", "Company buyers, 2023 upper tier, until 31 August 2023.", buyer="company", floor=47600),
     grant("DE", "2026-01-01", "2029-12-31", 3600, 1900, None, "de_grant26", "Income-tested: €3,000 BEV / €1,500 PHEV base, up to €6,000 with low income and children, household taxable income under €80,000. Amount shown is the expected value per eligible buyer; about 55% of private new-car buyers qualify (doubt D4).", confidence="medium", reach=0.55),
-    grant("FR", "2018-01-01", "2020-05-31", 6000, 0, None, "fr_bonus", "Bonus écologique for BEVs (PHEV €1,000 in 2018 only, ignored)."),
+    grant("FR", "2018-01-01", "2020-05-31", 6000, 0, None, "fr_bonus", "Bonus écologique for BEVs (PHEV €1,000 in 2018 only, ignored).", end_notice="successor"),
     grant("FR", "2020-06-01", "2021-06-30", 7000, 2000, 54000, "fr_bonus", "Recovery-plan bonus; PHEV with range ≥ 50 km and price under €50,000."),
     grant("FR", "2021-07-01", "2022-12-31", 6000, 1000, 56400, "fr_bonus", "PHEV €1,000 until 30 June 2022."),
-    grant("FR", "2023-01-01", "2024-02-13", 5000, 0, 47000, "fr_bonus", "€7,000 for low-income households; price cap €47,000 gross."),
-    grant("FR", "2024-02-14", "2024-12-01", 4000, 0, 47000, "fr_bonus", "Environmental score required; €7,000 for low incomes."),
-    grant("FR", "2024-12-02", "2025-06-30", 2000, 0, 47000, "acea_tax", "€2,000 / €3,000 / €4,000 by household income; €2,000 for most buyers."),
-    grant("FR", "2025-07-01", "2025-12-31", 3100, 0, 47000, "fr_cee", "Prime CEE (coup de pouce) replaces the bonus: €3,100, €4,200 for modest households."),
+    grant("FR", "2023-01-01", "2024-02-13", 5000, 0, 47000, "fr_bonus", "€7,000 for low-income households; price cap €47,000 gross. Cut by a decree published on 13 February 2024, in force the next day.", end_notice="surprise"),
+    grant("FR", "2024-02-14", "2024-12-01", 4000, 0, 47000, "fr_bonus", "Environmental score required; €7,000 for low incomes. Cut by a decree published on 1 December 2024, in force the next day.", end_notice="surprise"),
+    grant("FR", "2024-12-02", "2025-06-30", 2000, 0, 47000, "acea_tax", "€2,000 / €3,000 / €4,000 by household income; €2,000 for most buyers.", end_notice="successor"),
+    grant("FR", "2025-07-01", "2025-12-31", 3100, 0, 47000, "fr_cee", "Prime CEE (coup de pouce) replaces the bonus: €3,100, €4,200 for modest households.", end_notice="successor"),
     grant("FR", "2026-01-01", "2026-12-31", 3500, 0, 47000, "fr_cee", "Prime CEE raised: €3,500, €4,700 or €5,700 by income, plus €1,200-2,000 for a European battery."),
-    grant("ES", "2019-06-15", "2021-04-08", 4000, 1900, 48400, "es_moves", "MOVES and MOVES II, with scrapping; regional calls with long gaps and delayed payment."),
-    grant("ES", "2021-04-09", "2025-12-31", 5500, 3500, 54450, "es_moves", "MOVES III: BEV €4,500 / €7,000 with scrapping, PHEV €2,500 / €5,000; paid months after purchase, so its effect is diluted (doubt D5).", reach=0.7),
+    grant("ES", "2019-06-15", "2021-04-08", 4000, 1900, 48400, "es_moves", "MOVES and MOVES II, with scrapping; regional calls with long gaps and delayed payment.", end_notice="successor"),
+    grant("ES", "2021-04-09", "2025-12-31", 5500, 3500, 54450, "es_moves", "MOVES III: BEV €4,500 / €7,000 with scrapping, PHEV €2,500 / €5,000; paid months after purchase, so its effect is diluted (doubt D5).", reach=0.7, end_notice="successor"),
     grant("ES", "2023-06-30", "2026-12-31", 3000, 3000, 54450, "acea_tax26", "Income-tax deduction of 15% of the net price, capped at €3,000, for private BEV and PHEV buyers (price ≤ €45,000 net); claimed a year later in the tax return.", reach=0.8),
     grant("ES", "2026-01-01", "2026-12-31", 4000, 2250, 54450, "es_auto", "Programa Auto+: up to €4,500 BEV with price and EU-assembly bonuses; PHEV base 25%; €1,000 minimum dealer discount."),
-    grant("IT", "2019-03-01", "2021-12-31", 5000, 2000, 61000, "it_ecobonus", "Ecobonus 0-20 g: €4,000 / €6,000 with scrapping (plus extra bonus in late 2020); 21-70 g: €1,500 / €2,500."),
-    grant("IT", "2022-05-25", "2024-06-02", 4000, 3000, 42700, "it_ecobonus", "BEV €3,000 / €5,000 with scrapping (cap €35,000 + VAT); PHEV €2,000 / €4,000 (cap €45,000 + VAT)."),
-    grant("IT", "2024-06-03", "2024-12-31", 9000, 5000, 42700, "it_ecobonus", "ISEE-tiered, up to €13,750 with scrapping; funds gone within a day, so the effective grant is far smaller (doubt D5).", reach=0.3),
-    grant("IT", "2025-10-22", "2026-06-30", 10000, 0, 42700, "it_2025", "€11,000 (ISEE ≤ €30,000) or €9,000 (≤ €40,000) with scrapping a Euro 0-5 car; €597m budget used up on the first day; reach about a quarter of buyers in the window (doubt D5).", reach=0.25),
-    grant("NL", "2020-07-01", "2020-12-31", 4000, 0, 54450, "nl_sepp", "SEPP for private buyers, list price €12,000-45,000."),
-    grant("NL", "2021-01-01", "2021-12-31", 4000, 0, 54450, "nl_sepp", "SEPP; budget ran out in summer."),
-    grant("NL", "2022-01-01", "2022-12-31", 3350, 0, 54450, "nl_sepp", "SEPP for private buyers, €3,350."),
+    grant("IT", "2019-03-01", "2021-12-31", 5000, 2000, 61000, "it_ecobonus", "Ecobonus 0-20 g: €4,000 / €6,000 with scrapping (plus extra bonus in late 2020); 21-70 g: €1,500 / €2,500. Funds ran out before the end date.", end_notice="budget"),
+    grant("IT", "2022-05-25", "2024-06-02", 4000, 3000, 42700, "it_ecobonus", "BEV €3,000 / €5,000 with scrapping (cap €35,000 + VAT); PHEV €2,000 / €4,000 (cap €45,000 + VAT).", end_notice="budget"),
+    grant("IT", "2024-06-03", "2024-12-31", 9000, 5000, 42700, "it_ecobonus", "ISEE-tiered, up to €13,750 with scrapping; funds gone within a day, so the effective grant is far smaller (doubt D5).", reach=0.3, end_notice="budget"),
+    grant("IT", "2025-10-22", "2026-06-30", 10000, 0, 42700, "it_2025", "€11,000 (ISEE ≤ €30,000) or €9,000 (≤ €40,000) with scrapping a Euro 0-5 car; €597m budget used up on the first day; reach about a quarter of buyers in the window (doubt D5).", reach=0.25, end_notice="budget"),
+    grant("NL", "2020-07-01", "2020-12-31", 4000, 0, 54450, "nl_sepp", "SEPP for private buyers, list price €12,000-45,000.", end_notice="successor"),
+    grant("NL", "2021-01-01", "2021-12-31", 4000, 0, 54450, "nl_sepp", "SEPP; budget ran out in summer.", end_notice="budget"),
+    grant("NL", "2022-01-01", "2022-12-31", 3350, 0, 54450, "nl_sepp", "SEPP for private buyers, €3,350; the year's budget was used up early.", end_notice="budget"),
     grant("NL", "2023-01-01", "2024-12-31", 2950, 0, 54450, "nl_sepp", "SEPP; ended after 2024."),
-    grant("BE", "2024-01-01", "2024-12-31", 5000, 0, 40000, "acea_tax", "Flanders zero-emission premium for natural persons, gross price ≤ €40,000."),
-    grant("BE", "2025-01-01", "2025-12-31", 4000, 0, 40000, "acea_tax", "Flanders premium reduced to €4,000."),
+    grant("BE", "2024-01-01", "2024-11-22", 5000, 0, 40000, "be_vlaio", "Flanders zero-emission premium for natural persons, gross price ≤ €40,000. The planned 2025-2026 extension was dropped in February 2024, and the last purchase date was brought forward from 31 December to 22 November 2024, announced days ahead (corrected 1 Dec 2026: the workbook had a €4,000 premium for 2025).", end_notice="surprise"),
 ]
 
 # Company-car rules (taxable benefit per year as a share of gross list price, unless noted)
@@ -770,8 +788,8 @@ for m in MARKETS:
                 trows.append([m, kind, int(y), c] + [taxes[m][kind][y][c][pt] for pt in POWERTRAINS] + [TAX_NOTES[m]])
 sheet("Taxes", ["Market", "Tax", "Year", "Class", "ICE", "FHEV", "PHEV", "BEV", "Rule"], trows, [8, 13, 6, 10, 10, 10, 10, 10, 110],
       note="EUR per car (registration, one-off) or per year (annual), from each market's rules applied to the reference vehicles.")
-sheet("Grants", ["Market", "Start", "End", "BEV (EUR)", "PHEV (EUR)", "Gross price cap", "Buyer", "Reach", "Confidence", "Note", "Source", "Link"],
-      [[g["market"], g["start"], g["end"], g["bev"], g["phev"], g["priceCapGross"], g["buyer"], g["reach"], g["confidence"], g["note"], g["source"]["title"], g["source"]["url"]] for g in grants],
+sheet("Grants", ["Market", "Start", "End", "BEV (EUR)", "PHEV (EUR)", "Gross price cap", "Gross price floor", "Buyer", "Reach", "End notice", "Confidence", "Note", "Source", "Link"],
+      [[g["market"], g["start"], g["end"], g["bev"], g["phev"], g["priceCapGross"], g["priceFloorGross"], g["buyer"], g["reach"], g["endNotice"], g["confidence"], g["note"], g["source"]["title"], g["source"]["url"]] for g in grants],
       [8, 11, 11, 10, 10, 14, 9, 8, 11, 90, 40, 40], note="Nominal euros at the time; the model deflates them. Amounts are for the typical eligible private buyer.")
 sheet("Company cars", ["Market", "BIK ICE", "BIK FHEV", "BIK PHEV", "BIK BEV", "BEV cap (gross)", "Deductible", "Confidence", "Rule"],
       [[m, company[m]["bikRate"]["ICE"], company[m]["bikRate"]["FHEV"], company[m]["bikRate"]["PHEV"], company[m]["bikRate"]["BEV"],
