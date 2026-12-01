@@ -1,0 +1,717 @@
+"""Day 1 (TP P6 + P7): every model input for the six markets, each with a passport.
+
+Reads Nico's raw downloads in data-raw/ (gitignored), the curated source files in
+src/data/sources/ and the parsed survey in src/data/generated/eafo-2023.json. Writes
+src/data/generated/inputs.json (what the model loads) and docs/data/Tipping_Point_Inputs.xlsx
+(the workbook Nico scans). Run: python3 -I scripts/data/build_inputs.py
+
+Money is real 2025 euros. Nominal values are deflated with each market's annual HICP.
+Every value carries a passport; values that are assumptions say so and carry a note.
+Deterministic: same files in, same JSON out.
+"""
+
+import json
+import statistics
+import sys
+from pathlib import Path
+
+import openpyxl
+
+ROOT = Path(__file__).resolve().parents[2]
+RAW = ROOT / "data-raw"
+OUT_JSON = ROOT / "src/data/generated/inputs.json"
+OUT_XLSX = ROOT / "docs/data/Tipping_Point_Inputs.xlsx"
+RETRIEVED = "2026-12-01"
+RAW_RETRIEVED = "2026-10-19"  # when Nico downloaded the Eurostat and Oil Bulletin files
+
+MARKETS = ["DE", "FR", "ES", "IT", "NL", "BE"]
+NAMES = {"DE": "Germany", "FR": "France", "ES": "Spain", "IT": "Italy", "NL": "Netherlands", "BE": "Belgium"}
+CLASSES = ["small", "medium", "large", "premium"]
+POWERTRAINS = ["ICE", "FHEV", "PHEV", "BEV"]
+YEARS = list(range(2018, 2026))
+
+# ---------------------------------------------------------------- sources
+
+S = {
+    "oil": {"title": "Weekly Oil Bulletin, prices with taxes (history file)", "publisher": "European Commission, DG ENER",
+            "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"},
+    "elec": {"title": "Electricity prices for household consumers, bi-annual (nrg_pc_204), band DD, all taxes",
+             "publisher": "Eurostat", "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table"},
+    "hicp": {"title": "HICP, annual average index, all items (prc_hicp_aind)", "publisher": "Eurostat",
+             "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table"},
+    "dc": {"title": "Eleport EV charging price report Q1 2026 (median ad hoc DC price by country)", "publisher": "Eleport",
+           "url": "https://eleport.com/price-report-2026-q1/"},
+    "eafo23": {"title": "EAFO Consumer Monitor 2023, descriptive statistics", "publisher": "VUB-MOBI for the European Commission (DG MOVE)",
+               "url": "https://zenodo.org/records/14523769"},
+    "acea_tax": {"title": "Electric cars: tax benefits and purchase incentives in the 27 EU member states (2025)", "publisher": "ACEA",
+                 "url": "https://www.acea.auto/fact/electric-cars-tax-benefits-and-incentives-2025/"},
+    "acea_tax26": {"title": "Electric cars: Tax benefits and incentives (2026)", "publisher": "ACEA",
+                   "url": "https://www.acea.auto/files/Electric-cars-–-Tax-benefits-and-incentives-2026.pdf"},
+    "acea_fy25": {"title": "New car registrations: +1.8% in 2025; battery-electric 17.4% market share", "publisher": "ACEA",
+                  "url": "https://www.acea.auto/pc-registrations/new-car-registrations-1-8-in-2025-battery-electric-17-4-market-share/"},
+    "de_grant26": {"title": "Fragen und Antworten zur E-Auto-Förderung", "publisher": "Bundesministerium für Umwelt (BMUKN)",
+                   "url": "https://www.bundesumweltministerium.de/foerderung/ueberblick-foerderung/fragen-und-antworten-zur-e-auto-foerderung"},
+    "de_bafa": {"title": "Elektromobilität (Umweltbonus, bis 18.12.2023)", "publisher": "BAFA",
+                "url": "https://www.bafa.de/DE/Energie/Energieeffizienz/Elektromobilitaet/elektromobilitaet_node.html"},
+    "fr_cee": {"title": "Bonus écologique 2026 (coup de pouce véhicules particuliers électriques)", "publisher": "France Carte Grise",
+               "url": "https://www.francecartegrise.com/reglementation/bonus-ecologique-2026/"},
+    "fr_bonus": {"title": "Prime « coup de pouce Véhicules particuliers électriques » (successor of the bonus écologique)", "publisher": "Service Public",
+                 "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F39188"},
+    "fr_malus": {"title": "Malus écologique (taxe sur les émissions de CO2)", "publisher": "service-public.gouv.fr",
+                 "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F35947"},
+    "es_auto": {"title": "Plan MOVES 2026: fin del MOVES III y ayudas del Programa Auto+", "publisher": "Movele",
+                "url": "https://movele.es/ayudas-vehiculos-electricos-plan-moves"},
+    "es_moves": {"title": "Programa MOVES III", "publisher": "IDAE",
+                 "url": "https://www.idae.es/ayudas-y-financiacion/para-movilidad-y-vehiculos/programa-moves-iii"},
+    "es_iedmt": {"title": "Impuesto especial sobre determinados medios de transporte", "publisher": "Agencia Tributaria",
+                 "url": "https://sede.agenciatributaria.gob.es/Sede/impuestos-especiales-medioambientales/impuesto-especial-sobre-determinados-medios-transporte.html"},
+    "it_2025": {"title": "Pubblicato il decreto incentivi auto elettriche 2025", "publisher": "InsideEVs Italia",
+                "url": "https://insideevs.it/features/771671/decreto-incentivi-auto-elettriche-2025/"},
+    "it_ecobonus": {"title": "Ecobonus", "publisher": "Ministero delle Imprese e del Made in Italy",
+                    "url": "https://ecobonus.mimit.gov.it/"},
+    "nl_bpm": {"title": "BPM: Belasting van Personenauto's en Motorfietsen", "publisher": "ANWB",
+               "url": "https://www.anwb.nl/auto/autobelastingen/bpm"},
+    "nl_2026": {"title": "Accijns, aanschafbelasting (bpm) en wegenbelasting (mrb) in 2026", "publisher": "AutoRAI",
+                "url": "https://autorai.nl/accijns-aanschafbelasting-bpm-en-wegenbelasting-mrb-in-2026/"},
+    "nl_sepp": {"title": "Subsidieregeling Elektrische Personenauto's Particulieren (SEPP)", "publisher": "RVO",
+                "url": "https://www.rvo.nl/subsidies-financiering/sepp"},
+    "be_fl": {"title": "Verkeersbelasting elektrische auto's hervormd", "publisher": "KBC",
+              "url": "https://www.kbc.be/particulieren/nl/thema/mymobility/artikels/verkeersbelasting-elektrisch-autos-hervormd.html"},
+    "icct_phev": {"title": "Real-world usage of plug-in hybrid vehicles in Europe: a 2022 update", "publisher": "ICCT",
+                  "url": "https://theicct.org/publication/real-world-phev-use-jun22/"},
+    "eu_co2": {"title": "Regulation (EU) 2023/851 amending Regulation (EU) 2019/631 (CO2 standards for new cars and vans)",
+               "publisher": "EUR-Lex", "url": "https://eur-lex.europa.eu/eli/reg/2023/851/oj"},
+    "own": {"title": "Tipping Point assumption, set by the builder for Nico's review", "publisher": "Tipping Point",
+            "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"},
+}
+
+
+def passport(value, unit, source, *, method="data", confidence="high", low=None, high=None, note=None, frm=None,
+             retrieved=RETRIEVED):
+    """One value with its passport (src/domain/schema.ts)."""
+    lo = value if low is None else low
+    hi = value if high is None else high
+    assert lo <= value <= hi, (value, lo, hi, note)
+    p = {"value": round(value, 6), "unit": unit, "method": method, "source": S[source], "retrieved": retrieved,
+         "confidence": confidence, "low": round(lo, 6), "high": round(hi, 6)}
+    if method == "assumption":
+        assert note, "an assumption needs a note"
+    if method == "derived":
+        assert frm, "a derived value needs inputs"
+        p["from"] = frm
+    if note:
+        p["note"] = note
+    return p
+
+
+def assume(value, unit, note, low, high, confidence="low", source="own"):
+    return passport(value, unit, source, method="assumption", confidence=confidence, low=low, high=high, note=note)
+
+
+# ---------------------------------------------------------------- raw files
+
+def eurostat_rows(name):
+    wb = openpyxl.load_workbook(RAW / name, data_only=True)
+    return [list(r) for r in wb["Data"].iter_rows(values_only=True)]
+
+
+def read_hicp():
+    rows = eurostat_rows("prc_hicp_aind$defaultview_spreadsheet.xlsx")
+    time, out, first = None, {}, True
+    for r in rows:
+        if not r or r[0] is None:
+            continue
+        if r[0] == "TIME":
+            time = [str(x) for x in r[1:] if x not in (None, "")]
+        elif r[0] in NAMES.values() and first:
+            vals = [x for x in r[1:] if isinstance(x, (int, float))]
+            out[[k for k, v in NAMES.items() if v == r[0]][0]] = dict(zip(time, vals))
+        elif r[0] == "Switzerland":
+            first = False  # the first block is the index; later blocks are rates
+    for m in MARKETS:
+        assert all(str(y) in out[m] for y in YEARS), m
+    return out
+
+
+def read_electricity():
+    rows = eurostat_rows("nrg_pc_204$defaultview_spreadsheet.xlsx")
+    meta, time, out = {}, None, {}
+    for r in rows:
+        if not r or r[0] is None:
+            continue
+        k = r[0]
+        if k in ("Energy consumption", "Taxes", "Currency"):
+            meta[k] = r[2]
+        elif k == "TIME":
+            time = [x for x in r[1:] if x not in (None, "")]
+        elif k in NAMES.values() and meta.get("Currency") == "Euro" and "band DD" in meta.get("Energy consumption", ""):
+            vals = [x for x in r[1:] if isinstance(x, (int, float)) or x == ":"]
+            code = [c for c, n in NAMES.items() if n == k][0]
+            key = "gross" if meta["Taxes"] == "All taxes and levies included" else (
+                "net" if meta["Taxes"].startswith("Excluding VAT") else None)
+            if key:
+                out.setdefault(code, {})[key] = dict(zip(time, vals))
+    return out
+
+
+def read_oil():
+    wb = openpyxl.load_workbook(RAW / "Weekly_Oil_Bulletin_Prices_History_maticni_4web.xlsx", read_only=True, data_only=True)
+    rows = list(wb["Prices with taxes"].iter_rows(values_only=True))
+    hdr = rows[0]
+    cols = {}
+    for i, h in enumerate(hdr):
+        if isinstance(h, str) and h.endswith("_price_with_tax_euro95"):
+            cols.setdefault(h.split("_")[0], {})["petrol"] = i
+        if isinstance(h, str) and h.endswith("_price_with_tax_diesel"):
+            cols.setdefault(h.split("_")[0], {})["diesel"] = i
+    acc = {}
+    for r in rows[3:]:
+        d = r[0]
+        if not hasattr(d, "year"):
+            continue
+        for m in MARKETS:
+            for fuel, i in cols[m].items():
+                v = r[i]
+                if isinstance(v, (int, float)) and v > 0:
+                    acc.setdefault((m, fuel, d.year), []).append(v / 1000)
+    return {k: (statistics.mean(v), len(v)) for k, v in acc.items()}
+
+
+HICP = read_hicp()
+ELEC = read_electricity()
+OIL = read_oil()
+EAFO = json.loads((ROOT / "src/data/generated/eafo-2023.json").read_text())["markets"]
+REG = json.loads((ROOT / "src/data/sources/acea-registrations.json").read_text())
+
+
+def real(m, nominal, year):
+    """Nominal euros of `year` to real 2025 euros with the market's HICP."""
+    return nominal * HICP[m]["2025"] / HICP[m][str(year)]
+
+
+# ---------------------------------------------------------------- registrations
+
+registrations = {}
+for m in MARKETS:
+    registrations[m] = {}
+    for y in YEARS:
+        r = REG["markets"][m][str(y)]
+        rel = REG["releases"][r["source"]]
+        registrations[m][str(y)] = {
+            "ICE": r["petrol"] + r["diesel"] + r["other"],
+            "FHEV": r["hev"], "PHEV": r["phev"], "BEV": r["bev"], "total": r["total"],
+            "petrol": r["petrol"], "diesel": r["diesel"], "other": r["other"],
+            "source": rel,
+        }
+        reg = registrations[m][str(y)]
+        assert reg["ICE"] + reg["FHEV"] + reg["PHEV"] + reg["BEV"] == reg["total"], (m, y)
+
+# ---------------------------------------------------------------- energy
+
+energy = {}
+for m in MARKETS:
+    e = {}
+    for fuel in ("petrol", "diesel"):
+        hist = {}
+        for y in YEARS:
+            nom, n = OIL[(m, fuel, y)]
+            hist[str(y)] = passport(real(m, nom, y), "EUR/L (real 2025)", "oil", method="derived", frm=[
+                f"oil.{m}.{fuel}.{y}", f"hicp.{m}"], note=f"Mean of {n} weekly prices with taxes, nominal {nom:.3f} EUR/L, deflated with HICP.",
+                retrieved=RAW_RETRIEVED, low=real(m, nom, y) * 0.95, high=real(m, nom, y) * 1.05)
+        nom26, n26 = OIL[(m, fuel, 2026)]
+        e[fuel] = {"history": hist, "ytd2026Nominal": round(nom26, 4), "ytd2026Weeks": n26}
+    # household electricity, band DD (5,000-14,999 kWh: a home that charges an EV), all taxes
+    g = ELEC[m]["gross"]
+    hist = {}
+    for y in range(2022, 2026):
+        nom = (g[f"{y}-S1"] + g[f"{y}-S2"]) / 2
+        hist[str(y)] = passport(real(m, nom, y), "EUR/kWh (real 2025)", "elec", method="derived",
+                                frm=[f"elec.{m}.{y}-S1", f"elec.{m}.{y}-S2", f"hicp.{m}"],
+                                note=f"Mean of both semesters, nominal {nom:.4f} EUR/kWh, deflated with HICP.",
+                                retrieved=RAW_RETRIEVED, low=real(m, nom, y) * 0.9, high=real(m, nom, y) * 1.1)
+    s21 = g["2021-S2"]
+    for y in range(2018, 2022):
+        # The download starts at 2021-S2; earlier years hold 2021-S2 in real terms (doubt D2).
+        v = real(m, s21, 2021)
+        hist[str(y)] = passport(v, "EUR/kWh (real 2025)", "elec", method="assumption", confidence="low",
+                                low=v * 0.8, high=v * 1.1,
+                                note="Before 2021-S2 the downloaded series is empty; held at the 2021-S2 price in real terms. Re-download nrg_pc_204 from 2018 to replace.",
+                                retrieved=RAW_RETRIEVED)
+    e["homeElectricity"] = {"history": dict(sorted(hist.items())),
+                            "s1_2026Nominal": g.get("2026-S1")}
+    energy[m] = e
+
+DC = {"DE": 0.59, "FR": 0.52, "ES": 0.47, "IT": 0.71, "NL": 0.69, "BE": 0.69}
+AC_RATIO = 0.78
+for m in MARKETS:
+    dc = DC[m] / 1.02  # February 2026 prices, roughly 2% above 2025 euros
+    energy[m]["publicDC"] = passport(dc, "EUR/kWh (real 2025)", "dc", confidence="medium", low=dc * 0.85, high=dc * 1.2,
+                                     note=f"Median ad hoc DC price of the largest operators, February 2026: {DC[m]:.2f} EUR/kWh nominal.")
+    energy[m]["publicAC"] = assume(dc * AC_RATIO, "EUR/kWh (real 2025)",
+                                   f"No single six-market source for AC prices; set at {AC_RATIO:.0%} of the DC median, the usual AC/DC gap in operator price lists.",
+                                   dc * 0.6, dc * 0.95)
+
+# ---------------------------------------------------------------- deflators
+
+deflators = {m: {str(y): round(HICP[m]["2025"] / HICP[m][str(y)], 6) for y in YEARS} for m in MARKETS}
+
+# ---------------------------------------------------------------- reference vehicles (market-independent)
+# Net list price excl. VAT and registration tax, 2025. Typical volume models per cell; consumption
+# and CO2 are WLTP (PHEV: weighted WLTP CO2 for taxes, charge-sustaining litres and electric kWh
+# for energy). Small PHEVs aren't offered.
+
+VEH = {
+    # cls: {pt: (netPrice, litres/100km, kWh/100km, co2 g/km, batteryKWh, example)}
+    "small": {"ICE": (17_500, 5.3, 0, 120, 0, "Renault Clio TCe 90, VW Polo 1.0 TSI"),
+              "FHEV": (20_000, 4.3, 0, 97, 1.2, "Renault Clio E-Tech, Toyota Yaris Hybrid"),
+              "BEV": (23_000, 0, 15.0, 0, 44, "Renault 5 E-Tech, Citroën ë-C3")},
+    "medium": {"ICE": (27_000, 5.8, 0, 132, 0, "VW Golf 1.5 TSI, Skoda Octavia 1.5 TSI"),
+               "FHEV": (28_500, 4.5, 0, 102, 1.5, "Toyota Corolla Hybrid, Renault Megane E-Tech hybrid"),
+               "PHEV": (35_000, 5.2, 17.5, 22, 19, "VW Golf eHybrid, Kia Ceed PHEV"),
+               "BEV": (31_000, 0, 15.5, 0, 59, "VW ID.3, MG4, Renault Megane E-Tech")},
+    "large": {"ICE": (33_000, 6.5, 0, 148, 0, "VW Tiguan 1.5 eTSI, Kia Sportage 1.6 T-GDI"),
+              "FHEV": (35_500, 5.6, 0, 127, 1.5, "Kia Sportage HEV, Toyota RAV4 Hybrid"),
+              "PHEV": (41_000, 6.4, 19.5, 28, 20, "Kia Sportage PHEV, VW Tiguan eHybrid"),
+              "BEV": (38_500, 0, 17.0, 0, 77, "Tesla Model Y, Skoda Enyaq, VW ID.4")},
+    "premium": {"ICE": (50_000, 7.2, 0, 164, 0, "BMW X3 20 xDrive, Mercedes C 200"),
+                "FHEV": (52_000, 6.2, 0, 141, 1.5, "Lexus NX 350h, mild-hybrid premium SUVs"),
+                "PHEV": (56_000, 7.0, 21.0, 32, 25, "BMW X3 30e, Mercedes GLC 300e"),
+                "BEV": (55_000, 0, 17.5, 0, 82, "BMW i4, Mercedes EQA/EQB, Tesla Model Y Long Range")},
+}
+vehicles = {}
+for c in CLASSES:
+    vehicles[c] = {}
+    for pt in POWERTRAINS:
+        if pt not in VEH[c]:
+            vehicles[c][pt] = None  # not offered: share exactly 0 (domain invariant 7)
+            continue
+        price, l, kwh, co2, bat, ex = VEH[c][pt]
+        note = f"Typical 2025 models: {ex}. Net list price before VAT, registration tax and discount."
+        vehicles[c][pt] = {
+            "netPrice": assume(price, "EUR (real 2025)", note, price * 0.85, price * 1.15, confidence="medium"),
+            "litresPer100km": assume(l, "L/100km WLTP", "WLTP; PHEV value is charge-sustaining." if pt == "PHEV" else "WLTP combined.", l * 0.9, l * 1.1, confidence="medium") if l else None,
+            "kWhPer100km": assume(kwh, "kWh/100km WLTP", "WLTP combined, at the plug excluded.", kwh * 0.9, kwh * 1.1, confidence="medium") if kwh else None,
+            "co2": assume(co2, "g/km WLTP", "Type-approval CO2; PHEV weighted by the official utility factor.", co2 * 0.9 if co2 else 0, co2 * 1.1 if co2 else 0, confidence="medium"),
+            "batteryKWh": assume(bat, "kWh", "Usable battery, typical model.", bat * 0.8, bat * 1.2, confidence="medium") if bat else None,
+        }
+
+# BEV prices fall faster than ICE prices (battery cost). Real annual change of net list price.
+priceTrend = {
+    "ICE": assume(0.005, "share per year (real)", "Euro 7 and CO2 compliance costs push ICE prices up slightly.", 0.0, 0.015),
+    "FHEV": assume(0.0, "share per year (real)", "Mature technology; flat in real terms.", -0.01, 0.01),
+    "PHEV": assume(-0.01, "share per year (real)", "Smaller batteries get cheaper; offsets ICE cost increases.", -0.02, 0.0),
+    "BEV": assume(-0.025, "share per year (real)", "Battery pack cost decline and new low-cost platforms; 2035 BEV price about 22% below 2025.", -0.045, -0.01),
+}
+
+# ---------------------------------------------------------------- common parameters
+
+common = {
+    "discountRate": {"private": assume(0.05, "per year (real)", "Model spec: private buyers 5% real.", 0.03, 0.08, confidence="medium"),
+                     "company": assume(0.06, "per year (real)", "Model spec: company buyers 6% real.", 0.04, 0.09, confidence="medium")},
+    "holdingYears": {"private": assume(6, "years", "Typical first-owner holding period for private new-car buyers.", 4, 8, confidence="medium"),
+                     "company": assume(4, "years", "Typical company-car and lease cycle.", 3, 5, confidence="medium")},
+    "realWorldUplift": {
+        "ICE": assume(0.18, "share above WLTP", "Gap between real-world and WLTP fuel use for petrol cars (EU OBFCM data and ICCT analyses report roughly 15 to 25%).", 0.12, 0.25, confidence="medium"),
+        "FHEV": assume(0.20, "share above WLTP", "Hybrids show a gap similar to or slightly above petrol cars.", 0.12, 0.28, confidence="medium"),
+        "PHEV": assume(0.20, "share above WLTP", "Applies to charge-sustaining litres and to electric kWh; the bigger PHEV gap comes from the utility factor below.", 0.12, 0.30, confidence="medium"),
+        "BEV": assume(0.15, "share above WLTP", "Winter, motorway speed and heating; charging losses are separate.", 0.08, 0.25, confidence="medium"),
+    },
+    "chargingLoss": assume(0.10, "share of energy at the plug", "AC charging losses between meter and battery.", 0.06, 0.15, confidence="medium"),
+    "phevUtilityFactor": {
+        "private-home": passport(0.45, "share of km electric", "icct_phev", method="assumption", confidence="medium", low=0.30, high=0.60,
+                                 note="Real-world electric driving share for private PHEVs is roughly 45 to 50% (ICCT 2022), well below the WLTP assumption."),
+        "private-no-home": assume(0.15, "share of km electric", "Without a home charger a PHEV rarely charges.", 0.05, 0.30),
+        "company": passport(0.20, "share of km electric", "icct_phev", method="assumption", confidence="medium", low=0.10, high=0.30,
+                            note="Company-car PHEVs drive electrically about 11 to 20% of km (ICCT 2022); fuel cards remove the incentive to charge."),
+    },
+    "chargingMix": {
+        "private-home": {"home": assume(0.85, "share of kWh", "Model spec.", 0.7, 0.95), "ac": assume(0.10, "share of kWh", "Model spec.", 0.03, 0.2), "dc": assume(0.05, "share of kWh", "Model spec.", 0.02, 0.15)},
+        "private-no-home": {"home": assume(0.0, "share of kWh", "Model spec.", 0.0, 0.0), "ac": assume(0.60, "share of kWh", "Model spec; includes work charging.", 0.4, 0.8), "dc": assume(0.40, "share of kWh", "Model spec.", 0.2, 0.6)},
+        "company": {"home": assume(0.50, "share of kWh", "Model spec; home or work charging, often employer-paid.", 0.3, 0.7), "ac": assume(0.30, "share of kWh", "Model spec.", 0.15, 0.45), "dc": assume(0.20, "share of kWh", "Model spec.", 0.1, 0.35)},
+    },
+    "maintenancePerKm": {
+        "ICE": assume(0.050, "EUR/km (real 2025)", "Service, wear parts and tyres for a volume car, central-European price level.", 0.035, 0.065, confidence="medium"),
+        "FHEV": assume(0.045, "EUR/km (real 2025)", "Less brake wear than ICE.", 0.032, 0.06, confidence="medium"),
+        "PHEV": assume(0.048, "EUR/km (real 2025)", "Two drivetrains.", 0.035, 0.065, confidence="medium"),
+        "BEV": assume(0.035, "EUR/km (real 2025)", "No oil, fewer wear parts; tyres wear faster.", 0.025, 0.05, confidence="medium"),
+    },
+    "insuranceRate": {
+        "ICE": assume(0.025, "share of gross list price per year", "Comprehensive cover for a new car.", 0.018, 0.035),
+        "FHEV": assume(0.025, "share of gross list price per year", "As ICE.", 0.018, 0.035),
+        "PHEV": assume(0.026, "share of gross list price per year", "Slightly higher repair costs.", 0.018, 0.036),
+        "BEV": assume(0.028, "share of gross list price per year", "Higher repair costs for battery and sensors.", 0.02, 0.04),
+    },
+    "residualValue": {
+        "private": {"ICE": assume(0.38, "share of list price after 6 years", "Used-car values for volume ICE.", 0.30, 0.45, confidence="medium"),
+                    "FHEV": assume(0.42, "share of list price after 6 years", "Hybrids hold value best in 2024-2026 used markets.", 0.34, 0.50, confidence="medium"),
+                    "PHEV": assume(0.33, "share of list price after 6 years", "Weak used demand for PHEVs.", 0.25, 0.42),
+                    "BEV": assume(0.32, "share of list price after 6 years", "BEV residuals fell sharply in 2023-2024 with new-car price cuts; recovering slowly.", 0.22, 0.42)},
+        "company": {"ICE": assume(0.48, "share of list price after 4 years", "Lease-return values.", 0.40, 0.55, confidence="medium"),
+                    "FHEV": assume(0.52, "share of list price after 4 years", "Lease-return values.", 0.44, 0.58, confidence="medium"),
+                    "PHEV": assume(0.42, "share of list price after 4 years", "Lease-return values.", 0.34, 0.50),
+                    "BEV": assume(0.40, "share of list price after 4 years", "Lease-return values; the biggest single uncertainty in BEV company TCO.", 0.30, 0.50)},
+    },
+    "dealerDiscount": assume(0.07, "share of list price", "Typical transaction discount; equal across powertrains (2025 BEV discounts were often higher, which calibration absorbs).", 0.03, 0.12),
+    "companyMileage": assume(25_000, "km per year", "Company cars drive about twice the private average.", 18_000, 35_000, confidence="medium"),
+    "dieselShareTrend": assume(-0.15, "relative change of ICE diesel share per year", "Diesel's share of ICE keeps falling as it did 2018-2025.", -0.25, -0.05),
+    "dieselLitresFactor": assume(0.82, "diesel L/100km relative to petrol", "A diesel uses roughly 18% fewer litres than the petrol version.", 0.75, 0.9, confidence="medium"),
+    "euCo2Target": {
+        "2025": passport(93.6, "g/km WLTP, EU fleet", "eu_co2", note="2025-2029 target (15% below 2021), averaged over 2025-2027 after the 2025 amendment.", low=93.6, high=93.6),
+        "2030": passport(49.5, "g/km WLTP, EU fleet", "eu_co2", note="2030-2034 target (55% below 2021).", low=49.5, high=49.5),
+        "2035": passport(0, "g/km WLTP, EU fleet", "eu_co2", note="100% reduction from 2035 under current law; scenario S5 uses the proposed 90%.", low=0, high=9.4),
+    },
+}
+
+# ---------------------------------------------------------------- per-market parameters
+
+VAT = {"DE": 0.19, "FR": 0.20, "ES": 0.21, "IT": 0.22, "NL": 0.21, "BE": 0.21}
+CAGR = {"DE": (0.005, -0.01, 0.015), "FR": (0.01, -0.01, 0.02), "ES": (0.02, 0.0, 0.035),
+        "IT": (0.005, -0.01, 0.015), "NL": (0.005, -0.01, 0.015), "BE": (0.0, -0.015, 0.01)}
+# private, company, tactical (self-registrations, short-term rental); private lease counts as private
+BUYERS = {"DE": (0.33, 0.45, 0.22), "FR": (0.38, 0.40, 0.22), "ES": (0.45, 0.25, 0.30),
+          "IT": (0.55, 0.30, 0.15), "NL": (0.35, 0.50, 0.15), "BE": (0.40, 0.50, 0.10)}
+CLASSMIX = {"DE": (0.18, 0.24, 0.32, 0.26), "FR": (0.33, 0.22, 0.35, 0.10), "ES": (0.28, 0.22, 0.38, 0.12),
+            "IT": (0.40, 0.18, 0.32, 0.10), "NL": (0.22, 0.25, 0.35, 0.18), "BE": (0.18, 0.24, 0.30, 0.28)}
+INCOME_TAX = {"DE": 0.42, "FR": 0.30, "ES": 0.37, "IT": 0.38, "NL": 0.3748, "BE": 0.45}
+
+markets = {}
+for m in MARKETS:
+    t = EAFO[m]["tables"]
+    km = {r[0]: float(r[1]) for r in t["km-per-year-all"]["rows"] if r[0] in ("Mean", "Median")}
+    park = [r for r in t["parking-possibilities"]["rows"] if r[1] == "non-BEV-Driver"]
+    tot = int(park[0][3])
+    own = sum(int(r[2]) for r in park if r[0].startswith("Private parking on your own"))
+    shared = sum(int(r[2]) for r in park if r[0].startswith("Private parking spot in a shared"))
+    home = (own + 0.5 * shared) / tot
+    priv, comp, tact = BUYERS[m]
+    small, medium, large, premium = CLASSMIX[m]
+    g, glo, ghi = CAGR[m]
+    reg25 = registrations[m]["2025"]
+    markets[m] = {
+        "name": NAMES[m],
+        "vat": passport(VAT[m], "share", "acea_tax", confidence="high", note="Standard VAT rate on new cars, 2025."),
+        "registrations2025": passport(reg25["total"], "cars", "acea_fy25", note="ACEA full-year 2025, provisional."),
+        "cagr": assume(g, "per year, 2025 to 2035", "Total-market growth from the 2025 base. Southern markets are still below 2019; northern ones are at their long-run level.", glo, ghi),
+        "buyerMix": {
+            "private": assume(priv, "share of registrations", "Private owners and private lease. National registration statistics split by holder; check against KBA, AAA, ANFAC, UNRAE, RAI/BOVAG and FEBIAC.", priv - 0.08, priv + 0.08),
+            "company": assume(comp, "share of registrations", "Company cars and long-term business lease.", comp - 0.08, comp + 0.08),
+            "tactical": assume(tact, "share of registrations", "Dealer and manufacturer self-registrations and short-term rental; follow the market's average mix.", tact - 0.07, tact + 0.07),
+        },
+        "homeChargingShare": passport(home, "share of private buyers", "eafo23", method="derived", confidence="medium",
+                                      frm=[f"eafo2023.{m}.parking-possibilities"], low=max(0, home - 0.1), high=min(1, home + 0.1),
+                                      note=f"Non-BEV drivers who park on their own driveway or garage ({own} of {tot}) plus half of those with a spot in a shared garage ({shared}). New-car buyers skew towards houses, so this is conservative."),
+        "classMix": {c: assume(v, "share of registrations", "From national segment statistics, premium brands counted as premium (scope D14). Replace with a confirmed segment-mapper result.", max(0, v - 0.06), v + 0.06)
+                     for c, v in zip(CLASSES, (small, medium, large, premium))},
+        "privateMileage": passport(km["Mean"], "km per year", "eafo23", method="derived", confidence="medium", frm=[f"eafo2023.{m}.km-per-year-all"],
+                                   low=km["Median"], high=km["Mean"] * 1.15,
+                                   note=f"Mean stated annual mileage of drivers (median {km['Median']:.0f} km)."),
+        "marginalIncomeTax": assume(INCOME_TAX[m], "share", "Marginal income tax rate of a typical company-car driver.", INCOME_TAX[m] - 0.08, INCOME_TAX[m] + 0.06),
+        "dieselShareOfIce2025": passport(reg25["diesel"] / (reg25["petrol"] + reg25["diesel"]), "share", "acea_fy25", method="derived",
+                                         frm=[f"registrations.{m}.2025"], note="Diesel among petrol plus diesel registrations, 2025."),
+    }
+    s = sum(markets[m]["buyerMix"][k]["value"] for k in ("private", "company", "tactical"))
+    assert abs(s - 1) < 1e-9, m
+    assert abs(sum(markets[m]["classMix"][c]["value"] for c in CLASSES) - 1) < 1e-9, m
+
+# ---------------------------------------------------------------- policy
+
+def malus_fr(co2, year):
+    """French CO2 malus from the service-public grid (2025 and 2026 columns)."""
+    grid25 = [(113, 50), (115, 100), (120, 210), (125, 310), (130, 540), (135, 983), (140, 1504), (145, 2205), (150, 3119), (155, 4279),
+              (160, 5715), (165, 8770), (170, 14325), (175, 22380), (180, 32935), (185, 45990), (190, 61245), (192, 70000)]
+    grid26 = [(108, 50), (113, 170), (115, 210), (120, 310), (125, 540), (130, 983), (135, 1504), (140, 2205), (145, 3119), (150, 4279),
+              (155, 5715), (160, 8770), (165, 14325), (170, 22380), (175, 32935), (180, 45990), (185, 61245), (190, 76800), (191, 80000)]
+    grid = grid26 if year >= 2026 else grid25
+    if co2 < grid[0][0]:
+        return 0
+    for (g0, v0), (g1, v1) in zip(grid, grid[1:]):
+        if co2 <= g1:
+            return v0 + (v1 - v0) * (co2 - g0) / (g1 - g0)
+    return grid[-1][1]
+
+
+def bpm_nl(co2, year, diesel=False):
+    """Dutch BPM 2026 (ANWB); 2025 approximated by the 2026 brackets scaled back 1.57%."""
+    base, brackets = 687, [(77, 2), (100, 82), (139, 181), (155, 297), (10_000, 594)]
+    tax, prev = base, 0
+    for top, rate in brackets:
+        if co2 > prev:
+            tax += (min(co2, top) - prev) * rate
+        prev = top
+    return tax if year >= 2026 else tax / 1.0157
+
+
+def iedmt_es(co2, net):
+    """Spanish registration tax: share of the taxable price by WLTP CO2."""
+    rate = 0 if co2 <= 120 else 0.0475 if co2 < 160 else 0.0975 if co2 < 200 else 0.1475
+    return rate * net
+
+
+def regtax(m, cls, pt, year):
+    v = VEH[cls].get(pt)
+    if not v:
+        return None
+    price, l, kwh, co2, bat, ex = v
+    if m == "FR":
+        return malus_fr(co2, year) if pt != "BEV" else 0
+    if m == "NL":
+        return 667 if pt == "BEV" and year == 2025 else 687 if pt == "BEV" else bpm_nl(co2, year)
+    if m == "ES":
+        return iedmt_es(co2, price)
+    if m == "BE":
+        if pt == "BEV":
+            return 0 if year <= 2025 else 61.5  # Flanders and Brussels minimum rate from 2026 (ACEA 2026)
+        return {"small": 250, "medium": 450, "large": 900, "premium": 1800}[cls] * (0.6 if pt in ("FHEV", "PHEV") else 1)
+    return 0  # DE, IT: no registration tax beyond small fees
+
+
+def annualtax(m, cls, pt, year):
+    v = VEH[cls].get(pt)
+    if not v:
+        return None
+    price, l, kwh, co2, bat, ex = v
+    if m == "DE":
+        if pt == "BEV":
+            return 0  # exempt to 2030 for cars registered to end-2025 (extended to 2030 registrations in 2025)
+        cc = {"small": 1000, "medium": 1500, "large": 1500, "premium": 2000}[cls]
+        base = 2 * cc / 100
+        extra = sum(max(0, min(co2, hi) - lo) * r for lo, hi, r in [(95, 115, 2), (115, 135, 2.2), (135, 155, 2.5), (155, 175, 2.9), (175, 195, 3.4), (195, 999, 4)])
+        return base + extra
+    if m == "IT":
+        kw = {"small": 65, "medium": 96, "large": 110, "premium": 140}[cls]
+        bollo = 2.58 * min(kw, 100) + 3.87 * max(0, kw - 100)
+        return 0 if pt == "BEV" else bollo  # BEV exempt five years (holding period for private is 6: small error)
+    if m == "NL":
+        full = {"small": 650, "medium": 850, "large": 1100, "premium": 1400}[cls]
+        bev_share = 0.25 if year == 2025 else 0.70 if year <= 2028 else 0.75 if year == 2029 else 1.0
+        return full * (bev_share if pt == "BEV" else 0.5 if pt == "PHEV" else 1)
+    if m == "BE":
+        full = {"small": 150, "medium": 250, "large": 350, "premium": 600}[cls]
+        if pt == "BEV":
+            return 0 if year <= 2025 else 102.96  # minimum rate in all regions from 2026 (ACEA 2026)
+        return full
+    if m == "ES":
+        return 30 if pt == "BEV" else 120
+    return 0  # FR: no annual tax for private cars
+
+
+TAXYEARS = ["2025", "2026"]
+taxes = {}
+for m in MARKETS:
+    taxes[m] = {"registration": {}, "annual": {}}
+    for y in TAXYEARS:
+        taxes[m]["registration"][y] = {c: {pt: (None if regtax(m, c, pt, int(y)) is None else round(regtax(m, c, pt, int(y)))) for pt in POWERTRAINS} for c in CLASSES}
+        taxes[m]["annual"][y] = {c: {pt: (None if annualtax(m, c, pt, int(y)) is None else round(annualtax(m, c, pt, int(y)))) for pt in POWERTRAINS} for c in CLASSES}
+
+TAX_NOTES = {
+    "DE": "No registration tax. Kfz-Steuer: €2 per 100 cc petrol plus CO2 brackets from 95 g/km; BEVs exempt (to 2030).",
+    "FR": "Malus from the official CO2 grid (2025: from 113 g/km; 2026: from 108 g/km, cap €80,000); BEVs exempt. Weight malus (from 1,600 kg in 2025, 1,500 kg in 2026) not yet included: doubt D7.",
+    "ES": "Impuesto de matriculación: 0% to 120 g/km, 4.75% to 159, 9.75% to 199, 14.75% above, on the net price. Road tax (IVTM) is municipal; €120 typical, BEV discounted 75%.",
+    "IT": "No registration tax beyond the IPT fee. Bollo €2.58/kW to 100 kW, €3.87/kW above; BEVs exempt for five years.",
+    "NL": "BPM from the 2026 CO2 brackets (ANWB); BEVs pay the €667/687 base. MRB weight-based; BEVs pay 25% in 2025, 70% in 2026-2028, 75% in 2029 and 100% from 2030; PHEVs half.",
+    "BE": "Flanders taken as the reference region. BIV and road tax for ICE are rough averages (doubt D8); BEVs exempt until 2025, minimum rates from 2026 (BIV €61.50, road tax €102.96).",
+}
+
+# Purchase grants for private buyers, with effective dates (day-weighted in the model).
+# amount: BEV and PHEV for the typical eligible buyer; capGross = gross price cap in EUR.
+def grant(m, start, end, bev, phev, cap, source, note, confidence="medium", buyer="private", reach=1.0):
+    """reach: share of eligible private buyers who effectively get the grant (budget limits,
+    income tests, delayed payment). 1 = everyone under the price cap."""
+    return {"market": m, "start": start, "end": end, "bev": bev, "phev": phev, "priceCapGross": cap, "buyer": buyer,
+            "reach": reach, "source": S[source], "confidence": confidence, "note": note}
+
+grants = [
+    grant("DE", "2016-07-02", "2020-02-17", 4000, 3000, 71400, "de_bafa", "Umweltbonus: €2,000 federal plus €2,000 manufacturer (PHEV €1,500 + €1,500); net list price cap €60,000."),
+    grant("DE", "2020-02-18", "2020-07-07", 6000, 4500, 47600, "de_bafa", "Raised Umweltbonus; €5,000 / €3,750 between €40,000 and €65,000 net (cap shown for the lower tier)."),
+    grant("DE", "2020-07-08", "2022-12-31", 9000, 6750, 47600, "de_bafa", "Innovationsprämie doubled the federal share; €7,500 / €5,625 between €40,000 and €65,000 net."),
+    grant("DE", "2023-01-01", "2023-12-17", 6750, 0, 47600, "de_bafa", "BEV only, €4,500 federal plus €2,250 manufacturer; private buyers only from September; applications stopped after 17 December 2023 (BAFA: ended as of 18 December)."),
+    grant("DE", "2026-01-01", "2029-12-31", 3600, 1900, None, "de_grant26", "Income-tested: €3,000 BEV / €1,500 PHEV base, up to €6,000 with low income and children, household taxable income under €80,000. Amount shown is the expected value per eligible buyer; about 55% of private new-car buyers qualify (doubt D4).", confidence="medium", reach=0.55),
+    grant("FR", "2018-01-01", "2020-05-31", 6000, 0, None, "fr_bonus", "Bonus écologique for BEVs (PHEV €1,000 in 2018 only, ignored)."),
+    grant("FR", "2020-06-01", "2021-06-30", 7000, 2000, 54000, "fr_bonus", "Recovery-plan bonus; PHEV with range ≥ 50 km and price under €50,000."),
+    grant("FR", "2021-07-01", "2022-12-31", 6000, 1000, 56400, "fr_bonus", "PHEV €1,000 until 30 June 2022."),
+    grant("FR", "2023-01-01", "2024-02-13", 5000, 0, 47000, "fr_bonus", "€7,000 for low-income households; price cap €47,000 gross."),
+    grant("FR", "2024-02-14", "2024-12-01", 4000, 0, 47000, "fr_bonus", "Environmental score required; €7,000 for low incomes."),
+    grant("FR", "2024-12-02", "2025-06-30", 2000, 0, 47000, "acea_tax", "€2,000 / €3,000 / €4,000 by household income; €2,000 for most buyers."),
+    grant("FR", "2025-07-01", "2025-12-31", 3100, 0, 47000, "fr_cee", "Prime CEE (coup de pouce) replaces the bonus: €3,100, €4,200 for modest households."),
+    grant("FR", "2026-01-01", "2026-12-31", 3500, 0, 47000, "fr_cee", "Prime CEE raised: €3,500, €4,700 or €5,700 by income, plus €1,200-2,000 for a European battery."),
+    grant("ES", "2019-06-15", "2021-04-08", 4000, 1900, 48400, "es_moves", "MOVES and MOVES II, with scrapping; regional calls with long gaps and delayed payment."),
+    grant("ES", "2021-04-09", "2025-12-31", 5500, 3500, 54450, "es_moves", "MOVES III: BEV €4,500 / €7,000 with scrapping, PHEV €2,500 / €5,000; paid months after purchase, so its effect is diluted (doubt D5).", reach=0.7),
+    grant("ES", "2023-06-30", "2026-12-31", 3000, 3000, 54450, "acea_tax26", "Income-tax deduction of 15% of the net price, capped at €3,000, for private BEV and PHEV buyers (price ≤ €45,000 net); claimed a year later in the tax return.", reach=0.8),
+    grant("ES", "2026-01-01", "2026-12-31", 4000, 2250, 54450, "es_auto", "Programa Auto+: up to €4,500 BEV with price and EU-assembly bonuses; PHEV base 25%; €1,000 minimum dealer discount."),
+    grant("IT", "2019-03-01", "2021-12-31", 5000, 2000, 61000, "it_ecobonus", "Ecobonus 0-20 g: €4,000 / €6,000 with scrapping (plus extra bonus in late 2020); 21-70 g: €1,500 / €2,500."),
+    grant("IT", "2022-05-25", "2024-06-02", 4000, 3000, 42700, "it_ecobonus", "BEV €3,000 / €5,000 with scrapping (cap €35,000 + VAT); PHEV €2,000 / €4,000 (cap €45,000 + VAT)."),
+    grant("IT", "2024-06-03", "2024-12-31", 9000, 5000, 42700, "it_ecobonus", "ISEE-tiered, up to €13,750 with scrapping; funds gone within a day, so the effective grant is far smaller (doubt D5).", reach=0.3),
+    grant("IT", "2025-10-22", "2026-06-30", 10000, 0, 42700, "it_2025", "€11,000 (ISEE ≤ €30,000) or €9,000 (≤ €40,000) with scrapping a Euro 0-5 car; €597m budget used up on the first day; reach about a quarter of buyers in the window (doubt D5).", reach=0.25),
+    grant("NL", "2020-07-01", "2020-12-31", 4000, 0, 54450, "nl_sepp", "SEPP for private buyers, list price €12,000-45,000."),
+    grant("NL", "2021-01-01", "2021-12-31", 4000, 0, 54450, "nl_sepp", "SEPP; budget ran out in summer."),
+    grant("NL", "2022-01-01", "2022-12-31", 3350, 0, 54450, "nl_sepp", "SEPP for private buyers, €3,350."),
+    grant("NL", "2023-01-01", "2024-12-31", 2950, 0, 54450, "nl_sepp", "SEPP; ended after 2024."),
+    grant("BE", "2024-01-01", "2024-12-31", 5000, 0, 40000, "acea_tax", "Flanders zero-emission premium for natural persons, gross price ≤ €40,000."),
+    grant("BE", "2025-01-01", "2025-12-31", 4000, 0, 40000, "acea_tax", "Flanders premium reduced to €4,000."),
+]
+
+# Company-car rules (taxable benefit per year as a share of gross list price, unless noted)
+company = {
+    "DE": {"bikRate": {"ICE": 0.12, "FHEV": 0.12, "PHEV": 0.06, "BEV": 0.03}, "bevCapGross": 100000, "deductible": 1.0,
+           "note": "1% / 0.5% / 0.25% of gross list price per month; BEV rate for gross price up to €100,000 (raised from €70,000 in 2025), above it 0.5%."},
+    "FR": {"bikRate": {"ICE": 0.15, "FHEV": 0.15, "PHEV": 0.15, "BEV": 0.045}, "bevCapGross": None, "deductible": 1.0,
+           "note": "Avantage en nature after the 2025 reform: about 15% of the purchase price per year; BEV 70% abatement (capped €4,582 a year) until 2027."},
+    "ES": {"bikRate": {"ICE": 0.20, "FHEV": 0.16, "PHEV": 0.14, "BEV": 0.14}, "bevCapGross": None, "deductible": 1.0,
+           "note": "20% of acquisition cost per year; 30% reduction for BEV/PHEV ≤ €40,000, 20% for HEV ≤ €35,000."},
+    "IT": {"bikRate": {"ICE": 0.50, "FHEV": 0.50, "PHEV": 0.20, "BEV": 0.10}, "bevCapGross": None, "deductible": 0.2,
+           "basis": "share of the ACI cost of 15,000 km (about €7,500 a year)",
+           "note": "Fringe benefit from 2025: 10% BEV, 20% PHEV, 50% others, of the ACI 15,000 km cost; company cost deductibility 20%."},
+    "NL": {"bikRate": {"ICE": 0.22, "FHEV": 0.22, "PHEV": 0.22, "BEV": 0.17}, "bevCapGross": 30000, "deductible": 1.0,
+           "note": "Bijtelling 22%; BEV 17% (2025) on the first €30,000 of list price, 22% above; 18% in 2026, 22% from 2027 (doubt D6)."},
+    "BE": {"bikRate": {"ICE": 0.064, "FHEV": 0.055, "PHEV": 0.05, "BEV": 0.034}, "bevCapGross": None,  # 2026: BEV 100% deductible (ACEA 2026)
+           "deductible": {"ICE": 0.5, "FHEV": 0.5, "PHEV": 0.5, "BEV": 1.0},
+           "note": "BIK = 6/7 × list price × CO2 coefficient (min 4%). Federal deductibility for fossil cars ordered from July 2023 falls to 50% in 2026 and 0% from 2028; BEVs 100% (ordered to 2026)."},
+}
+for m in MARKETS:
+    company[m]["source"] = S["acea_tax26"]
+    company[m]["confidence"] = "medium" if m in ("DE", "NL") else "low"
+
+# ---------------------------------------------------------------- write
+
+inputs = {
+    "about": {"builtBy": "scripts/data/build_inputs.py", "retrieved": RETRIEVED, "currency": "real 2025 EUR",
+              "markets": MARKETS, "classes": CLASSES, "powertrains": POWERTRAINS, "years": [str(y) for y in YEARS]},
+    "registrations": registrations,
+    "deflators": deflators,
+    "energy": energy,
+    "vehicles": vehicles,
+    "priceTrend": priceTrend,
+    "common": common,
+    "markets": markets,
+    "taxes": taxes,
+    "taxNotes": TAX_NOTES,
+    "grants": grants,
+    "companyCars": company,
+}
+OUT_JSON.write_text(json.dumps(inputs, indent=1, ensure_ascii=False) + "\n")
+print("wrote", OUT_JSON.relative_to(ROOT))
+
+# ---------------------------------------------------------------- workbook
+
+from openpyxl.styles import Alignment, Font, PatternFill  # noqa: E402
+from openpyxl.utils import get_column_letter  # noqa: E402
+
+wb = openpyxl.Workbook()
+HEAD = Font(bold=True, color="FFFFFF")
+FILL = PatternFill("solid", fgColor="0F766E")
+ASSUME = PatternFill("solid", fgColor="FFF4D6")
+
+
+def sheet(title, header, rows, widths=None, note=None):
+    ws = wb.create_sheet(title)
+    r0 = 1
+    if note:
+        ws.cell(1, 1, note).font = Font(italic=True)
+        r0 = 3
+    for j, h in enumerate(header, 1):
+        c = ws.cell(r0, j, h)
+        c.font, c.fill = HEAD, FILL
+    for i, row in enumerate(rows, r0 + 1):
+        for j, v in enumerate(row, 1):
+            c = ws.cell(i, j, v)
+            c.alignment = Alignment(vertical="top", wrap_text=isinstance(v, str) and len(v) > 40)
+        if "assumption" in row:
+            for j in range(1, len(header) + 1):
+                ws.cell(i, j).fill = ASSUME
+    for j, w in enumerate(widths or [], 1):
+        ws.column_dimensions[get_column_letter(j)].width = w
+    ws.freeze_panes = ws.cell(r0 + 1, 1)
+    return ws
+
+
+def prow(key, p):
+    return [key, p["value"], p["unit"], p["low"], p["high"], p["method"], p["confidence"], p["source"]["publisher"],
+            p["source"]["title"], p["source"]["url"], p.get("note", "")]
+
+
+PH = ["Input", "Value", "Unit", "Low", "High", "Method", "Confidence", "Publisher", "Source", "Link", "Note"]
+PW = [38, 12, 26, 10, 10, 11, 11, 18, 40, 40, 70]
+
+readme = wb.active
+readme.title = "Read me"
+for i, line in enumerate([
+    "Tipping Point: model inputs (day 1, TP P6 + P7)",
+    f"Built {RETRIEVED} by scripts/data/build_inputs.py from the repo; the app loads the same values from src/data/generated/inputs.json.",
+    "All money in real 2025 euros (nominal values deflated with each market's HICP, see the Deflators sheet).",
+    "Yellow rows are assumptions: each says why in the Note column and has a low/high range for sensitivities.",
+    "Check: scan each sheet and flag any value your gut disagrees with. The open doubts are listed in docs/data-report.md.",
+    "Sheets: Registrations, Energy, Vehicles, Common, Markets, Taxes, Grants, Company cars, Deflators.",
+], 1):
+    readme.cell(i, 1, line).font = Font(bold=(i == 1), size=14 if i == 1 else 11)
+readme.column_dimensions["A"].width = 140
+
+sheet("Registrations", ["Market", "Year", "ICE", "of which petrol", "diesel", "other fuels", "FHEV (incl. mild)", "PHEV", "BEV", "Total", "BEV share", "Source"],
+      [[m, int(y), r["ICE"], r["petrol"], r["diesel"], r["other"], r["FHEV"], r["PHEV"], r["BEV"], r["total"], round(r["BEV"] / r["total"], 4), r["source"]["title"]]
+       for m in MARKETS for y, r in registrations[m].items()],
+      [8, 6, 11, 13, 11, 11, 15, 10, 10, 11, 10, 70],
+      note="ACEA full-year releases. HEV includes mild hybrids; the model's FHEV is this whole group (doubt D1).")
+
+erows = []
+for m in MARKETS:
+    for fuel in ("petrol", "diesel"):
+        for y, p in energy[m][fuel]["history"].items():
+            erows.append(prow(f"{m} {fuel} {y}", p))
+    for y, p in energy[m]["homeElectricity"]["history"].items():
+        erows.append(prow(f"{m} home electricity {y}", p))
+    erows.append(prow(f"{m} public AC", energy[m]["publicAC"]))
+    erows.append(prow(f"{m} public DC", energy[m]["publicDC"]))
+sheet("Energy", PH, erows, PW, note="2026 so far: fuel prices are about 15-20% above 2025 (see data report); the base uses 2025.")
+
+vrows = []
+for c in CLASSES:
+    for pt in POWERTRAINS:
+        v = vehicles[c][pt]
+        if v is None:
+            vrows.append([f"{c} {pt}", "not offered", "", "", "", "", "", "", "", "", "Share is exactly 0 (domain invariant 7)."])
+            continue
+        for k, p in v.items():
+            if p:
+                vrows.append(prow(f"{c} {pt} {k}", p))
+for pt, p in priceTrend.items():
+    vrows.append(prow(f"price trend {pt}", p))
+sheet("Vehicles", PH, vrows, PW)
+
+
+def flatten(prefix, d, out):
+    if isinstance(d, dict) and "value" in d and "unit" in d:
+        out.append(prow(prefix, d))
+    elif isinstance(d, dict):
+        for k, v in d.items():
+            flatten(f"{prefix} {k}".strip(), v, out)
+
+
+crow = []
+flatten("", common, crow)
+sheet("Common", PH, crow, PW)
+mrow = []
+for m in MARKETS:
+    flatten(m, {k: v for k, v in markets[m].items() if k != "name"}, mrow)
+sheet("Markets", PH, mrow, PW)
+
+trows = []
+for m in MARKETS:
+    for kind in ("registration", "annual"):
+        for y in TAXYEARS:
+            for c in CLASSES:
+                trows.append([m, kind, int(y), c] + [taxes[m][kind][y][c][pt] for pt in POWERTRAINS] + [TAX_NOTES[m]])
+sheet("Taxes", ["Market", "Tax", "Year", "Class", "ICE", "FHEV", "PHEV", "BEV", "Rule"], trows, [8, 13, 6, 10, 10, 10, 10, 10, 110],
+      note="EUR per car (registration, one-off) or per year (annual), from each market's rules applied to the reference vehicles.")
+sheet("Grants", ["Market", "Start", "End", "BEV (EUR)", "PHEV (EUR)", "Gross price cap", "Buyer", "Reach", "Confidence", "Note", "Source", "Link"],
+      [[g["market"], g["start"], g["end"], g["bev"], g["phev"], g["priceCapGross"], g["buyer"], g["reach"], g["confidence"], g["note"], g["source"]["title"], g["source"]["url"]] for g in grants],
+      [8, 11, 11, 10, 10, 14, 9, 8, 11, 90, 40, 40], note="Nominal euros at the time; the model deflates them. Amounts are for the typical eligible private buyer.")
+sheet("Company cars", ["Market", "BIK ICE", "BIK FHEV", "BIK PHEV", "BIK BEV", "BEV cap (gross)", "Deductible", "Confidence", "Rule"],
+      [[m, company[m]["bikRate"]["ICE"], company[m]["bikRate"]["FHEV"], company[m]["bikRate"]["PHEV"], company[m]["bikRate"]["BEV"],
+        company[m]["bevCapGross"], json.dumps(company[m]["deductible"]), company[m]["confidence"], company[m]["note"]] for m in MARKETS],
+      [8, 9, 9, 9, 9, 14, 30, 11, 110], note="Taxable benefit per year as a share of gross list price (Italy: of the ACI 15,000 km cost).")
+sheet("Deflators", ["Market"] + [str(y) for y in YEARS], [[m] + [deflators[m][str(y)] for y in YEARS] for m in MARKETS],
+      [8] + [9] * len(YEARS), note="Multiply nominal euros of a year by this factor to get real 2025 euros (Eurostat HICP, all items).")
+
+OUT_XLSX.parent.mkdir(parents=True, exist_ok=True)
+wb.save(OUT_XLSX)
+print("wrote", OUT_XLSX.relative_to(ROOT))
+sys.exit(0)

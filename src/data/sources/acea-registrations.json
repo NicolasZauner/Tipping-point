@@ -1,0 +1,525 @@
+{
+ "_about": "New passenger-car registrations by power source, ACEA, as printed in its full-year releases. HEV includes full and mild hybrids; 'other' is LPG, natural gas, ethanol, fuel cell (2018-2021: fuel cells sit in BEV). The newest release wins for each year; 2020 also appears in the Q4 2020 release and differs by under 0.2% of the total. The 2018 and 2019 columns were read from releases whose text extraction shifted one column; the decoding is checked by ECV + HEV + other = total APV on every row.",
+ "releases": {
+  "acea-fy2025": {
+   "title": "New car registrations: +1.8% in 2025; battery-electric 17.4% market share (press release, full year 2025)",
+   "publisher": "ACEA",
+   "url": "https://www.acea.auto/pc-registrations/new-car-registrations-1-8-in-2025-battery-electric-17-4-market-share/"
+  },
+  "acea-fy2023": {
+   "title": "New car registrations: +13.9% in 2023; battery electric 14.6% market share (press release, full year 2023)",
+   "publisher": "ACEA",
+   "url": "https://www.acea.auto/pc-registrations/new-car-registrations-13-9-in-2023-battery-electric-14-6-market-share/"
+  },
+  "acea-fuel-q4-2021": {
+   "title": "Fuel types of new cars: battery electric 9.1%, hybrid 19.6% and petrol 40.0% market share full-year 2021",
+   "publisher": "ACEA",
+   "url": "https://www.acea.auto/files/20220202_PRPC-fuel_Q4-2021_FINAL.pdf"
+  },
+  "acea-fuel-q4-2020": {
+   "title": "Fuel types of new cars: electric 10.5%, hybrid 11.9%, petrol 47.5% market share full-year 2020",
+   "publisher": "ACEA",
+   "url": "https://www.acea.auto/files/20210204_PRPC_fuel_Q4_2020_FINAL.pdf"
+  },
+  "acea-fuel-q4-2018": {
+   "title": "Fuel types of new cars: diesel -23.6%, electric +33.1% in fourth quarter of 2018",
+   "publisher": "ACEA",
+   "url": "https://www.acea.auto/files/20190207_PRPC_fuel_Q4_2018_FINAL.pdf"
+  }
+ },
+ "retrieved": "2026-12-01",
+ "markets": {
+  "BE": {
+   "2025": {
+    "bev": 143849,
+    "phev": 39584,
+    "hev": 47023,
+    "petrol": 168444,
+    "diesel": 12709,
+    "other": 3161,
+    "total": 414770,
+    "source": "acea-fy2025"
+   },
+   "2024": {
+    "bev": 127703,
+    "phev": 66611,
+    "hev": 41675,
+    "petrol": 186891,
+    "diesel": 21879,
+    "other": 3518,
+    "total": 448277,
+    "source": "acea-fy2025"
+   },
+   "2023": {
+    "bev": 93285,
+    "phev": 100308,
+    "hev": 36781,
+    "petrol": 200994,
+    "diesel": 41714,
+    "other": 3593,
+    "total": 476675,
+    "source": "acea-fy2023"
+   },
+   "2022": {
+    "bev": 37619,
+    "phev": 59269,
+    "hev": 27428,
+    "petrol": 178989,
+    "diesel": 59986,
+    "other": 3012,
+    "total": 366303,
+    "source": "acea-fy2023"
+   },
+   "2021": {
+    "bev": 22677,
+    "phev": 47761,
+    "hev": 19684,
+    "petrol": 199017,
+    "diesel": 90897,
+    "other": 3087,
+    "total": 383123,
+    "source": "acea-fuel-q4-2021"
+   },
+   "2020": {
+    "bev": 14994,
+    "phev": 31694,
+    "hev": 15204,
+    "petrol": 223635,
+    "diesel": 142100,
+    "other": 3864,
+    "total": 431491,
+    "source": "acea-fuel-q4-2021"
+   },
+   "2019": {
+    "bev": 8837,
+    "phev": 8900,
+    "hev": 17242,
+    "petrol": 338760,
+    "diesel": 172646,
+    "other": 3618,
+    "total": 550003,
+    "source": "acea-fuel-q4-2020"
+   },
+   "2018": {
+    "bev": 3647,
+    "phev": 9706,
+    "hev": 15165,
+    "petrol": 321822,
+    "diesel": 195070,
+    "other": 4222,
+    "total": 549632,
+    "source": "acea-fuel-q4-2018"
+   }
+  },
+  "FR": {
+   "2025": {
+    "bev": 326922,
+    "phev": 108627,
+    "hev": 716154,
+    "petrol": 345233,
+    "diesel": 79397,
+    "other": 55819,
+    "total": 1632152,
+    "source": "acea-fy2025"
+   },
+   "2024": {
+    "bev": 290614,
+    "phev": 146398,
+    "hev": 588891,
+    "petrol": 507756,
+    "diesel": 124952,
+    "other": 59805,
+    "total": 1718416,
+    "source": "acea-fy2025"
+   },
+   "2023": {
+    "bev": 298219,
+    "phev": 162950,
+    "hev": 432299,
+    "petrol": 641582,
+    "diesel": 171728,
+    "other": 67945,
+    "total": 1774723,
+    "source": "acea-fy2023"
+   },
+   "2022": {
+    "bev": 202929,
+    "phev": 126547,
+    "hev": 332669,
+    "petrol": 568881,
+    "diesel": 239105,
+    "other": 58904,
+    "total": 1529035,
+    "source": "acea-fy2023"
+   },
+   "2021": {
+    "bev": 162167,
+    "phev": 141001,
+    "hev": 289837,
+    "petrol": 667503,
+    "diesel": 349479,
+    "other": 49016,
+    "total": 1659003,
+    "source": "acea-fuel-q4-2021"
+   },
+   "2020": {
+    "bev": 111127,
+    "phev": 74592,
+    "hev": 168873,
+    "petrol": 774383,
+    "diesel": 504178,
+    "other": 16965,
+    "total": 1650118,
+    "source": "acea-fuel-q4-2021"
+   },
+   "2019": {
+    "bev": 42827,
+    "phev": 18592,
+    "hev": 106781,
+    "petrol": 1281798,
+    "diesel": 755579,
+    "other": 8702,
+    "total": 2214279,
+    "source": "acea-fuel-q4-2020"
+   },
+   "2018": {
+    "bev": 31095,
+    "phev": 14528,
+    "hev": 91815,
+    "petrol": 1188170,
+    "diesel": 844830,
+    "other": 3043,
+    "total": 2173481,
+    "source": "acea-fuel-q4-2018"
+   }
+  },
+  "DE": {
+   "2025": {
+    "bev": 545142,
+    "phev": 311398,
+    "hev": 816111,
+    "petrol": 777641,
+    "diesel": 395022,
+    "other": 12277,
+    "total": 2857591,
+    "source": "acea-fy2025"
+   },
+   "2024": {
+    "bev": 380609,
+    "phev": 191905,
+    "hev": 755493,
+    "petrol": 991948,
+    "diesel": 483261,
+    "other": 14115,
+    "total": 2817331,
+    "source": "acea-fy2025"
+   },
+   "2023": {
+    "bev": 524219,
+    "phev": 175724,
+    "hev": 664580,
+    "petrol": 978660,
+    "diesel": 486581,
+    "other": 14845,
+    "total": 2844609,
+    "source": "acea-fy2023"
+   },
+   "2022": {
+    "bev": 470559,
+    "phev": 362093,
+    "hev": 465227,
+    "petrol": 863445,
+    "diesel": 472274,
+    "other": 17759,
+    "total": 2651357,
+    "source": "acea-fy2023"
+   },
+   "2021": {
+    "bev": 356425,
+    "phev": 325449,
+    "hev": 429139,
+    "petrol": 972588,
+    "diesel": 524446,
+    "other": 14074,
+    "total": 2622121,
+    "source": "acea-fuel-q4-2021"
+   },
+   "2020": {
+    "bev": 194471,
+    "phev": 200469,
+    "hev": 327395,
+    "petrol": 1361723,
+    "diesel": 819896,
+    "other": 13704,
+    "total": 2917658,
+    "source": "acea-fuel-q4-2021"
+   },
+   "2019": {
+    "bev": 63491,
+    "phev": 45348,
+    "hev": 193902,
+    "petrol": 2136891,
+    "diesel": 1152733,
+    "other": 14880,
+    "total": 3607245,
+    "source": "acea-fuel-q4-2020"
+   },
+   "2018": {
+    "bev": 36216,
+    "phev": 31442,
+    "hev": 98816,
+    "petrol": 2142700,
+    "diesel": 1111130,
+    "other": 15470,
+    "total": 3435774,
+    "source": "acea-fuel-q4-2018"
+   }
+  },
+  "IT": {
+   "2025": {
+    "bev": 94624,
+    "phev": 98340,
+    "hev": 671923,
+    "petrol": 372150,
+    "diesel": 147277,
+    "other": 140529,
+    "total": 1524843,
+    "source": "acea-fy2025"
+   },
+   "2024": {
+    "bev": 65611,
+    "phev": 52701,
+    "hev": 622678,
+    "petrol": 455197,
+    "diesel": 214966,
+    "other": 146918,
+    "total": 1558071,
+    "source": "acea-fy2025"
+   },
+   "2023": {
+    "bev": 66265,
+    "phev": 69008,
+    "hev": 565551,
+    "petrol": 447298,
+    "diesel": 273295,
+    "other": 143914,
+    "total": 1565331,
+    "source": "acea-fy2023"
+   },
+   "2022": {
+    "bev": 49169,
+    "phev": 64632,
+    "hev": 450938,
+    "petrol": 365465,
+    "diesel": 257968,
+    "other": 128754,
+    "total": 1316926,
+    "source": "acea-fy2023"
+   },
+   "2021": {
+    "bev": 67283,
+    "phev": 70472,
+    "hev": 422190,
+    "petrol": 437044,
+    "diesel": 323010,
+    "other": 138250,
+    "total": 1458249,
+    "source": "acea-fuel-q4-2021"
+   },
+   "2020": {
+    "bev": 32502,
+    "phev": 27407,
+    "hev": 221931,
+    "petrol": 522764,
+    "diesel": 452156,
+    "other": 125086,
+    "total": 1381846,
+    "source": "acea-fuel-q4-2021"
+   },
+   "2019": {
+    "bev": 10685,
+    "phev": 6485,
+    "hev": 109929,
+    "petrol": 852799,
+    "diesel": 763100,
+    "other": 174117,
+    "total": 1917115,
+    "source": "acea-fuel-q4-2020"
+   },
+   "2018": {
+    "bev": 4997,
+    "phev": 4734,
+    "hev": 81892,
+    "petrol": 678348,
+    "diesel": 978473,
+    "other": 161971,
+    "total": 1910415,
+    "source": "acea-fuel-q4-2018"
+   }
+  },
+  "NL": {
+   "2025": {
+    "bev": 156139,
+    "phev": 73445,
+    "hev": 102331,
+    "petrol": 50749,
+    "diesel": 3993,
+    "other": 1367,
+    "total": 388024,
+    "source": "acea-fy2025"
+   },
+   "2024": {
+    "bev": 132167,
+    "phev": 52757,
+    "hev": 107350,
+    "petrol": 83235,
+    "diesel": 3765,
+    "other": 2189,
+    "total": 381463,
+    "source": "acea-fy2025"
+   },
+   "2023": {
+    "bev": 113981,
+    "phev": 47082,
+    "hev": 90070,
+    "petrol": 112291,
+    "diesel": 3966,
+    "other": 2401,
+    "total": 369791,
+    "source": "acea-fy2023"
+   },
+   "2022": {
+    "bev": 73250,
+    "phev": 34742,
+    "hev": 77651,
+    "petrol": 119403,
+    "diesel": 4638,
+    "other": 2391,
+    "total": 312075,
+    "source": "acea-fy2023"
+   },
+   "2021": {
+    "bev": 64149,
+    "phev": 31016,
+    "hev": 71539,
+    "petrol": 146940,
+    "diesel": 6921,
+    "other": 2266,
+    "total": 322831,
+    "source": "acea-fuel-q4-2021"
+   },
+   "2020": {
+    "bev": 73005,
+    "phev": 14891,
+    "hev": 47583,
+    "petrol": 205008,
+    "diesel": 12963,
+    "other": 1981,
+    "total": 355431,
+    "source": "acea-fuel-q4-2021"
+   },
+   "2019": {
+    "bev": 61703,
+    "phev": 4904,
+    "hev": 28829,
+    "petrol": 316273,
+    "diesel": 32685,
+    "other": 815,
+    "total": 445209,
+    "source": "acea-fuel-q4-2020"
+   },
+   "2018": {
+    "bev": 26504,
+    "phev": 3204,
+    "hev": 20505,
+    "petrol": 334592,
+    "diesel": 57052,
+    "other": 1955,
+    "total": 443812,
+    "source": "acea-fuel-q4-2018"
+   }
+  },
+  "ES": {
+   "2025": {
+    "bev": 101627,
+    "phev": 123989,
+    "hev": 482880,
+    "petrol": 318209,
+    "diesel": 62670,
+    "other": 59275,
+    "total": 1148650,
+    "source": "acea-fy2025"
+   },
+   "2024": {
+    "bev": 57376,
+    "phev": 58565,
+    "hev": 392384,
+    "petrol": 378688,
+    "diesel": 96429,
+    "other": 33521,
+    "total": 1016963,
+    "source": "acea-fy2025"
+   },
+   "2023": {
+    "bev": 51612,
+    "phev": 62164,
+    "hev": 302845,
+    "petrol": 387749,
+    "diesel": 118646,
+    "other": 26343,
+    "total": 949359,
+    "source": "acea-fy2023"
+   },
+   "2022": {
+    "bev": 30521,
+    "phev": 47791,
+    "hev": 239672,
+    "petrol": 340863,
+    "diesel": 139594,
+    "other": 14935,
+    "total": 813376,
+    "source": "acea-fy2023"
+   },
+   "2021": {
+    "bev": 23690,
+    "phev": 43226,
+    "hev": 219423,
+    "petrol": 387931,
+    "diesel": 171164,
+    "other": 14043,
+    "total": 859477,
+    "source": "acea-fuel-q4-2021"
+   },
+   "2020": {
+    "bev": 17927,
+    "phev": 23309,
+    "hev": 137425,
+    "petrol": 423577,
+    "diesel": 235888,
+    "other": 13084,
+    "total": 851210,
+    "source": "acea-fuel-q4-2021"
+   },
+   "2019": {
+    "bev": 10042,
+    "phev": 7432,
+    "hev": 108683,
+    "petrol": 756132,
+    "diesel": 350771,
+    "other": 25191,
+    "total": 1258251,
+    "source": "acea-fuel-q4-2020"
+   },
+   "2018": {
+    "bev": 5984,
+    "phev": 5826,
+    "hev": 75768,
+    "petrol": 739527,
+    "diesel": 473491,
+    "other": 20842,
+    "total": 1321438,
+    "source": "acea-fuel-q4-2018"
+   }
+  }
+ }
+}
