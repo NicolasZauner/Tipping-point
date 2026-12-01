@@ -94,7 +94,7 @@ export function MarketScreen() {
       t("market.afir"),
     ],
     rows: stock.map((s) => [
-      `${s.year}${s.year > 2025 ? " *" : ""}`,
+      `${s.year}${s.year > 2026 ? " *" : ""}`,
       ...[...STACK].reverse().map((k) => pct(lang, s.shares[k])),
       compact(lang, s.total),
       `${dec(lang, s.afirKw / 1e6, 1)} GW`,
@@ -110,7 +110,7 @@ export function MarketScreen() {
     ]),
   };
 
-  const b25 = y(2025)?.shares.BEV ?? 0;
+  const b26 = y(2026)?.shares.BEV ?? 0;
   const b30 = y(2030)?.shares.BEV ?? 0;
   const b34 = y(2034)?.shares.BEV ?? 0;
   const co230 = y(2030)?.fleetCo2 ?? 0;
@@ -121,8 +121,8 @@ export function MarketScreen() {
       {header}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4" data-testid="market-kpis">
         <Kpi
-          label={t("market.kpi.bev2025")}
-          value={pct(lang, b25)}
+          label={t("market.kpi.bev2026")}
+          value={pct(lang, b26)}
           note={t("market.kpi.observed")}
         />
         <Kpi
@@ -190,11 +190,11 @@ export function MarketScreen() {
               yMax={1}
               format={(v) => pct(lang, v)}
               axisFormat={(v) => pct(lang, v, 0)}
-              lastObserved={2025}
+              lastObserved={2026}
               annotations={annotations}
               ariaLabel={t("market.chart.sharesAria", {
                 market: name,
-                b25: pct(lang, b25),
+                b26: pct(lang, b26),
                 b30: pct(lang, b30),
               })}
             />
@@ -219,7 +219,7 @@ export function MarketScreen() {
                 values: rows.map((r) => r.volumes[k]),
               }))}
               format={(v) => compact(lang, v)}
-              lastObserved={2025}
+              lastObserved={2026}
               annotations={annotations}
               ariaLabel={t("market.chart.volumesAria", { market: name })}
             />
@@ -245,7 +245,7 @@ export function MarketScreen() {
               yMax={1}
               format={(v) => pct(lang, v)}
               axisFormat={(v) => pct(lang, v, 0)}
-              lastObserved={2025}
+              lastObserved={2026}
               annotations={[{ year: 2035, label: t("market.note.zev") }]}
               ariaLabel={t("market.chart.fleetAria", { market: name })}
             />
@@ -268,7 +268,7 @@ export function MarketScreen() {
               ]}
               format={(v) => `${dec(lang, v, 1)} GW`}
               axisFormat={(v) => `${dec(lang, v, 0)} GW`}
-              lastObserved={2025}
+              lastObserved={2026}
               height={220}
               ariaLabel={t("market.chart.afirAria", { market: name })}
             />
@@ -335,7 +335,7 @@ export function MarketScreen() {
               ]}
               format={(v) => `${int(lang, v)} g/km`}
               axisFormat={(v) => int(lang, v)}
-              lastObserved={2025}
+              lastObserved={2026}
               ariaLabel={t("market.chart.co2Aria", { market: name, value: int(lang, co230) })}
             />
           </ChartFrame>

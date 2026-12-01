@@ -768,6 +768,86 @@
    }
   }
  },
+ "registrations2026ytd": {
+  "DE": {
+   "ICE": 801945,
+   "FHEV": 700127,
+   "PHEV": 275988,
+   "BEV": 698230,
+   "total": 2476290,
+   "months": 10,
+   "source": {
+    "title": "New car registrations, January-October 2026 (press release, provisional)",
+    "publisher": "ACEA",
+    "url": "https://www.acea.auto/files/Press_release_car_registrations_October_2026.pdf"
+   }
+  },
+  "FR": {
+   "ICE": 262849,
+   "FHEV": 590209,
+   "PHEV": 81931,
+   "BEV": 449300,
+   "total": 1384289,
+   "months": 10,
+   "source": {
+    "title": "New car registrations, January-October 2026 (press release, provisional)",
+    "publisher": "ACEA",
+    "url": "https://www.acea.auto/files/Press_release_car_registrations_October_2026.pdf"
+   }
+  },
+  "ES": {
+   "ICE": 291340,
+   "FHEV": 470862,
+   "PHEV": 131411,
+   "BEV": 116932,
+   "total": 1010545,
+   "months": 10,
+   "source": {
+    "title": "New car registrations, January-October 2026 (press release, provisional)",
+    "publisher": "ACEA",
+    "url": "https://www.acea.auto/files/Press_release_car_registrations_October_2026.pdf"
+   }
+  },
+  "IT": {
+   "ICE": 463836,
+   "FHEV": 687760,
+   "PHEV": 138441,
+   "BEV": 109481,
+   "total": 1399518,
+   "months": 10,
+   "source": {
+    "title": "New car registrations, January-October 2026 (press release, provisional)",
+    "publisher": "ACEA",
+    "url": "https://www.acea.auto/files/Press_release_car_registrations_October_2026.pdf"
+   }
+  },
+  "NL": {
+   "ICE": 25261,
+   "FHEV": 79923,
+   "PHEV": 64791,
+   "BEV": 127076,
+   "total": 297051,
+   "months": 10,
+   "source": {
+    "title": "New car registrations, January-October 2026 (press release, provisional)",
+    "publisher": "ACEA",
+    "url": "https://www.acea.auto/files/Press_release_car_registrations_October_2026.pdf"
+   }
+  },
+  "BE": {
+   "ICE": 150655,
+   "FHEV": 39826,
+   "PHEV": 21135,
+   "BEV": 140707,
+   "total": 352323,
+   "months": 10,
+   "source": {
+    "title": "New car registrations, January-October 2026 (press release, provisional)",
+    "publisher": "ACEA",
+    "url": "https://www.acea.auto/files/Press_release_car_registrations_October_2026.pdf"
+   }
+  }
+ },
  "deflators": {
   "DE": {
    "2018": 1.268269,
@@ -5483,6 +5563,21 @@
    "high": 0.03,
    "note": "Fuel returns to its 2025 level in real terms; the 2026 spike (Middle East conflict, Strait of Hormuz) is a scenario, not the base."
   },
+  "fuelShockHalfLife": {
+   "value": 2.0,
+   "unit": "years",
+   "method": "assumption",
+   "source": {
+    "title": "Tipping Point assumption, set by the builder for Nico's review",
+    "publisher": "Tipping Point",
+    "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+   },
+   "retrieved": "2026-12-01",
+   "confidence": "low",
+   "low": 1.0,
+   "high": 4.0,
+   "note": "Mixed fuel expectations (Nico, 1 Dec 2026): the 2026 premium over 2025 prices halves every two years from 2027 instead of vanishing at once (70% left in 2027, 50% in 2028, 25% in 2030). Buyers price today's spike in, but expect it to fade."
+  },
   "electricityPricePath": {
    "value": 0.0,
    "unit": "real change per year after 2025",
@@ -8745,7 +8840,7 @@
     "url": "https://www.bundesumweltministerium.de/foerderung/ueberblick-foerderung/fragen-und-antworten-zur-e-auto-foerderung"
    },
    "confidence": "medium",
-   "note": "Income-tested: €3,000 BEV / €1,500 PHEV base, up to €6,000 with low income and children, household taxable income under €80,000. Amount shown is the expected value per eligible buyer; about 55% of private new-car buyers qualify (doubt D4)."
+   "note": "Income-tested: €3,000 BEV / €1,500 PHEV base, up to €6,000 with low income and children, household taxable income under €80,000. Amount shown is the expected value per eligible buyer; about 55% of private new-car buyers qualify (doubt D4). Checked 1 Dec 2026 against the federal government's page (8 Oct 2026): €3,000 BEV / €1,500 PHEV base, +€500 per child (max €1,000), +€1,000 under €60,000 or +€2,000 under €45,000 income, retroactive to registrations from 1 Jan 2026, applications through BAFA since May 2026, about 100,000 approved, €3 billion for about 800,000 cars to 2029."
   },
   {
    "market": "FR",
@@ -9158,6 +9253,25 @@
    "bevCapGross": 100000,
    "deductible": 1.0,
    "note": "1% / 0.5% / 0.25% of gross list price per month; BEV rate for gross price up to €100,000 (raised from €70,000 in 2025), above it 0.5%.",
+   "depreciationYears": 6,
+   "bevSpecialDepreciation": {
+    "from": "2025-07-01",
+    "to": "2027-12-31",
+    "schedule": [
+     0.75,
+     0.1,
+     0.05,
+     0.05,
+     0.03,
+     0.02
+    ],
+    "source": {
+     "title": "Steuerliches Investitionssofortprogramm im Bundesgesetzblatt (BGBl. I 2025 Nr. 161)",
+     "publisher": "KPMG Tax News",
+     "url": "https://kpmg.com/de/de/home/themen/2025/07/stinvsofortpg-bgbl.html"
+    },
+    "note": "Investitionssofortprogramm: new, business-used pure BEVs acquired after 30 June 2025 and before 1 January 2028; announced June 2025, in force 19 July 2025."
+   },
    "source": {
     "title": "Electric cars: Tax benefits and incentives (2026)",
     "publisher": "ACEA",
@@ -9175,6 +9289,8 @@
    "bevCapGross": null,
    "deductible": 1.0,
    "note": "Avantage en nature after the 2025 reform: about 15% of the purchase price per year; BEV 70% abatement (capped €4,582 a year) until 2027.",
+   "depreciationYears": 5,
+   "bevSpecialDepreciation": null,
    "source": {
     "title": "Electric cars: Tax benefits and incentives (2026)",
     "publisher": "ACEA",
@@ -9192,6 +9308,8 @@
    "bevCapGross": null,
    "deductible": 1.0,
    "note": "20% of acquisition cost per year; 30% reduction for BEV/PHEV ≤ €40,000, 20% for HEV ≤ €35,000.",
+   "depreciationYears": 6,
+   "bevSpecialDepreciation": null,
    "source": {
     "title": "Electric cars: Tax benefits and incentives (2026)",
     "publisher": "ACEA",
@@ -9210,6 +9328,8 @@
    "deductible": 0.2,
    "basis": "share of the ACI cost of 15,000 km (about €7,500 a year)",
    "note": "Fringe benefit from 2025: 10% BEV, 20% PHEV, 50% others, of the ACI 15,000 km cost; company cost deductibility 20%.",
+   "depreciationYears": 4,
+   "bevSpecialDepreciation": null,
    "source": {
     "title": "Electric cars: Tax benefits and incentives (2026)",
     "publisher": "ACEA",
@@ -9227,6 +9347,8 @@
    "bevCapGross": 30000,
    "deductible": 1.0,
    "note": "Bijtelling 22%; BEV 17% (2025) on the first €30,000 of list price, 22% above; 18% in 2026, 22% from 2027 (doubt D6).",
+   "depreciationYears": 5,
+   "bevSpecialDepreciation": null,
    "source": {
     "title": "Electric cars: Tax benefits and incentives (2026)",
     "publisher": "ACEA",
@@ -9249,6 +9371,8 @@
     "BEV": 1.0
    },
    "note": "BIK = 6/7 × list price × CO2 coefficient (min 4%). Federal deductibility for fossil cars ordered from July 2023 falls to 50% in 2026 and 0% from 2028; BEVs 100% (ordered to 2026).",
+   "depreciationYears": 5,
+   "bevSpecialDepreciation": null,
    "source": {
     "title": "Electric cars: Tax benefits and incentives (2026)",
     "publisher": "ACEA",

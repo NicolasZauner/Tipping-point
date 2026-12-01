@@ -117,6 +117,17 @@ This keeps every share in [0, 1] and every cell summing to 1. The 2025 starting 
 are the fitted 2025 cell shares raked (iterative proportional fitting) so that, summed over
 cells, they match the observed 2025 powertrain split exactly.
 
+### Imitation (added 1 Dec 2026)
+
+The adjustment speed rises as BEVs become common on the road:
+
+```latex
+\lambda_t = 1 - (1-\lambda)\,e^{-\kappa E_t}, \qquad E_t = (1-d)\,E_{t-1} + d\,S^{BEV}_{t-1}, \quad d = 1/15
+```
+
+E is the BEV share of past registrations weighted by fleet renewal, a proxy for the BEV share of
+cars in use; it starts from observed registrations since 2018.
+
 ### Pull-forward from announced grant cuts (added 1 Dec 2026)
 
 When a grant end or cut is known ahead (`endNotice` = announced, or a scenario's own grant lever
@@ -185,9 +196,10 @@ Parameters θ and their priors (mean, standard deviation):
 | No-home-charger hurdle                 | 0.08 (0.05)          | Non-negative                                                                        |
 | Adjustment speed λ                     | 0.6 (0.2)            | In (0, 1]                                                                           |
 | Pull-forward φ                         | 0.15 (0.10)          | In (0, 1); share of the next 12 months bought ahead when a grant ends completely    |
+| Imitation κ                            | 5 (5)                | Non-negative; speed rises with BEV exposure                                         |
 | BEV preference β (charging)            | 0 (0.05)             | Times the centred log of public charging points per 1,000 cars (ACEA, end 2023)     |
 
-That's 22 parameters against 144 observations (6 markets × 8 years × 3 shares). The objective
+That's 23 parameters against 144 observations (6 markets × 8 years × 3 shares). The objective
 is penalised least squares:
 
 ```latex

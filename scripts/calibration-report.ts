@@ -66,6 +66,7 @@ const flat = (p: Params): [string, number, number][] => [
   ["adjustment speed λ", p.lambda, PRIOR_SD.lambda],
   ["pull-forward φ", p.pullForward ?? 0, PRIOR_SD.pullForward],
   ["BEV preference per log charging density", p.bevCharging ?? 0, PRIOR_SD.bevCharging],
+  ["imitation κ", p.imitation ?? 0, PRIOR_SD.imitation],
 ];
 const truth = flat(c.recovery.truth);
 const rec = flat(c.recovery.recovered);
@@ -73,7 +74,7 @@ const prior = flat(PRIOR);
 const fit = flat(c.params);
 let worstShare = 0;
 for (const m of MARKETS) {
-  const h = prepareHistory(inp, m, groupSizesFor(m), 2018, 2025, 2025);
+  const h = prepareHistory(inp, m, groupSizesFor(m), 2018, 2026, 2026);
   const a = fittedShares(h, c.recovery.truth);
   const b = fittedShares(h, c.recovery.recovered);
   a.forEach((s, i) => {
@@ -89,7 +90,7 @@ const s = c.backtest.summary;
 const lines = [
   "# Calibration results (generated)",
   "",
-  `Written by \`scripts/calibration-report.ts\` from \`src/data/generated/calibration.json\`${c.quick ? " (QUICK RUN, not final)" : ""}. Method in docs/model-spec.md sections 6 and 7: penalised least squares on BEV, PHEV and full-hybrid shares 2019-2025 in six markets (126 points, observation sd 1 point), 20 parameters, Nelder–Mead from ${c.settings.starts} seeded starts, ${c.settings.evalsPerStart} evaluations each.`,
+  `Written by \`scripts/calibration-report.ts\` from \`src/data/generated/calibration.json\`${c.quick ? " (QUICK RUN, not final)" : ""}. Method in docs/model-spec.md sections 6 and 7: penalised least squares on BEV, PHEV and full-hybrid shares 2019-2026 in six markets (144 points; 2026 is ACEA's January to October, provisional; observation sd 1 point), 23 parameters, Nelder–Mead from ${c.settings.starts} seeded starts, ${c.settings.evalsPerStart} evaluations each.`,
   "",
   "## Recovery test",
   "",
@@ -113,7 +114,7 @@ const lines = [
       `| ${p[0]} | ${n2(p[1])} | ${n2((fit[i] as [string, number, number])[1])} | ${(((fit[i] as [string, number, number])[1] - p[1]) / p[2]).toFixed(1)} |`,
   ),
   "",
-  "## In-sample fit, 2019-2025 (mean absolute error, points)",
+  "## In-sample fit, 2019-2026 (mean absolute error, points)",
   "",
   "| Market | MAE |",
   "| --- | --- |",
@@ -121,14 +122,14 @@ const lines = [
   "",
   "BEV share, observed against fitted:",
   "",
-  "| Market | " + [2019, 2020, 2021, 2022, 2023, 2024, 2025].join(" | ") + " |",
-  "| --- |" + " --- |".repeat(7),
+  "| Market | " + [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026].join(" | ") + " |",
+  "| --- |" + " --- |".repeat(8),
   ...MARKETS.map(
     (m) =>
       `| ${m} | ${(c.fitted[m] ?? []).map((r) => `${pt(r.observed.BEV ?? 0)} / ${pt(r.fitted.BEV ?? 0)}`).join(" | ")} |`,
   ),
   "",
-  "## Rolling-origin backtest (origins 2021, 2022, 2023; one and two years ahead)",
+  "## Rolling-origin backtest (origins 2021 to 2025; one and two years ahead, to 2026)",
   "",
   "Mean absolute error in points. The model is refitted on data to each origin and fed the inputs that actually happened (prices, grants, taxes); the baselines carry the last value forward or extend the last three years' trend.",
   "",

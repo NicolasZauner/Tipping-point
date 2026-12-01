@@ -14,11 +14,11 @@ import {
 import { backtestForecast } from "./calibrate";
 import { groupSizesFor } from "./groups";
 import { LEVERS, type LeverKey } from "./levers";
-import { PRIOR, runMarket, type Params, type YearResult } from "./market";
+import { OBSERVED_TO, PRIOR, runMarket, type Params, type YearResult } from "./market";
 
 type CalibrationFile = { params?: Params; backtest?: { params?: Record<string, Params> } };
 const cal = calibration as unknown as CalibrationFile;
-/** Parameters fitted on 2018-2025 (scripts/calibrate.ts); the prior if the file has none. */
+/** Parameters fitted on 2018-2026 (scripts/calibrate.ts); the prior if the file has none. */
 export const CALIBRATED: Params = { ...PRIOR, ...cal.params };
 /** Parameters fitted on data to 2023 only, for the bonus-cliff hindcast. */
 export const FITTED_TO_2023: Params = { ...CALIBRATED, ...cal.backtest?.params?.["2023"] };
@@ -39,7 +39,7 @@ export const change = (
 export type ScenarioDef = {
   id: "base" | "S1" | "S2" | "S3" | "S4" | "S5" | "S6";
   markets: readonly Market[];
-  /** "forecast" runs 2025-2040; "hindcast" fits to 2023 and predicts 2024-2025 (S1). */
+  /** "forecast" runs 2026-2040; "hindcast" fits to 2023 and predicts 2024-2025 (S1). */
   kind: "forecast" | "hindcast";
   diff: (inp: Inputs) => LeverChange[];
 };
@@ -100,16 +100,23 @@ export const SCENARIOS: ScenarioDef[] = [
       change("vehicle-price", 1.05, { powertrain: "BEV" }, [2030, 2040]),
     ],
   },
-  // S6 The Middle East conflict persists: fuel stays at its 2026 level through 2030, then returns.
+  // S6 The Middle East conflict persists: fuel stays at its 2026 level through 2030 instead of
+  // fading (the base lets the 2026 premium halve every two years, M15). One change per year,
+  // since the gap to the fading base grows each year.
   {
     id: "S6",
     markets: MARKETS,
     kind: "forecast",
     diff: (inp) =>
-      MARKETS.map((m) => {
+      MARKETS.flatMap((m) => {
         const f = inp.energy[m].petrol;
-        const factor = f.ytd2026Nominal / 1.02 / (f.history["2025"]?.value ?? f.ytd2026Nominal);
-        return change("fuel-price", Math.round(factor * 1000) / 1000, { market: m }, [2027, 2030]);
+        const premium =
+          f.ytd2026Nominal / 1.02 / (f.history["2025"]?.value ?? f.ytd2026Nominal) - 1;
+        const half = inp.common.fuelShockHalfLife.value;
+        return [2027, 2028, 2029, 2030].map((y) => {
+          const factor = (1 + premium) / (1 + premium * 0.5 ** ((y - 2026) / half));
+          return change("fuel-price", Math.round(factor * 1000) / 1000, { market: m }, [y, y]);
+        });
       }),
   },
 ];
@@ -129,7 +136,13 @@ export function runScenario(
   const diff = [...s.diff(inp), ...extra];
   const out: Partial<ScenarioRun> = {};
   for (const m of s.markets)
-    out[m] = runMarket(inp, m, { from: 2025, to, params, diff, groupSizes: groupSizesFor(m) });
+    out[m] = runMarket(inp, m, {
+      from: OBSERVED_TO,
+      to,
+      params,
+      diff,
+      groupSizes: groupSizesFor(m),
+    });
   return out;
 }
 
@@ -205,7 +218,7 @@ export function seekSpainBonus(
     );
   const bev = (eur: number) => {
     const r = runMarket(inp, "ES", {
-      from: 2025,
+      from: OBSERVED_TO,
       to: year,
       params,
       diff: diffFor(eur),
@@ -261,7 +274,7 @@ export function sensitivity(
 ): Swing[] {
   const at = (diff: LeverChange[]) => {
     const r = runMarket(inp, m, {
-      from: 2025,
+      from: OBSERVED_TO,
       to: year,
       params,
       diff,

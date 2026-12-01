@@ -92,20 +92,23 @@ describe("resolving inputs", () => {
     ).toBeNull();
   });
 
-  it("keeps observed 2026 fuel, returns to the 2025 level from 2027, plus ETS2 from 2028 (net of Germany's BEHG)", () => {
+  it("keeps observed 2026 fuel, lets the premium fade (half-life 2 years), plus ETS2 from 2028 (net of BEHG)", () => {
     const fr =
       tcoInput(inp, [], { market: "FR", year: 2026, cls: "medium", buyer: "private-home" }, "FHEV")
         ?.energyPerKm ?? [];
-    expect(fr[0]).toBeGreaterThan(fr[1] as number); // 2026: the observed spike
     const fr25 =
       tcoInput(inp, [], { market: "FR", year: 2025, cls: "medium", buyer: "private-home" }, "FHEV")
         ?.energyPerKm ?? [];
-    expect(fr[1]).toBeCloseTo(fr25[0] as number, 12); // 2027 back at 2025
-    expect(fr[2]).toBeGreaterThan(fr[1] as number); // 2028: ETS2 on top
+    const p25 = fr25[0] as number;
+    const prem26 = (fr[0] as number) / p25 - 1;
+    expect(prem26).toBeGreaterThan(0.05); // 2026: the observed spike
+    // 2027: the premium is down to 0.5^(1/2) ≈ 71% of its 2026 size, still above 2025.
+    expect((fr[1] as number) / p25 - 1).toBeCloseTo(prem26 * 0.5 ** 0.5, 6);
+    expect(fr[2]).toBeGreaterThan(p25); // 2028: half the premium plus ETS2
     const de =
       tcoInput(inp, [], { market: "DE", year: 2026, cls: "medium", buyer: "private-home" }, "FHEV")
         ?.energyPerKm ?? [];
-    expect(de[2]).toBeLessThan(de[1] as number); // ETS2 at €45 replaces BEHG at €55: slightly cheaper
+    expect(de[1]).toBeLessThan(de[0] as number); // the spike fades
   });
 });
 
@@ -163,9 +166,10 @@ describe("market model", () => {
     expect(cut).toBeGreaterThan(base);
   });
 
-  it("market growth sets the totals after 2025", () => {
+  it("market growth sets the totals after 2026, from the annualised 2026 market", () => {
     const r = run("FR", [change("market-growth", 0.02, { market: "FR" })]);
-    expect(at(r, 2030).total).toBeCloseTo(inp.markets.FR.registrations2025.value * 1.02 ** 5, 3);
+    const y26 = inp.registrations2026ytd.FR;
+    expect(at(r, 2030).total).toBeCloseTo(((y26.total * 12) / y26.months) * 1.02 ** 4, 3);
   });
 
   it("raking keeps zeros and hits arbitrary targets", () => {

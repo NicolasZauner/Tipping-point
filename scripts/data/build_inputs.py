@@ -107,6 +107,10 @@ S = {
                    "url": "https://allecijfers.nl/nieuws/autoregistraties-per-merk/"},
     "acea_charging": {"title": "Charging ahead: accelerating the roll-out of EU electric vehicle charging infrastructure (April 2024)", "publisher": "ACEA",
                       "url": "https://www.acea.auto/files/Charging_ahead-Accelerating_the_roll-out_of_EU_electric_vehicle_charging_infrastructure.pdf"},
+    "de_investbooster": {"title": "Steuerliches Investitionssofortprogramm im Bundesgesetzblatt (BGBl. I 2025 Nr. 161)", "publisher": "KPMG Tax News",
+                         "url": "https://kpmg.com/de/de/home/themen/2025/07/stinvsofortpg-bgbl.html"},
+    "acea_oct26": {"title": "New car registrations, January-October 2026 (press release, provisional)", "publisher": "ACEA",
+                   "url": "https://www.acea.auto/files/Press_release_car_registrations_October_2026.pdf"},
     "kba25": {"title": "Kfz-Zulassungen im Dezember 2025 - Jahresbilanz (KBA press release, republished)", "publisher": "Kraftfahrt-Bundesamt via kfz-auskunft.de",
               "url": "https://www.kfz-auskunft.de/news/32521.html"},
     "behg": {"title": "Brennstoffemissionshandelsgesetz (BEHG), §10 price path", "publisher": "Bundesministerium der Justiz",
@@ -235,6 +239,18 @@ for m in MARKETS:
         }
         reg = registrations[m][str(y)]
         assert reg["ICE"] + reg["FHEV"] + reg["PHEV"] + reg["BEV"] == reg["total"], (m, y)
+
+# 2026 so far: ACEA, January to October (provisional). Kept apart from the full years: it is
+# used as the 2026 split (shares), and its total is annualised (x 12/10) where a volume is needed.
+ACEA_YTD26 = {  # total, BEV, PHEV, HEV (full and mild)
+    "DE": (2476290, 698230, 275988, 700127), "FR": (1384289, 449300, 81931, 590209),
+    "ES": (1010545, 116932, 131411, 470862), "IT": (1399518, 109481, 138441, 687760),
+    "NL": (297051, 127076, 64791, 79923), "BE": (352323, 140707, 21135, 39826),
+}
+registrations_ytd26 = {}
+for m, (tot, bev, phev, hev) in ACEA_YTD26.items():
+    registrations_ytd26[m] = {"ICE": tot - bev - phev - hev, "FHEV": hev, "PHEV": phev, "BEV": bev, "total": tot, "months": 10,
+                              "source": S["acea_oct26"]}
 
 # ---------------------------------------------------------------- energy
 
@@ -390,6 +406,7 @@ common = {
         "dieselKgPerLitre": assume(2.64, "kg CO2 per L", "Tank-to-wheel combustion factor for diesel.", 2.6, 2.7, confidence="high"),
     },
     "fuelPricePath": assume(0.0, "real change per year after 2025", "Fuel returns to its 2025 level in real terms; the 2026 spike (Middle East conflict, Strait of Hormuz) is a scenario, not the base.", -0.02, 0.03, confidence="medium"),
+    "fuelShockHalfLife": assume(2.0, "years", "Mixed fuel expectations (Nico, 1 Dec 2026): the 2026 premium over 2025 prices halves every two years from 2027 instead of vanishing at once (70% left in 2027, 50% in 2028, 25% in 2030). Buyers price today's spike in, but expect it to fade.", 1.0, 4.0, confidence="low"),
     "electricityPricePath": assume(0.0, "real change per year after 2025", "Household electricity flat in real terms from 2025.", -0.02, 0.02, confidence="medium"),
     "stock": {
         "weibullShape": assume(2.5, "Weibull k", "Shape of the survival curve for scrappage.", 2.0, 3.5),
@@ -690,7 +707,7 @@ grants = [
     grant("DE", "2020-07-08", "2022-12-31", 7500, 5625, 77350, "de_bafa", "Innovationsprämie for company buyers, upper tier.", buyer="company", floor=47600),
     grant("DE", "2023-01-01", "2023-08-31", 6750, 0, 47600, "de_bmwk_2022", "Company buyers lost eligibility from 1 September 2023, announced by the economy ministry in July and August 2022. Lower tier.", buyer="company"),
     grant("DE", "2023-01-01", "2023-08-31", 4500, 0, 77350, "de_bmwk_2022", "Company buyers, 2023 upper tier, until 31 August 2023.", buyer="company", floor=47600),
-    grant("DE", "2026-01-01", "2029-12-31", 3600, 1900, None, "de_grant26", "Income-tested: €3,000 BEV / €1,500 PHEV base, up to €6,000 with low income and children, household taxable income under €80,000. Amount shown is the expected value per eligible buyer; about 55% of private new-car buyers qualify (doubt D4).", confidence="medium", reach=0.55),
+    grant("DE", "2026-01-01", "2029-12-31", 3600, 1900, None, "de_grant26", "Income-tested: €3,000 BEV / €1,500 PHEV base, up to €6,000 with low income and children, household taxable income under €80,000. Amount shown is the expected value per eligible buyer; about 55% of private new-car buyers qualify (doubt D4). Checked 1 Dec 2026 against the federal government's page (8 Oct 2026): €3,000 BEV / €1,500 PHEV base, +€500 per child (max €1,000), +€1,000 under €60,000 or +€2,000 under €45,000 income, retroactive to registrations from 1 Jan 2026, applications through BAFA since May 2026, about 100,000 approved, €3 billion for about 800,000 cars to 2029.", confidence="medium", reach=0.55),
     grant("FR", "2018-01-01", "2020-05-31", 6000, 0, None, "fr_bonus", "Bonus écologique for BEVs (PHEV €1,000 in 2018 only, ignored).", end_notice="successor"),
     grant("FR", "2020-06-01", "2021-06-30", 7000, 2000, 54000, "fr_bonus", "Recovery-plan bonus; PHEV with range ≥ 50 km and price under €50,000. The cut to €6,000 from 1 July 2021 was set by decree 2020-1526, published 7 Dec 2020 (L'argus, 8 Dec 2020)."),
     grant("FR", "2021-07-01", "2022-12-31", 6000, 1000, 56400, "fr_bonus", "PHEV €1,000 until 30 June 2022. The 2023 scheme (€5,000, €7,000 for the lower-income half of households) was announced by the President at the Paris motor show on 17 Oct 2022; for low-income buyers it was a rise, so the cut applies to about half of buyers (doubt D14)."),
@@ -731,6 +748,17 @@ company = {
            "deductible": {"ICE": 0.5, "FHEV": 0.5, "PHEV": 0.5, "BEV": 1.0},
            "note": "BIK = 6/7 × list price × CO2 coefficient (min 4%). Federal deductibility for fossil cars ordered from July 2023 falls to 50% in 2026 and 0% from 2028; BEVs 100% (ordered to 2026)."},
 }
+# Ordinary tax depreciation of a company car, years (straight line; assumption from the usual
+# national rules: Germany's AfA table 6 years, Italy 25% a year, Spain about 16%, France, the
+# Netherlands and Belgium 20%). Germany adds a special schedule for new BEVs bought from July 2025
+# to December 2027 (§ 7 Abs. 2a EStG, BGBl. I 2025 Nr. 161): 75%, 10%, 5%, 5%, 3%, 2%.
+DEP_YEARS = {"DE": 6, "FR": 5, "ES": 6, "IT": 4, "NL": 5, "BE": 5}
+for m in MARKETS:
+    company[m]["depreciationYears"] = DEP_YEARS[m]
+    company[m]["bevSpecialDepreciation"] = None
+company["DE"]["bevSpecialDepreciation"] = {"from": "2025-07-01", "to": "2027-12-31", "schedule": [0.75, 0.10, 0.05, 0.05, 0.03, 0.02],
+                                           "source": S["de_investbooster"],
+                                           "note": "Investitionssofortprogramm: new, business-used pure BEVs acquired after 30 June 2025 and before 1 January 2028; announced June 2025, in force 19 July 2025."}
 for m in MARKETS:
     company[m]["source"] = S["acea_tax26"]
     company[m]["confidence"] = "medium" if m in ("DE", "NL") else "low"
@@ -741,6 +769,7 @@ inputs = {
     "about": {"builtBy": "scripts/data/build_inputs.py", "retrieved": RETRIEVED, "currency": "real 2025 EUR",
               "markets": MARKETS, "classes": CLASSES, "powertrains": POWERTRAINS, "years": [str(y) for y in YEARS]},
     "registrations": registrations,
+    "registrations2026ytd": registrations_ytd26,
     "deflators": deflators,
     "energy": energy,
     "vehicles": vehicles,

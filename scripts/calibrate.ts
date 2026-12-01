@@ -1,4 +1,4 @@
-// Day 3 (TP P10): recovery test, calibration on 2018-2025, rolling-origin backtest.
+// Recovery test, calibration on 2018-2026 (2026 = ACEA Jan-Oct, provisional), rolling-origin backtest.
 // Writes src/data/generated/calibration.json. Run: npx tsx scripts/calibrate.ts [--quick]
 // Deterministic: same inputs and seeds, same file.
 
@@ -64,9 +64,10 @@ const truth: Params = {
   lambda: 0.45,
   pullForward: 0.2,
   bevCharging: 0.04,
+  imitation: 8,
 };
 const rng = createRng(2026);
-const synthetic = history(2025).map((h) => {
+const synthetic = history(2026).map((h) => {
   const fit = fittedShares(h, truth);
   const observed = fit.map((s) => {
     const o = { ...s };
@@ -91,9 +92,9 @@ log(
   "points",
 );
 
-// 2. Calibration on 2018-2025.
+// 2. Calibration on 2018-2026.
 log("calibration", STARTS, "starts", EVALS, "evals");
-const hist = history(2025);
+const hist = history(2026);
 const fit = calibrate(hist, { starts: STARTS, maxEvals: EVALS, start: warm(prev.params) });
 log(
   "calibrated",
@@ -117,7 +118,7 @@ const inSampleMae = Object.fromEntries(
 // 3. Rolling-origin backtest: fit to the origin, forecast +1 and +2.
 const rows: BacktestRow[] = [];
 const fits: Record<number, Params> = {};
-for (const origin of [2021, 2022, 2023]) {
+for (const origin of [2021, 2022, 2023, 2024, 2025]) {
   log("backtest origin", origin);
   const f = calibrate(history(origin), {
     starts: quick ? 1 : 4,
@@ -126,7 +127,9 @@ for (const origin of [2021, 2022, 2023]) {
   });
   fits[origin] = f.params;
   for (const m of MARKETS)
-    rows.push(...backtestForecast(inp, m, groupSizesFor(m), f.params, origin, 2));
+    rows.push(
+      ...backtestForecast(inp, m, groupSizesFor(m), f.params, origin, Math.min(2, 2026 - origin)),
+    );
 }
 const summary = {
   model: mae(rows, "model"),
@@ -199,7 +202,7 @@ writeFileSync(
         starts: STARTS,
         evalsPerStart: EVALS,
         observationSd: 0.01,
-        fitYears: [2019, 2025],
+        fitYears: [2019, 2026],
         keys,
       },
       params: fit.params,

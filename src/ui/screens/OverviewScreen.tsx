@@ -67,7 +67,7 @@ export function OverviewScreen({ go }: { go: (path: string) => void }) {
   const values = Object.fromEntries(
     MARKETS.map((m) => [m, at(f.markets[m], shown)?.shares.BEV ?? 0]),
   ) as Record<Market, number>;
-  const observed = shown <= 2025;
+  const observed = shown <= 2026;
   const parityText = (y: number | null) =>
     y === null
       ? t("overview.noParity")
@@ -172,11 +172,11 @@ export function OverviewScreen({ go }: { go: (path: string) => void }) {
                     </span>
                   </div>
                   <dl className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1 text-xs">
-                    {shown !== 2025 ? (
+                    {shown !== 2026 ? (
                       <>
-                        <dt className="text-muted">{t("overview.bev2025")}</dt>
+                        <dt className="text-muted">{t("overview.bev2026")}</dt>
                         <dd className="text-right mono">
-                          {pct(lang, at(mf, 2025)?.shares.BEV ?? 0, 0)}
+                          {pct(lang, at(mf, 2026)?.shares.BEV ?? 0, 0)}
                         </dd>
                       </>
                     ) : null}

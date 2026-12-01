@@ -120,6 +120,20 @@ export const inputsSchema = z
   .object({
     about: z.object({}).loose(),
     registrations: byMarket(z.record(YEAR, registrationRow)),
+    /** 2026 so far (ACEA, provisional): the 2026 split; annualise the total with 12/months. */
+    registrations2026ytd: byMarket(
+      z
+        .object({
+          ICE: count,
+          FHEV: count,
+          PHEV: count,
+          BEV: count,
+          total: count,
+          months: z.number().int().min(1).max(12),
+          source: sourceSchema,
+        })
+        .strict(),
+    ),
     deflators: byMarket(z.record(YEAR, z.number().positive())),
     energy: byMarket(
       z
@@ -170,6 +184,7 @@ export const inputsSchema = z
           .object({ startYear: P, pricePerTonne: P, petrolKgPerLitre: P, dieselKgPerLitre: P })
           .strict(),
         fuelPricePath: P,
+        fuelShockHalfLife: P,
         electricityPricePath: P,
         stock: z.object({ weibullShape: P, weibullScale: P, oldFleetExitRate: P }).strict(),
         afirKwPerBev: P,
@@ -190,6 +205,18 @@ export const inputsSchema = z
           bevCapGross: z.number().positive().nullable(),
           deductible: z.union([z.number().min(0).max(1), byPowertrain(z.number().min(0).max(1))]),
           basis: z.string().optional(),
+          /** Ordinary straight-line tax depreciation of a company car, years (assumption). */
+          depreciationYears: z.number().int().min(1).max(10),
+          /** A special BEV schedule in force for cars acquired in a window (Germany 2025-2027). */
+          bevSpecialDepreciation: z
+            .object({
+              from: z.string(),
+              to: z.string(),
+              schedule: z.array(z.number().min(0).max(1)),
+              source: sourceSchema,
+              note: z.string(),
+            })
+            .nullable(),
           note: z.string(),
           source: sourceSchema,
           confidence: z.enum(["high", "medium", "low"]),

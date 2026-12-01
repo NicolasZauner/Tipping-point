@@ -44,7 +44,13 @@ export function TcoBars({
   const zero = x(0);
 
   return (
-    <div ref={wrap} className="chart-scroll relative" tabIndex={0} role="region" aria-label={ariaLabel}>
+    <div
+      ref={wrap}
+      className="chart-scroll relative"
+      tabIndex={0}
+      role="region"
+      aria-label={ariaLabel}
+    >
       <svg width={width} height={height} role="img" aria-label={ariaLabel} className="block">
         <line x1={zero} x2={zero} y1={0} y2={height} stroke="var(--chart-axis)" strokeWidth={1} />
         {rows.map((r, ri) => {

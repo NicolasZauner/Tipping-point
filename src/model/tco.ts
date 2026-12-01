@@ -13,6 +13,10 @@ export type CompanyView = {
   incomeTax: number;
   /** Weight of the driver's tax against the employer's cost (default 1). */
   driverWeight: number;
+  /** Tax depreciation of the purchase price: share deducted in each year of ownership (sums to
+   * 1; the book value left at sale is deducted in the last year). Absent = the whole price is
+   * deducted at once, as before 1 Dec 2026. */
+  depreciation?: number[] | undefined;
 };
 
 export type TcoInput = {
@@ -93,7 +97,14 @@ export function tco(i: TcoInput): TcoBreakdown {
   const residual = -i.residualShare * i.residualBase * df(i.years);
   const cost =
     price + i.registrationTax - i.grant + energy + maintenance + insurance + tax + residual;
-  const shield = i.company ? -cost * i.company.costTaxShield : 0;
+  let shield = i.company ? -cost * i.company.costTaxShield : 0;
+  const dep = i.company?.depreciation;
+  if (i.company && dep) {
+    // The price is deducted as it depreciates, not at once: its shield is discounted per year.
+    check(dep.length === i.years, "depreciation needs one share per year of ownership");
+    const pv = dep.reduce((a, d, t) => a + d * df(t + 1), 0);
+    shield += price * i.company.costTaxShield * (1 - pv);
+  }
   return {
     price,
     registrationTax: i.registrationTax,

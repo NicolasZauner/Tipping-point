@@ -177,7 +177,7 @@ export const en = {
   "mapper.issue.missing": "Claude left this row out; the default mapping is filled in.",
   "mapper.issue.no-default": "No default mapping for this label. Pick a class.",
   "app.footer":
-    "Tipping Point · new-car registrations: ACEA 2018 to 2025, forecast by the calibrated model. Money in real 2025 euros. Adopter groups from the EAFO consumer survey 2023. Every input carries its source in the assumptions workbook.",
+    "Tipping Point · new-car registrations: ACEA 2018 to 2025 plus January to October 2026 (provisional), forecast by the calibrated model after that. Money in real 2025 euros. Adopter groups from the EAFO consumer survey 2023. Every input carries its source in the assumptions workbook.",
   "nav.overview": "Overview",
   "nav.market": "Market",
   "nav.tco": "TCO lab",
@@ -193,7 +193,7 @@ export const en = {
   "scenario.S5.detail":
     "The 2035 zero-emission rule is dropped and BEV prices rise 5% from 2030 as carmakers discount less.",
   "scenario.S6.detail":
-    "Fuel stays at its 2026 level until 2030, then falls back to 2025 prices; ETS2 still starts in 2028.",
+    "Fuel stays at its 2026 level until 2030 instead of easing; ETS2 still starts in 2028.",
   "theme.label": "Theme: {theme}. Change",
   "theme.system": "system",
   "theme.light": "light",
@@ -208,7 +208,7 @@ export const en = {
   "table.year": "Year",
   "table.total": "Total",
   "table.asterisk":
-    "* forecast year (in tables). Years up to 2025 are ACEA registrations, mild hybrids counted as combustion cars.",
+    "* forecast year (in tables). Years up to 2025 are ACEA registrations and 2026 is ACEA's January to October (provisional); mild hybrids count as combustion cars.",
   "pt.ICE": "Combustion",
   "pt.FHEV": "Full hybrid",
   "pt.PHEV": "Plug-in hybrid",
@@ -223,7 +223,7 @@ export const en = {
     "Under current law only zero-emission cars can be sold from 2035, so every market shows 100% BEV. The headline numbers stop at 2034; scenario S5 drops the rule.",
   "overview.title": "Six markets at a glance",
   "overview.lead":
-    "Share of battery-electric cars in new registrations, observed to 2025 and forecast after. Press play to run 2018 to 2035, or pick a year. Select a market on the map or open its tile.",
+    "Share of battery-electric cars in new registrations, observed to 2026 (January to October) and forecast after. Press play to run 2018 to 2035, or pick a year. Select a market on the map or open its tile.",
   "overview.play": "Play 2018 to 2035",
   "overview.pause": "Pause",
   "overview.year": "Year",
@@ -251,10 +251,9 @@ export const en = {
   "market.tab.volumes": "Volumes",
   "market.tab.fleet": "Cars in use",
   "market.tab.co2": "CO2",
-  "market.kpi.bev2025": "BEV share 2025",
   "market.kpi.bev2030": "BEV share 2030",
   "market.kpi.bev2034": "BEV share 2034",
-  "market.kpi.observed": "observed (ACEA)",
+  "market.kpi.observed": "January to October, ACEA (provisional)",
   "market.kpi.forecast": "forecast",
   "market.kpi.vsBase": "base: {value}",
   "market.kpi.before2035": "last year before the 2035 rule",
@@ -264,7 +263,7 @@ export const en = {
   "market.chart.sharesSub":
     "2018 to 2034; from 2035 current law allows only zero-emission cars. Hover or use the arrow keys for each year's values.",
   "market.chart.sharesAria":
-    "Stacked area chart of {market}'s new-car registrations by powertrain, 2018 to 2034. BEV share {b25} in 2025 and {b30} in 2030. The table view lists every value.",
+    "Stacked area chart of {market}'s new-car registrations by powertrain, 2018 to 2034. BEV share {b26} in 2026 and {b30} in 2030. The table view lists every value.",
   "market.chart.volumes": "{market}: new registrations by powertrain",
   "market.chart.volumesSub":
     "Cars per year. The total market follows each market's growth assumption from 2026.",
@@ -303,7 +302,7 @@ export const en = {
   "market.note.zev": "2035 rule",
   "market.readingNotes": "How to read this",
   "market.read1":
-    "The forecast starts from the observed 2025 split and moves towards the mix that costs and adopter groups imply, closing about 15% of the gap each year. That's what the fit to 2019-2025 says markets do.",
+    "The forecast starts from the observed 2026 split and moves towards the mix that costs and adopter groups imply. It moves faster as BEVs become common on the road (imitation), which is what 2019-2026 says markets do.",
   "market.read2":
     "Announced grant ends pull purchases forward: the year before the end rises and the year after dips. Fitted on data to 2023 only, the model reproduces Germany's 2024 dip within half a point.",
   "market.read3":
@@ -350,7 +349,7 @@ export const en = {
   "tco.how.company":
     "Company car: price without VAT, {years} years, costs reduced by the corporate tax shield, plus the driver's benefit-in-kind tax.",
   "tco.how.real":
-    "All money in real 2025 euros; future fuel returns to its 2025 price after 2026 (the 2026 spike is the S6 scenario), plus ETS2 from 2028.",
+    "All money in real 2025 euros. The 2026 fuel spike is expected to fade, halving every two years (S6 keeps it until 2030); ETS2 adds from 2028.",
   "tco.how.energy":
     "BEV energy uses the market's mix of home and public charging; real-world consumption sits above the WLTP figure.",
   "tco.how.noHome":
@@ -374,7 +373,7 @@ export const en = {
   "seg.thresholds.title": "Where each group switches",
   "seg.thresholds.body":
     "Calibrated cost ratio at which a typical member of each group starts choosing the BEV (petrol = 1). Groups differ around these values, and each market shifts them a little.",
-  "seg.thresholds.note": "Fitted on 2019-2025 registrations in all six markets.",
+  "seg.thresholds.note": "Fitted on 2019-2026 registrations in all six markets.",
   "seg.credit":
     "EAFO Consumer Monitor 2023, VUB-MOBI for the European Commission (DG MOVE), CC BY-SA 4.0 · ACEA, Vehicles on European roads 2025.",
   "group.innovators": "Innovators",
@@ -387,10 +386,11 @@ export const en = {
   "group.early-majority.answers": "within 3 to 10 years",
   "group.late-majority.answers": "yes, no time frame, or don't know",
   "group.laggards.answers": "no",
-  "overview.bev2025": "BEV share 2025 (observed)",
   "overview.parity": "Cost parity, medium car",
   "overview.parityBy": "by {year}",
   "overview.co2vsTarget": "vs EU target {target} g/km",
+  "market.kpi.bev2026": "BEV share 2026",
+  "overview.bev2026": "BEV share 2026 (Jan-Oct)",
 } as const;
 
 export type Key = keyof typeof en;

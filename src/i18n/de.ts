@@ -188,7 +188,7 @@ export const de: Record<Key, string> = {
     "Claude hat diese Zeile ausgelassen; das Standard-Mapping ist eingetragen.",
   "mapper.issue.no-default": "Kein Standard-Mapping für diesen Eintrag. Wähle eine Klasse.",
   "app.footer":
-    "Tipping Point · Neuzulassungen: ACEA 2018 bis 2025, danach Prognose des kalibrierten Modells. Beträge in realen Euro von 2025. Adoptergruppen aus der EAFO-Verbraucherumfrage 2023. Jede Eingabe hat ihre Quelle in der Annahmen-Arbeitsmappe.",
+    "Tipping Point · Neuzulassungen: ACEA 2018 bis 2025 plus Januar bis Oktober 2026 (vorläufig), danach Prognose des kalibrierten Modells. Beträge in realen Euro von 2025. Adoptergruppen aus der EAFO-Verbraucherumfrage 2023. Jede Eingabe hat ihre Quelle in der Annahmen-Arbeitsmappe.",
   "nav.overview": "Überblick",
   "nav.market": "Markt",
   "nav.tco": "TCO-Labor",
@@ -204,7 +204,7 @@ export const de: Record<Key, string> = {
   "scenario.S5.detail":
     "Die Nullemissionsregel ab 2035 entfällt, und BEV werden ab 2030 um 5 % teurer, weil die Hersteller weniger Rabatt geben.",
   "scenario.S6.detail":
-    "Kraftstoff bleibt bis 2030 auf dem Niveau von 2026 und fällt dann auf die Preise von 2025 zurück; ETS2 startet trotzdem 2028.",
+    "Kraftstoff bleibt bis 2030 auf dem Niveau von 2026, statt nachzulassen; ETS2 startet trotzdem 2028.",
   "theme.label": "Darstellung: {theme}. Ändern",
   "theme.system": "System",
   "theme.light": "hell",
@@ -219,7 +219,7 @@ export const de: Record<Key, string> = {
   "table.year": "Jahr",
   "table.total": "Gesamt",
   "table.asterisk":
-    "* Prognosejahr (in Tabellen). Jahre bis 2025 sind ACEA-Zulassungen, Mild-Hybride zählen als Verbrenner.",
+    "* Prognosejahr (in Tabellen). Jahre bis 2025 sind ACEA-Zulassungen, 2026 ist ACEA Januar bis Oktober (vorläufig); Mild-Hybride zählen als Verbrenner.",
   "pt.ICE": "Verbrenner",
   "pt.FHEV": "Vollhybrid",
   "pt.PHEV": "Plug-in-Hybrid",
@@ -234,7 +234,7 @@ export const de: Record<Key, string> = {
     "Nach geltendem Recht dürfen ab 2035 nur emissionsfreie Autos verkauft werden, daher zeigen alle Märkte 100 % BEV. Die Kernzahlen enden 2034; Szenario S5 streicht die Regel.",
   "overview.title": "Sechs Märkte auf einen Blick",
   "overview.lead":
-    "Anteil batterieelektrischer Autos an den Neuzulassungen, beobachtet bis 2025, danach Prognose. Mit Abspielen läuft 2018 bis 2035 durch, oder ein Jahr wählen. Einen Markt auf der Karte auswählen oder seine Kachel öffnen.",
+    "Anteil batterieelektrischer Autos an den Neuzulassungen, beobachtet bis 2026 (Januar bis Oktober), danach Prognose. Mit Abspielen läuft 2018 bis 2035 durch, oder ein Jahr wählen. Einen Markt auf der Karte auswählen oder seine Kachel öffnen.",
   "overview.play": "2018 bis 2035 abspielen",
   "overview.pause": "Anhalten",
   "overview.year": "Jahr",
@@ -262,10 +262,9 @@ export const de: Record<Key, string> = {
   "market.tab.volumes": "Stückzahlen",
   "market.tab.fleet": "Bestand",
   "market.tab.co2": "CO2",
-  "market.kpi.bev2025": "BEV-Anteil 2025",
   "market.kpi.bev2030": "BEV-Anteil 2030",
   "market.kpi.bev2034": "BEV-Anteil 2034",
-  "market.kpi.observed": "beobachtet (ACEA)",
+  "market.kpi.observed": "Januar bis Oktober, ACEA (vorläufig)",
   "market.kpi.forecast": "Prognose",
   "market.kpi.vsBase": "Basis: {value}",
   "market.kpi.before2035": "letztes Jahr vor der Regel 2035",
@@ -275,7 +274,7 @@ export const de: Record<Key, string> = {
   "market.chart.sharesSub":
     "2018 bis 2034; ab 2035 erlaubt das geltende Recht nur emissionsfreie Autos. Mit der Maus oder den Pfeiltasten die Werte jedes Jahres anzeigen.",
   "market.chart.sharesAria":
-    "Gestapeltes Flächendiagramm der Neuzulassungen in {market} nach Antriebsart, 2018 bis 2034. BEV-Anteil {b25} im Jahr 2025 und {b30} im Jahr 2030. Die Tabellenansicht enthält alle Werte.",
+    "Gestapeltes Flächendiagramm der Neuzulassungen in {market} nach Antriebsart, 2018 bis 2034. BEV-Anteil {b26} im Jahr 2026 und {b30} im Jahr 2030. Die Tabellenansicht enthält alle Werte.",
   "market.chart.volumes": "{market}: Neuzulassungen nach Antriebsart",
   "market.chart.volumesSub":
     "Autos pro Jahr. Der Gesamtmarkt folgt ab 2026 der Wachstumsannahme des Markts.",
@@ -314,7 +313,7 @@ export const de: Record<Key, string> = {
   "market.note.zev": "Regel 2035",
   "market.readingNotes": "So liest man das",
   "market.read1":
-    "Die Prognose startet beim beobachteten Mix 2025 und bewegt sich auf den Mix zu, den Kosten und Adoptergruppen nahelegen, mit etwa 15 % der Lücke pro Jahr. So verhalten sich die Märkte laut Anpassung an 2019 bis 2025.",
+    "Die Prognose startet beim beobachteten Mix 2026 und bewegt sich auf den Mix zu, den Kosten und Adoptergruppen nahelegen. Sie wird schneller, je häufiger BEV auf der Straße sind (Nachahmung), so wie es die Märkte 2019 bis 2026 zeigen.",
   "market.read2":
     "Angekündigte Förderenden ziehen Käufe vor: Das Jahr vor dem Ende steigt, das Jahr danach fällt ab. Nur mit Daten bis 2023 angepasst, trifft das Modell den deutschen Einbruch 2024 auf einen halben Punkt genau.",
   "market.read3":
@@ -361,7 +360,7 @@ export const de: Record<Key, string> = {
   "tco.how.company":
     "Dienstwagen: Preis ohne Mehrwertsteuer, {years} Jahre, Kosten abzüglich der Steuerersparnis des Unternehmens, plus die Steuer des Fahrers auf den geldwerten Vorteil.",
   "tco.how.real":
-    "Alle Beträge in realen Euro von 2025; Kraftstoff kehrt nach 2026 auf den Preis von 2025 zurück (die Spitze 2026 ist Szenario S6), dazu ETS2 ab 2028.",
+    "Alle Beträge in realen Euro von 2025. Die Kraftstoffspitze 2026 klingt ab und halbiert sich alle zwei Jahre (S6 hält sie bis 2030); ETS2 kommt ab 2028 dazu.",
   "tco.how.energy":
     "Der BEV-Strom folgt dem Mix aus Laden zu Hause und öffentlich im jeweiligen Markt; der reale Verbrauch liegt über dem WLTP-Wert.",
   "tco.how.noHome":
@@ -385,7 +384,7 @@ export const de: Record<Key, string> = {
   "seg.thresholds.title": "Wo jede Gruppe wechselt",
   "seg.thresholds.body":
     "Kalibriertes Kostenverhältnis, ab dem ein typisches Mitglied jeder Gruppe das BEV wählt (Benziner = 1). Die Gruppen streuen um diese Werte, und jeder Markt verschiebt sie etwas.",
-  "seg.thresholds.note": "Angepasst an die Zulassungen 2019 bis 2025 in allen sechs Märkten.",
+  "seg.thresholds.note": "Angepasst an die Zulassungen 2019 bis 2026 in allen sechs Märkten.",
   "seg.credit":
     "EAFO Consumer Monitor 2023, VUB-MOBI für die Europäische Kommission (GD MOVE), CC BY-SA 4.0 · ACEA, Vehicles on European roads 2025.",
   "group.innovators": "Innovatoren",
@@ -398,8 +397,9 @@ export const de: Record<Key, string> = {
   "group.early-majority.answers": "in 3 bis 10 Jahren",
   "group.late-majority.answers": "ja ohne Zeitrahmen oder weiß nicht",
   "group.laggards.answers": "nein",
-  "overview.bev2025": "BEV-Anteil 2025 (beobachtet)",
   "overview.parity": "Kostengleichheit, Mittelklasse",
   "overview.parityBy": "bis {year}",
   "overview.co2vsTarget": "zum EU-Ziel {target} g/km",
+  "market.kpi.bev2026": "BEV-Anteil 2026",
+  "overview.bev2026": "BEV-Anteil 2026 (Jan.-Okt.)",
 };

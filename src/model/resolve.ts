@@ -79,7 +79,12 @@ function fuelPrice(
     // 2026 is observed: the year-to-date average, about 2% inflation taken out (assumption M15).
     p = (e[fuel].ytd2026Nominal / 1.02) * leverValue(diff, "fuel-price", { market: m, year: yy });
   } else {
-    p = hist(e[fuel].history, 2025) * (1 + v(c.fuelPricePath)) ** (yy - 2025);
+    // Mixed expectations (M15, changed 1 Dec 2026): the 2026 premium over 2025 fades with a
+    // half-life instead of vanishing in 2027.
+    const p25 = hist(e[fuel].history, 2025);
+    const premium = e[fuel].ytd2026Nominal / 1.02 / p25 - 1;
+    const fade = 0.5 ** ((yy - 2026) / v(c.fuelShockHalfLife));
+    p = p25 * (1 + premium * fade) * (1 + v(c.fuelPricePath)) ** (yy - 2025);
     p *= leverValue(diff, "fuel-price", { market: m, year: yy });
   }
   const ets = c.ets2;
@@ -459,12 +464,36 @@ export function tcoInput(
     company: company
       ? {
           costTaxShield: v(mk.corporateTax) * ded,
+          depreciation: depreciationSchedule(inp, k, pt, years),
           bikPerYear: bik,
           incomeTax: v(mk.marginalIncomeTax),
           driverWeight: 1,
         }
       : null,
   };
+}
+
+/**
+ * Tax depreciation of a company car's price over the holding period: straight line over the
+ * market's usual years, or Germany's special BEV schedule for cars bought in its window. What is
+ * left at sale is deducted in the last year held (model spec 1, added 1 Dec 2026, M20). A car
+ * registered in a year counts as bought mid-year, so the German window covers 2025 (half) to 2027.
+ */
+export function depreciationSchedule(inp: Inputs, k: CellKey, pt: Pt, years: number): number[] {
+  const cc = inp.companyCars[k.market];
+  const special = cc.bevSpecialDepreciation;
+  const share = pt === "BEV" && special ? yearOverlap(special.from, special.to, k.year) : 0;
+  const straight = Array.from({ length: cc.depreciationYears }, () => 1 / cc.depreciationYears);
+  const mix = (sched: number[]) => {
+    const out = Array.from({ length: years }, (_, t) => sched[t] ?? 0);
+    const used = out.reduce((a, b) => a + b, 0);
+    out[years - 1] = (out[years - 1] ?? 0) + Math.max(0, 1 - used);
+    return out;
+  };
+  const a = mix(straight);
+  if (share <= 0 || !special) return a;
+  const b = mix(special.schedule);
+  return a.map((x, t) => (1 - share) * x + share * (b[t] ?? 0));
 }
 
 export type CellTco = Record<Pt, TcoBreakdown | null>;

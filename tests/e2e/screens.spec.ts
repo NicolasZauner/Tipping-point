@@ -41,7 +41,7 @@ test("overview shows six market tiles and the year slider moves the map", async 
 test("market screen: KPIs, tabs, table view and a scenario switch", async ({ page }) => {
   const errors = noErrors(page);
   await page.goto(`${served}#/market`);
-  await expect(page.getByTestId("market-kpis")).toContainText("19.1%", { timeout: 20_000 });
+  await expect(page.getByTestId("market-kpis")).toContainText("28.2%", { timeout: 20_000 });
   const before = await page.getByTestId("kpi-bev2030").innerText();
   await page.locator("#scenario-select").selectOption("S4");
   await expect(page.getByTestId("scenario-banner")).toContainText("China price war");

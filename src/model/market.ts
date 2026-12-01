@@ -43,6 +43,10 @@ export type Params = {
   /** Share of the next 12 months' grant-eligible demand bought before an announced grant end,
    * scaled by the share of the grant that goes (model spec section 4, pull-forward). */
   pullForward: number;
+  /** Imitation (Bass): the adjustment speed rises with BEV exposure, the BEV share of cars on
+   * the road approximated from past registrations: λ_t = 1 − (1 − λ)·exp(−κ·exposure_t).
+   * Added 1 Dec 2026. */
+  imitation: number;
 };
 
 /** Priors from model spec section 6; the starting point until TP P10 calibrates. */
@@ -58,6 +62,7 @@ export const PRIOR: Params = {
   hurdle: 0.08,
   lambda: 0.6,
   pullForward: 0.15,
+  imitation: 5,
 };
 
 /** Group thresholds μ_g from the laggard threshold and the gaps, in ADOPTER_GROUPS order. */
@@ -123,9 +128,28 @@ export function cellWeights(inp: Inputs, m: Market): Record<string, number> {
   return out;
 }
 
-/** Observed 2018-2025 split in model categories: mild hybrids move from ACEA HEV to ICE. */
+/** Last year with observed registrations: 2026 is ACEA's January to October (provisional). */
+export const OBSERVED_TO = 2026;
+
+/** Registrations for an observed year; 2026's total is annualised from the months reported. */
+export function observedRow(inp: Inputs, m: Market, y: number) {
+  if (y === 2026) {
+    const r = inp.registrations2026ytd[m];
+    const k = 12 / r.months;
+    return {
+      ICE: r.ICE * k,
+      FHEV: r.FHEV * k,
+      PHEV: r.PHEV * k,
+      BEV: r.BEV * k,
+      total: r.total * k,
+    };
+  }
+  return inp.registrations[m][String(y)];
+}
+
+/** Observed 2018-2026 split in model categories: mild hybrids move from ACEA HEV to ICE. */
 export function observedShares(inp: Inputs, m: Market, y: number): Shares {
-  const r = inp.registrations[m][String(y)];
+  const r = observedRow(inp, m, y);
   if (!r) throw new Error(`no registrations for ${m} ${y}`);
   const mild = inp.markets[m].mildShareOfHev.value;
   return {
@@ -206,7 +230,14 @@ export type RatioPath = {
   ratios: Record<string, Record<Powertrain, number | null>>;
   /** Announced grant cuts in this year, per cell. */
   cuts: Record<string, GrantCut[]>;
+  /** BEV exposure entering the start year (same on every step): see EXPOSURE_RATE. */
+  exposureStart: number;
 }[];
+
+/** Share of the car fleet renewed each year (a car lives about 15 years): exposure is the
+ * exponentially weighted BEV share of past registrations, a proxy for the BEV share of cars in
+ * use (model spec 4, imitation). */
+export const EXPOSURE_RATE = 1 / 15;
 
 const ZEV_ONLY: Shares = { ICE: 0, FHEV: 0, PHEV: 0, BEV: 1 };
 
@@ -227,6 +258,7 @@ function adjustCells(
     ratios: Record<string, Record<Powertrain, number | null>>;
   }[] = [];
   let prev: Record<string, Shares> | null = null;
+  let exposure = path[0]?.exposureStart ?? 0;
   for (const step of path) {
     const hurdle = step.hurdleOverride ?? p.hurdle;
     const eq: Record<string, Shares> = {};
@@ -244,12 +276,14 @@ function adjustCells(
     } else if (!prev) cells = rake(eq, w, start);
     else {
       const pr: Record<string, Shares> = prev;
+      exposure = (1 - EXPOSURE_RATE) * exposure + EXPOSURE_RATE * weighted(pr, w).BEV;
+      const lambda = 1 - (1 - p.lambda) * Math.exp(-(p.imitation ?? 0) * exposure);
       cells = {};
       for (const id of Object.keys(eq)) {
         const a = pr[id] as Shares;
         const b = eq[id] as Shares;
         const s = {} as Shares;
-        for (const k of POWERTRAINS) s[k] = a[k] + p.lambda * (b[k] - a[k]);
+        for (const k of POWERTRAINS) s[k] = a[k] + lambda * (b[k] - a[k]);
         cells[id] = s;
       }
     }
@@ -359,6 +393,12 @@ export function ratioPath(
 ): { path: RatioPath; tco: Record<string, CellTco>[] } {
   const path: RatioPath = [];
   const tcos: Record<string, CellTco>[] = [];
+  // Exposure entering the start year, from observed registrations since 2018 (EVs before 2018
+  // were under 1% of sales, so earlier years count as zero).
+  let exposureStart = 0;
+  for (let y = 2018; y < from; y++)
+    exposureStart =
+      (1 - EXPOSURE_RATE) * exposureStart + EXPOSURE_RATE * observedShares(inp, m, y).BEV;
   for (let y = from; y <= to; y++) {
     const ratios: Record<string, Record<Powertrain, number | null>> = {};
     const tcoBy: Record<string, CellTco> = {};
@@ -379,6 +419,7 @@ export function ratioPath(
       hurdleOverride: Number.isNaN(h) ? null : h,
       ratios,
       cuts,
+      exposureStart,
     });
     tcos.push(tcoBy);
   }
@@ -400,9 +441,10 @@ export function runMarket(inp: Inputs, m: Market, o: RunOptions): YearResult[] {
     const shares = weighted(cells, w);
     const growth = leverValue(o.diff, "market-growth", { market: m, year: y }, mk.cagr.value);
     const total =
-      y <= 2025
-        ? (inp.registrations[m][String(y)]?.total ?? 0)
-        : mk.registrations2025.value * (1 + growth) ** (y - 2025);
+      y <= OBSERVED_TO
+        ? (observedRow(inp, m, y)?.total ?? 0)
+        : (observedRow(inp, m, OBSERVED_TO)?.total ?? mk.registrations2025.value) *
+          (1 + growth) ** (y - OBSERVED_TO);
     // Tactical registrations follow the market's average mix (scope), so shares apply to all.
     const volumes = {} as Shares;
     for (const k of POWERTRAINS) volumes[k] = total * shares[k];
@@ -486,12 +528,12 @@ export function registrationsPath(
   forecast: YearResult[],
 ): Record<number, Shares> {
   const out: Record<number, Shares> = {};
-  for (let y = 2018; y <= 2025; y++) {
+  for (let y = 2018; y <= OBSERVED_TO; y++) {
     const s = observedShares(inp, m, y);
-    const tot = inp.registrations[m][String(y)]?.total ?? 0;
+    const tot = observedRow(inp, m, y)?.total ?? 0;
     out[y] = { ICE: s.ICE * tot, FHEV: s.FHEV * tot, PHEV: s.PHEV * tot, BEV: s.BEV * tot };
   }
-  for (const r of forecast) if (r.year > 2025) out[r.year] = r.volumes;
+  for (const r of forecast) if (r.year > OBSERVED_TO) out[r.year] = r.volumes;
   return out;
 }
 

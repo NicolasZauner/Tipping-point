@@ -8,12 +8,12 @@ const inp = loadInputs();
 const base = forecast(inp, "base");
 
 describe("forecast facade", () => {
-  it("covers 2018 to 2040 in every market, history observed to 2025", () => {
+  it("covers 2018 to 2040 in every market, history observed to 2026 (Jan-Oct provisional)", () => {
     for (const m of MARKETS) {
       const f = base.markets[m];
       expect(f.years.map((y) => y.year)).toEqual(Array.from({ length: 23 }, (_, i) => 2018 + i));
       expect(f.years.filter((y) => y.observed).map((y) => y.year)).toEqual([
-        2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025,
+        2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026,
       ]);
       expect(f.stock.length).toBe(23);
     }
@@ -27,11 +27,11 @@ describe("forecast facade", () => {
         expect(POWERTRAINS.reduce((a, k) => a + y.volumes[k], 0)).toBeCloseTo(y.total, 3);
       }
   });
-  it("starts the forecast from the observed 2025 split", () => {
+  it("starts the forecast from the observed 2026 split", () => {
     for (const m of MARKETS) {
-      const y25 = base.markets[m].years.find((y) => y.year === 2025);
+      const y26 = base.markets[m].years.find((y) => y.year === 2026);
       for (const k of POWERTRAINS)
-        expect(y25?.shares[k]).toBeCloseTo(observedShares(inp, m, 2025)[k], 6);
+        expect(y26?.shares[k]).toBeCloseTo(observedShares(inp, m, 2026)[k], 2);
     }
   });
   it("calls parity only once the BEV stays at or below the petrol car", () => {

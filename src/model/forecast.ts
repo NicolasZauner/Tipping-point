@@ -15,6 +15,8 @@ import {
 import type { Shares } from "./choice";
 import { groupSizesFor } from "./groups";
 import {
+  OBSERVED_TO,
+  observedRow,
   observedShares,
   ratioPath,
   registrationsPath,
@@ -29,7 +31,8 @@ export type ForecastScenario = (typeof FORECAST_SCENARIOS)[number];
 
 export type MarketYear = {
   year: number;
-  /** 2018 to 2025 are registrations as observed (mild hybrids counted as ICE). */
+  /** 2018 to 2026 are registrations as observed (mild hybrids counted as ICE; 2026 is ACEA's
+   * January to October, provisional). */
   observed: boolean;
   shares: Shares;
   volumes: Shares;
@@ -97,16 +100,16 @@ export function marketForecast(
   params: Params = CALIBRATED,
 ): MarketForecast {
   const run = runMarket(inp, m, {
-    from: 2025,
+    from: OBSERVED_TO,
     to: TO_YEAR,
     params,
     diff,
     groupSizes: groupSizesFor(m),
   });
   const years: MarketYear[] = [];
-  for (let y = FROM_YEAR; y < 2025; y++) {
+  for (let y = FROM_YEAR; y < OBSERVED_TO; y++) {
     const shares = observedShares(inp, m, y);
-    const total = inp.registrations[m][String(y)]?.total ?? 0;
+    const total = observedRow(inp, m, y)?.total ?? 0;
     const volumes = zero();
     for (const k of POWERTRAINS) volumes[k] = shares[k] * total;
     years.push({
@@ -121,7 +124,7 @@ export function marketForecast(
   for (const r of run)
     years.push({
       year: r.year,
-      observed: r.year <= 2025,
+      observed: r.year <= OBSERVED_TO,
       shares: r.shares,
       volumes: r.volumes,
       total: r.total,
