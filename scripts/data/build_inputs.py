@@ -81,6 +81,8 @@ S = {
                   "url": "https://theicct.org/publication/real-world-phev-use-jun22/"},
     "eu_co2": {"title": "Regulation (EU) 2023/851 amending Regulation (EU) 2019/631 (CO2 standards for new cars and vans)",
                "publisher": "EUR-Lex", "url": "https://eur-lex.europa.eu/eli/reg/2023/851/oj"},
+    "kba25": {"title": "Kfz-Zulassungen im Dezember 2025 - Jahresbilanz (KBA press release, republished)", "publisher": "Kraftfahrt-Bundesamt via kfz-auskunft.de",
+              "url": "https://www.kfz-auskunft.de/news/32521.html"},
     "own": {"title": "Tipping Point assumption, set by the builder for Nico's review", "publisher": "Tipping Point",
             "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"},
 }
@@ -353,6 +355,23 @@ common = {
     },
     "dealerDiscount": assume(0.07, "share of list price", "Typical transaction discount; equal across powertrains (2025 BEV discounts were often higher, which calibration absorbs).", 0.03, 0.12),
     "companyMileage": assume(25_000, "km per year", "Company cars drive about twice the private average.", 18_000, 35_000, confidence="medium"),
+    "ets2": {
+        "startYear": assume(2028, "year", "EU ETS2 for road fuels starts in 2028 after the one-year delay agreed in 2025.", 2027, 2030, confidence="medium"),
+        "pricePerTonne": assume(45, "EUR per t CO2 (real 2025)", "ETS2 includes a price-stability mechanism aimed at about €45/t; held flat in real terms.", 30, 80),
+        "petrolKgPerLitre": assume(2.31, "kg CO2 per L", "Tank-to-wheel combustion factor for petrol.", 2.25, 2.35, confidence="high"),
+        "dieselKgPerLitre": assume(2.64, "kg CO2 per L", "Tank-to-wheel combustion factor for diesel.", 2.6, 2.7, confidence="high"),
+    },
+    "fuelPricePath": assume(0.0, "real change per year after 2025", "Fuel returns to its 2025 level in real terms; the 2026 spike (Middle East conflict, Strait of Hormuz) is a scenario, not the base.", -0.02, 0.03, confidence="medium"),
+    "electricityPricePath": assume(0.0, "real change per year after 2025", "Household electricity flat in real terms from 2025.", -0.02, 0.02, confidence="medium"),
+    "stock": {
+        "weibullShape": assume(2.5, "Weibull k", "Shape of the survival curve for scrappage.", 2.0, 3.5),
+        "weibullScale": assume(18.0, "years (Weibull η)", "Scale giving a mean lifetime near 16 years, typical for western EU fleets.", 15.0, 21.0),
+        "oldFleetExitRate": assume(0.05, "share per year", "Cars registered before 2018 leave the fleet at about 5% a year.", 0.035, 0.07),
+    },
+    "afirKwPerBev": passport(1.3, "kW public power per BEV", "eu_co2", method="assumption", confidence="high", low=1.3, high=1.3,
+                             note="AFIR fleet-based target (Regulation (EU) 2023/1804): 1.3 kW per registered BEV."),
+    "afirKwPerPhev": passport(0.8, "kW public power per PHEV", "eu_co2", method="assumption", confidence="high", low=0.8, high=0.8,
+                              note="AFIR fleet-based target: 0.8 kW per registered PHEV."),
     "dieselShareTrend": assume(-0.15, "relative change of ICE diesel share per year", "Diesel's share of ICE keeps falling as it did 2018-2025.", -0.25, -0.05),
     "dieselLitresFactor": assume(0.82, "diesel L/100km relative to petrol", "A diesel uses roughly 18% fewer litres than the petrol version.", 0.75, 0.9, confidence="medium"),
     "euCo2Target": {
@@ -372,6 +391,38 @@ BUYERS = {"DE": (0.33, 0.45, 0.22), "FR": (0.38, 0.40, 0.22), "ES": (0.45, 0.25,
           "IT": (0.55, 0.30, 0.15), "NL": (0.35, 0.50, 0.15), "BE": (0.40, 0.50, 0.10)}
 CLASSMIX = {"DE": (0.18, 0.24, 0.32, 0.26), "FR": (0.33, 0.22, 0.35, 0.10), "ES": (0.28, 0.22, 0.38, 0.12),
             "IT": (0.40, 0.18, 0.32, 0.10), "NL": (0.22, 0.25, 0.35, 0.18), "BE": (0.18, 0.24, 0.30, 0.28)}
+# Germany from the KBA 2025 annual figures: 33.6% private holders; segment shares SUVs 33.3,
+# Kompaktklasse 16.7, Kleinwagen 11.8, Geländewagen 10.9, Obere Mittelklasse 5.4, Utilities 4.7
+# (printed); the other 17.2% split by their usual weights (Minis 5.0, Mittelklasse 6.2,
+# Oberklasse 1.0, Sportwagen 1.2, Mini-Vans 0.4, Großraum-Vans 1.3, Wohnmobile 1.9, Sonstige 0.2;
+# assumption). Mapped with the app's KBA default mapping (src/model/classMapping.ts), out of scope
+# dropped, then the premium override: premium brands are about 29% of registrations (assumption),
+# so 20.8 points move from medium (40%) and large (60%) into premium.
+KBA25 = {"Minis": 5.0, "Kleinwagen": 11.8, "Kompaktklasse": 16.7, "Mittelklasse": 6.2, "Obere Mittelklasse": 5.4, "Oberklasse": 1.0,
+         "SUVs": 33.3, "Geländewagen": 10.9, "Sportwagen": 1.2, "Mini-Vans": 0.4, "Großraum-Vans": 1.3, "Utilities": 4.7, "Wohnmobile": 1.9, "Sonstige": 0.2}
+KBA_MAP = {"Minis": "small", "Kleinwagen": "small", "Kompaktklasse": "medium", "Mittelklasse": "medium", "Mini-Vans": "medium",
+           "Obere Mittelklasse": "premium", "Oberklasse": "premium", "Sportwagen": "premium", "SUVs": "large", "Geländewagen": "large",
+           "Großraum-Vans": "large", "Utilities": None, "Wohnmobile": None, "Sonstige": None}
+assert abs(sum(KBA25.values()) - 100) < 1e-9
+_in = sum(v for k, v in KBA25.items() if KBA_MAP[k])
+_cls = {c: sum(v for k, v in KBA25.items() if KBA_MAP[k] == c) / _in for c in CLASSES}
+_move = 0.29 - _cls["premium"]
+DE_CLASSMIX = (_cls["small"], _cls["medium"] - 0.4 * _move, _cls["large"] - 0.6 * _move, 0.29)
+CLASSMIX["DE"] = DE_CLASSMIX
+BUYERS["DE"] = (0.336, 0.444, 0.22)
+# Share of ACEA's HEV that are mild hybrids (48 V), whose running costs are ICE-like. The model's
+# FHEV is a full hybrid; calibration compares FHEV + mild with ACEA HEV (model spec 6).
+MILD = {"DE": 0.65, "FR": 0.45, "ES": 0.45, "IT": 0.55, "NL": 0.35, "BE": 0.45}
+def fleet_passport(m):
+    p = FLEET["bevFleetShare"][m]["2023"]
+    cars = float(p["note"].split(": ")[1].split(".")[0].replace(",", ""))
+    return {"value": cars, "unit": "cars in use, 2023", "method": "data", "source": p["source"], "retrieved": p["retrieved"],
+            "confidence": "high", "low": cars, "high": cars, "note": "ACEA, Vehicles on European roads (January 2025): passenger cars in use, 2023."}
+
+
+CORP_TAX = {"DE": 0.30, "FR": 0.25, "ES": 0.25, "IT": 0.24, "NL": 0.258, "BE": 0.25}
+EXPORT = {"DE": 0.05, "FR": 0.02, "ES": 0.01, "IT": 0.01, "NL": 0.04, "BE": 0.06}
+FLEET = json.loads((ROOT / "src/data/sources/acea-fleet.json").read_text())
 INCOME_TAX = {"DE": 0.42, "FR": 0.30, "ES": 0.37, "IT": 0.38, "NL": 0.3748, "BE": 0.45}
 
 markets = {}
@@ -393,18 +444,31 @@ for m in MARKETS:
         "registrations2025": passport(reg25["total"], "cars", "acea_fy25", note="ACEA full-year 2025, provisional."),
         "cagr": assume(g, "per year, 2025 to 2035", "Total-market growth from the 2025 base. Southern markets are still below 2019; northern ones are at their long-run level.", glo, ghi),
         "buyerMix": {
-            "private": assume(priv, "share of registrations", "Private owners and private lease. National registration statistics split by holder; check against KBA, AAA, ANFAC, UNRAE, RAI/BOVAG and FEBIAC.", priv - 0.08, priv + 0.08),
-            "company": assume(comp, "share of registrations", "Company cars and long-term business lease.", comp - 0.08, comp + 0.08),
+            "private": (passport(priv, "share of registrations", "kba25", confidence="high", low=priv - 0.02, high=priv + 0.02,
+                                 note="KBA 2025: 33.6% of new cars registered to private holders (includes private lease).")
+                        if m == "DE" else
+                        assume(priv, "share of registrations", "Private owners and private lease. Not yet checked against national holder statistics (AAA, ANFAC, UNRAE, RAI/BOVAG, FEBIAC).", priv - 0.08, priv + 0.08)),
+            "company": assume(comp, "share of registrations", "Company cars and long-term business lease." + (" Germany: KBA's 66.1% commercial holders split into company cars and tactical registrations." if m == "DE" else ""), comp - 0.08, comp + 0.08),
             "tactical": assume(tact, "share of registrations", "Dealer and manufacturer self-registrations and short-term rental; follow the market's average mix.", tact - 0.07, tact + 0.07),
         },
         "homeChargingShare": passport(home, "share of private buyers", "eafo23", method="derived", confidence="medium",
                                       frm=[f"eafo2023.{m}.parking-possibilities"], low=max(0, home - 0.1), high=min(1, home + 0.1),
                                       note=f"Non-BEV drivers who park on their own driveway or garage ({own} of {tot}) plus half of those with a spot in a shared garage ({shared}). New-car buyers skew towards houses, so this is conservative."),
-        "classMix": {c: assume(v, "share of registrations", "From national segment statistics, premium brands counted as premium (scope D14). Replace with a confirmed segment-mapper result.", max(0, v - 0.06), v + 0.06)
-                     for c, v in zip(CLASSES, (small, medium, large, premium))},
+        "classMix": ({c: passport(v, "share of in-scope registrations", "kba25", method="derived", confidence="medium", frm=["kba25.segments", "classMapping.kba", "assumption.premiumBrandShare"],
+                                  low=max(0, v - 0.03), high=v + 0.03,
+                                  note="KBA 2025 segment shares through the app's KBA default mapping, then the premium override with premium brands at 29% of registrations (assumption).")
+                      for c, v in zip(CLASSES, (small, medium, large, premium))}
+                     if m == "DE" else
+                     {c: assume(v, "share of registrations", "Estimate from memory of national segment statistics, premium brands counted as premium (scope D14). Replace with a confirmed segment-mapper result.", max(0, v - 0.06), v + 0.06)
+                      for c, v in zip(CLASSES, (small, medium, large, premium))}),
+        "mildShareOfHev": assume(MILD[m], "share of ACEA HEV registrations", "Mild hybrids among ACEA's hybrid figure. They count as ICE in the model (their TCO is ICE-like); calibration compares FHEV + mild with ACEA HEV. Higher where German and Stellantis 48 V systems dominate, lower where Toyota and Renault full hybrids do.", MILD[m] - 0.15, MILD[m] + 0.15),
         "privateMileage": passport(km["Mean"], "km per year", "eafo23", method="derived", confidence="medium", frm=[f"eafo2023.{m}.km-per-year-all"],
                                    low=km["Median"], high=km["Mean"] * 1.15,
                                    note=f"Mean stated annual mileage of drivers (median {km['Median']:.0f} km)."),
+        "corporateTax": assume(CORP_TAX[m], "share", "Statutory corporate tax rate (Germany including trade tax); sets the tax shield on company-car costs.", CORP_TAX[m] - 0.03, CORP_TAX[m] + 0.03, confidence="medium"),
+        "youngCarExportRate": assume(EXPORT[m], "share of a cohort per year", "Net export of young used cars (lease returns). Germany's BEV fleet in 2023 is about 14% below the BEVs registered since 2018, which this explains.", 0.0, EXPORT[m] * 2 + 0.01),
+        "fleet2023": fleet_passport(m),
+        "bevFleetShare2023": FLEET["bevFleetShare"][m]["2023"],
         "marginalIncomeTax": assume(INCOME_TAX[m], "share", "Marginal income tax rate of a typical company-car driver.", INCOME_TAX[m] - 0.08, INCOME_TAX[m] + 0.06),
         "dieselShareOfIce2025": passport(reg25["diesel"] / (reg25["petrol"] + reg25["diesel"]), "share", "acea_fy25", method="derived",
                                          frm=[f"registrations.{m}.2025"], note="Diesel among petrol plus diesel registrations, 2025."),
@@ -660,7 +724,7 @@ for m in MARKETS:
         erows.append(prow(f"{m} home electricity {y}", p))
     erows.append(prow(f"{m} public AC", energy[m]["publicAC"]))
     erows.append(prow(f"{m} public DC", energy[m]["publicDC"]))
-sheet("Energy", PH, erows, PW, note="2026 so far: fuel prices are about 15-20% above 2025 (see data report); the base uses 2025.")
+sheet("Energy", PH, erows, PW, note="Base year 2025. Fuel in 2026 runs 15-20% higher because of the Middle East conflict and the Strait of Hormuz closure; the model assumes prices return to 2025 levels and keeps 2026 as a fuel-shock scenario.")
 
 vrows = []
 for c in CLASSES:

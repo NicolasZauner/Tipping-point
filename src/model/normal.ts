@@ -49,6 +49,8 @@ export function erfc(x: number): number {
 
 /** Φ(z): probability that a standard normal value is at most z. */
 export function normalCdf(z: number): number {
+  if (z === Infinity) return 1;
+  if (z === -Infinity) return 0;
   return 0.5 * erfc(-z / SQRT2);
 }
 

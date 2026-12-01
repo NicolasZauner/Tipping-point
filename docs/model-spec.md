@@ -94,7 +94,7 @@ Computation, no random draws:
 - τ = 0: scores are straight lines in t, so each powertrain wins on intervals of t found from
   the upper envelope of the lines. The share is the normal probability of those intervals,
   exact (no integration error; the prototype's 201-point sum is off by up to 0.25 points).
-- τ > 0: Gauss–Hermite quadrature with 48 nodes per group, which TP P9 tests against 20,000-point midpoint sums to better than 1e-6.
+- τ > 0: Gauss–Hermite quadrature with 48 nodes per group, which TP P9 tests against 20,000-point midpoint sums to better than 2e-5 (0.002 points; the softmax kink at τ = 0.03 limits the quadrature).
 
 Group thresholds are kept in order (innovators > early adopters > … > laggards) by fitting the
 laggard threshold plus four positive gaps.

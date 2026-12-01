@@ -42,6 +42,19 @@ the Netherlands has been ahead throughout; Spain and Italy stay low despite larg
 - **Single-source values:** fuel prices (Oil Bulletin), electricity (Eurostat), DC charging
   (Eleport). They are the reference sources for these numbers, so a second one adds little.
 
+## Decisions on 1 Dec 2026 (Nico)
+
+- D1 hybrids: the model's FHEV is a full hybrid; a mild share of ACEA HEV per market moves to ICE
+  (`mildShareOfHev`, Germany 65%, Italy 55%, France, Spain and Belgium 45%, Netherlands 35%).
+- D10 fuel: 2025 is the reference and prices return to it; the 2026 spike (Middle East conflict,
+  Strait of Hormuz) is a scenario.
+- D9 mixes: Germany from KBA 2025 data (33.6% private; segment shares through the KBA mapping and
+  the premium rule); the other markets stay estimates until their tables go through the segment
+  mapper.
+
+Day 2 added: corporate tax rates, young-car export rates, 2023 fleets, ETS2, stock and AFIR
+parameters. Model-level assumptions are in `docs/model-assumptions.md`.
+
 ## Open doubts, for Nico
 
 | #   | Doubt                                                                                                                         | What I did                                                                                        | What would settle it                                                                                                                    |

@@ -5,7 +5,7 @@
 import { z } from "zod";
 import raw from "./generated/inputs.json";
 import { passportSchema, sourceSchema } from "../domain/schema";
-import { MARKETS, POWERTRAINS, VEHICLE_CLASSES } from "../domain/types";
+import { BUYER_TYPES, MARKETS, POWERTRAINS, VEHICLE_CLASSES } from "../domain/types";
 
 const P = passportSchema;
 const byMarket = <T extends z.ZodType>(s: T) =>
@@ -25,6 +25,12 @@ const byPowertrain = <T extends z.ZodType>(s: T) =>
   z
     .object(
       Object.fromEntries(POWERTRAINS.map((k) => [k, s])) as Record<(typeof POWERTRAINS)[number], T>,
+    )
+    .strict();
+const byBuyer = <T extends z.ZodType>(s: T) =>
+  z
+    .object(
+      Object.fromEntries(BUYER_TYPES.map((b) => [b, s])) as Record<(typeof BUYER_TYPES)[number], T>,
     )
     .strict();
 const YEAR = z.string().regex(/^20\d\d$/);
@@ -77,6 +83,11 @@ const market = z
     privateMileage: P,
     marginalIncomeTax: P,
     dieselShareOfIce2025: P,
+    mildShareOfHev: P,
+    corporateTax: P,
+    youngCarExportRate: P,
+    fleet2023: P,
+    bevFleetShare2023: P,
   })
   .strict();
 
@@ -131,12 +142,54 @@ export const inputsSchema = z
     ),
     vehicles: byClass(byPowertrain(vehicle.nullable())),
     priceTrend: byPowertrain(P),
-    common: z.object({}).loose(),
+    common: z
+      .object({
+        discountRate: z.object({ private: P, company: P }).strict(),
+        holdingYears: z.object({ private: P, company: P }).strict(),
+        realWorldUplift: byPowertrain(P),
+        chargingLoss: P,
+        phevUtilityFactor: byBuyer(P),
+        chargingMix: byBuyer(
+          z
+            .object({ home: P, ac: P, dc: P })
+            .strict()
+            .refine(sumsToOne, "charging mix must sum to 1"),
+        ),
+        maintenancePerKm: byPowertrain(P),
+        insuranceRate: byPowertrain(P),
+        residualValue: z.object({ private: byPowertrain(P), company: byPowertrain(P) }).strict(),
+        dealerDiscount: P,
+        companyMileage: P,
+        ets2: z
+          .object({ startYear: P, pricePerTonne: P, petrolKgPerLitre: P, dieselKgPerLitre: P })
+          .strict(),
+        fuelPricePath: P,
+        electricityPricePath: P,
+        stock: z.object({ weibullShape: P, weibullScale: P, oldFleetExitRate: P }).strict(),
+        afirKwPerBev: P,
+        afirKwPerPhev: P,
+        dieselShareTrend: P,
+        dieselLitresFactor: P,
+        euCo2Target: z.object({ "2025": P, "2030": P, "2035": P }).strict(),
+      })
+      .strict(),
     markets: byMarket(market),
     taxes: byMarket(z.object({ registration: taxTable, annual: taxTable }).strict()),
     taxNotes: byMarket(z.string()),
     grants: z.array(grant),
-    companyCars: byMarket(z.object({}).loose()),
+    companyCars: byMarket(
+      z
+        .object({
+          bikRate: byPowertrain(z.number().nonnegative()),
+          bevCapGross: z.number().positive().nullable(),
+          deductible: z.union([z.number().min(0).max(1), byPowertrain(z.number().min(0).max(1))]),
+          basis: z.string().optional(),
+          note: z.string(),
+          source: sourceSchema,
+          confidence: z.enum(["high", "medium", "low"]),
+        })
+        .strict(),
+    ),
   })
   .strict()
   .superRefine((d, ctx) => {
