@@ -29,7 +29,13 @@ describe("company-car tax depreciation (M20)", () => {
     const now = tco(base);
     const straight = tco({
       ...base,
-      company: { ...base.company!, depreciation: [0.25, 0.25, 0.25, 0.25] },
+      company: {
+        costTaxShield: 0.3,
+        bikPerYear: [0, 0, 0, 0],
+        incomeTax: 0.42,
+        driverWeight: 1,
+        depreciation: [0.25, 0.25, 0.25, 0.25],
+      },
     });
     expect(straight.total).toBeGreaterThan(now.total);
     // The gap is the price's shield lost to discounting: 0.3 × 40,000 × (1 − PV of the schedule).

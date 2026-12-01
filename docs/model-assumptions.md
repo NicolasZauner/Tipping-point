@@ -50,88 +50,75 @@ calibration (day 3) replaces the priors.
 | M21 | Imitation: the adjustment speed rises with BEV exposure, the BEV share of past registrations weighted by fleet renewal (1/15 a year), a proxy for BEVs on the road: λ_t = 1 − (1 − λ)·exp(−κ·exposure).                                                                                                                      | `adjustCells`                 | The Bass model's imitation effect with one parameter κ, fitted.                                                                                         |
 | M22 | 2026 is observed: ACEA January to October, provisional, used as the 2026 split and annualised (× 12/10) for volumes. The forecast starts from 2026.                                                                                                                                                                          | `observedRow`                 | Replace with the full year when ACEA publishes it (late January 2027).                                                                                  |
 
-## What calibration found (full run, 1 Dec 2026, evening)
+## What calibration found (full run, 1 Dec 2026, night)
 
-Numbers are in `docs/calibration-results.md`, generated from `calibration.json`. Inputs: national
-buyer and class mixes (data report D9), pull-forward from announced grant ends, and the BEV
-preference tied to charging density (below). All eight starts land on the same objective
-(1,170), so the fit is stable.
+Numbers are in `docs/calibration-results.md`. This run adds four things Nico approved on 1 Dec:
+the German 75% write-off for company BEVs (M20), mixed fuel expectations (M15), imitation (M21)
+and January to October 2026 as a provisional observation (M22). The forecast now starts from 2026. All eight starts land within 2 points of 1,215; the fit is stable.
 
-### The 2026 check (most important flag)
+### The 2026 test
 
-ACEA's January to October 2026 figures are out. They are a true out-of-sample test, because the
-model is fitted on 2019-2025:
+Fitted on 2019-2025 only, then asked for 2026 (the backtest origin 2025), against ACEA's
+January to October:
 
-|                                             | DE   | FR   | ES   | IT  | NL   | BE   |
-| ------------------------------------------- | ---- | ---- | ---- | --- | ---- | ---- |
-| BEV share, Jan-Oct 2026 (ACEA, provisional) | 28.2 | 32.5 | 11.6 | 7.8 | 42.8 | 39.9 |
-| Model, 2026                                 | 19.6 | 24.1 | 11.3 | 7.0 | 39.3 | 38.1 |
+| BEV share 2026               | DE   | FR   | ES   | IT  | NL   | BE   | Error (points) |
+| ---------------------------- | ---- | ---- | ---- | --- | ---- | ---- | -------------- |
+| Actual                       | 28.2 | 32.5 | 11.6 | 7.8 | 42.8 | 39.9 |                |
+| Model before today's changes | 19.6 | 24.1 | 11.3 | 7.0 | 39.3 | 38.1 | 3.9            |
+| Model now                    | 22.3 | 26.6 | 11.6 | 7.3 | 40.2 | 41.2 | 2.7            |
+| Last value (2025)            | 19.1 | 20.0 | 8.8  | 6.2 | 40.2 | 34.7 | 5.6            |
+| Trend                        | 19.4 | 21.6 | 10.6 | 7.2 | 44.9 | 42.2 | 4.3            |
 
-Spain, Italy and Belgium are close. The Netherlands is 3.5 points low, so its BEV share is
-rising, not falling. Germany and France are 8 points low: German BEV registrations are up 61% and
-French up 79% on 2025. The model sees the 2026 fuel spike, Germany's new grant and France's CEE
-bonus, but it moves too slowly (λ = 0.15). **Recommendation:** add Jan-Oct 2026 as a provisional
-observation, start the forecast from 2026, and refit; the slow adjustment speed is the parameter
-most likely to change.
+The error falls by a third and the model now clearly beats both naive forecasts on 2026.
+Germany and France are still about 6 points low out of sample; with 2026 in the fit they land at
+25.0% and 30.1%.
 
-### Per-market BEV preference (Nico, 1 Dec)
+Over all origins (2021 to 2025, one and two years ahead) the error is 3.4 points against 3.6
+(last value) and 3.5 (trend): the later origins, which have to predict 2026's jump, are harder,
+so this isn't comparable with the earlier 2.5. Germany's backtest is worse than "last value"
+(4.6 against 3.6), because the model overshot 2024 from 2022-2023 origins.
 
-Three versions compared on the same data:
+### Parameters that moved
 
-| Version                                    | Parameters | In-sample objective | Backtest error (points) | 2026 error (points) |
-| ------------------------------------------ | ---------- | ------------------- | ----------------------- | ------------------- |
-| No market preference                       | 21         | 1,236               | 2.5                     | 3.8                 |
-| Six free constants, one per market         | 27         | 887                 | 2.8                     | 4.0                 |
-| One coefficient on charging density (kept) | 22         | 1,170               | 2.7                     | 3.9                 |
-
-The free constants fit history best but forecast worst (overfitting), and they contradict
-independent evidence: Belgium came out negative and Spain positive, against their charging
-networks. The kept version gives each market a BEV preference of β × the centred log of public
-charging points per 1,000 cars in use at the end of 2023 (ACEA _Charging ahead_, April 2024, over
-the ACEA 2023 fleet): Netherlands 15.3, Belgium 7.4, France 3.0, Germany 2.5, Spain 1.2, Italy
-1.0. β fits at 0.021 (positive, as expected, and small). Its effect is modest: the Dutch forecast
-now dips from 40% to 37% and recovers to 40% by 2034 instead of sliding to 35%.
-
-Survey attitudes were left out on purpose: EAFO's 2025 report finds Italy and Spain the most
-positive and familiar about BEVs and the Netherlands the most neutral, the opposite of what they
-buy. Stated attitudes run against revealed preference across countries, so they'd mislead.
-
-None of the three versions fixes the 2026 miss; that needs the 2026 data (above).
+- **Imitation κ = 2.5.** With 2026's exposure, Germany's yearly adjustment speed rises from 8%
+  (λ) to about 20%, and keeps rising as BEVs spread.
+- **Pull-forward φ = 0.19**, the charging-density preference β = 0.024: both close to before.
+- **S1 hindcast still holds:** fitted to 2023, Germany 2024 13.9% against 13.5%.
 
 ### Flags
 
-- **C1 Slow adjustment and noisy choice.** λ = 0.15 (prior 0.6), τ above its prior. The 2026
-  check shows the cost: Germany and France move much faster than the model.
-- **C2 Scenario deadlines show a rush.** S2 runs the Spanish bonus to the end of 2031 so 2030 is
-  clean.
-- **C3 Parameters at their bounds.** PHEV novelty 1, full-hybrid novelty 0, no-home hurdle near
-  zero; not findings.
-- **C4 The Netherlands and Belgium fit worst in history.** Dutch 2024-2025 runs below observed,
-  Belgian 2019-2022 above (company-car tax history, M2).
-- **C5 Recovery passes.** Every parameter within 0.83 prior sd, worst noise-free share 0.5 points.
+- **C1 Belgium runs hot.** 2026 fitted at 42.9% against 39.9%, and the forecast reaches 67% BEV in
+  2030 and 81% in 2034. Belgium's company-car rules (100% deductible BEVs, fossil cars losing
+  deductibility) plus fast imitation compound. Needs the review Nico flagged.
+- **C2 The Netherlands now rises** (43% in 2030, 51% in 2034) instead of falling.
+- **C3 Pull-forward dips.** France dips in 2027 (the CEE bonus ends in 2026, announced) and
+  Germany in 2030 (its grant ends in 2029). These follow from announced ends; if the programmes
+  are extended, run them as scenarios.
+- **C4 Parameters at bounds:** PHEV novelty 1, full-hybrid novelty 0, no-home hurdle near zero,
+  λ = 0.08 well below its prior (imitation now carries the speed).
+- **C5 Recovery:** every parameter within 0.65 prior sd; worst noise-free share 0.7 points (pass:
+  0.5), a near pass.
 - **C6 The 2035 step (M17).** Headline charts stop at 2034.
 
 ## Scenario results (calibrated, BEV share of new cars in 2030)
 
-Golden numbers approved by Nico on 1 Dec 2026 **without a thorough review**; Belgium and the
-Netherlands need a proper review. Since then the national mixes and the charging-density
-preference moved them; the table shows approved → today. Given the 2026 check, all of these
-are likely low for Germany and France.
+Golden numbers approved by Nico on 1 Dec 2026 **without a thorough review**; today's changes move
+them a lot, so they need a fresh look. Approved → now:
 
 |                                    | DE          | FR          | ES          | IT          | NL          | BE          |
 | ---------------------------------- | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
-| Base                               | 24.1 → 23.1 | 31.9 → 30.9 | 16.3 → 12.9 | 14.4 → 11.5 | 34.6 → 36.9 | 50.9 → 51.0 |
-| S2 Plan Auto+ (€4,000 to end-2031) |             |             | 23.4 → 17.0 |             |             |             |
-| S3 Company push                    | 26.1 → 25.3 | 33.3 → 32.4 | 18.0 → 14.2 | 16.0 → 12.9 | 36.4 → 38.6 | 51.8 → 51.8 |
-| S4 China price war                 | 27.3 → 26.1 | 36.6 → 34.8 | 22.5 → 15.4 | 20.1 → 13.8 | 39.0 → 39.9 | 54.1 → 54.0 |
-| S5 2035 softened                   | 23.1 → 22.2 | 31.0 → 29.9 | 15.2 → 12.1 | 13.4 → 10.8 | 33.7 → 35.9 | 49.8 → 50.0 |
-| S6 Conflict persists               | 25.7 → 24.4 | 33.1 → 32.0 | 16.7 → 13.1 | 14.9 → 11.8 | 35.9 → 38.1 | 51.8 → 51.9 |
+| Base                               | 30.4 → 36.9 | 30.3 → 42.6 | 15.3 → 16.1 | 12.4 → 15.3 | 36.9 → 43.1 | 49.3 → 66.6 |
+| S2 Plan Auto+ (€4,000 to end-2031) |             |             | 19.6 → 21.9 |             |             |             |
+| S3 Company push                    | 32.3 → 41.1 | 31.9 → 45.4 | 16.4 → 17.6 | 13.7 → 16.8 | 38.5 → 47.7 | 50.3 → 68.5 |
+| S4 China price war                 | 33.3 → 41.3 | 34.4 → 48.0 | 19.1 → 19.0 | 15.9 → 17.8 | 40.7 → 48.1 | 52.2 → 70.9 |
+| S5 2035 softened                   | 29.5 → 34.7 | 29.5 → 40.5 | 14.6 → 15.0 | 11.8 → 14.4 | 36.1 → 40.2 | 48.4 → 63.9 |
+| S6 Conflict persists               | 31.8 → 38.0 | 31.3 → 43.3 | 15.6 → 16.2 | 12.7 → 15.5 | 38.0 → 44.2 | 50.1 → 67.2 |
 
-S1 (Germany, hindcast from 2023): 2024 predicted 13.7% against 13.5%; 2025 16.1% against 19.1%.
-Goal seek on S2: Spain reaches 20% BEV in 2030 with a €6,210 private bonus to the end of 2031.
-Driver chart for Germany 2030: BEV price ±15% (34.7% to 15.0%), BEV residual ±10 points (17.4%
-to 30.2%), a €3,000 BEV grant (23.1% to 31.4%), company-car tax on BEVs (27.3% at zero, 19.3%
-doubled), fuel ±25% (19.4% to 26.8%).
+Goal seek on S2: Spain reaches 20% BEV in 2030 with a €2,810 private bonus to the end of 2031.
+Driver chart for Germany 2030: BEV price ±15% (53.1% to 23.0%), BEV residual ±10 points (27.8% to
+46.9%), a €3,000 BEV grant (36.9% to 49.4%), company-car tax on BEVs (42.5% at zero, 31.3% doubled),
+fuel ±25% (31.4% to 42.2%). Sensitivities are larger than before because the faster model passes
+cost changes through sooner.
 
 ## Cross-checks done
 
