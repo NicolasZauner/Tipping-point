@@ -92,11 +92,20 @@ describe("resolving inputs", () => {
     ).toBeNull();
   });
 
-  it("puts fuel back to its 2025 level after 2025, plus ETS2 from 2028", () => {
-    const k = { market: "DE", year: 2026, cls: "medium", buyer: "private-home" } as const;
-    const e = tcoInput(inp, [], k, "FHEV")?.energyPerKm ?? [];
-    expect(e[0]).toBeCloseTo(e[1] as number, 12); // 2026 and 2027 equal (no 2026 spike)
-    expect(e[2]).toBeGreaterThan(e[1] as number); // 2028: ETS2
+  it("keeps observed 2026 fuel, returns to the 2025 level from 2027, plus ETS2 from 2028 (net of Germany's BEHG)", () => {
+    const fr =
+      tcoInput(inp, [], { market: "FR", year: 2026, cls: "medium", buyer: "private-home" }, "FHEV")
+        ?.energyPerKm ?? [];
+    expect(fr[0]).toBeGreaterThan(fr[1] as number); // 2026: the observed spike
+    const fr25 =
+      tcoInput(inp, [], { market: "FR", year: 2025, cls: "medium", buyer: "private-home" }, "FHEV")
+        ?.energyPerKm ?? [];
+    expect(fr[1]).toBeCloseTo(fr25[0] as number, 12); // 2027 back at 2025
+    expect(fr[2]).toBeGreaterThan(fr[1] as number); // 2028: ETS2 on top
+    const de =
+      tcoInput(inp, [], { market: "DE", year: 2026, cls: "medium", buyer: "private-home" }, "FHEV")
+        ?.energyPerKm ?? [];
+    expect(de[2]).toBeLessThan(de[1] as number); // ETS2 at €45 replaces BEHG at €55: slightly cheaper
   });
 });
 

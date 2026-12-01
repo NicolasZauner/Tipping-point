@@ -83,6 +83,8 @@ S = {
                "publisher": "EUR-Lex", "url": "https://eur-lex.europa.eu/eli/reg/2023/851/oj"},
     "kba25": {"title": "Kfz-Zulassungen im Dezember 2025 - Jahresbilanz (KBA press release, republished)", "publisher": "Kraftfahrt-Bundesamt via kfz-auskunft.de",
               "url": "https://www.kfz-auskunft.de/news/32521.html"},
+    "behg": {"title": "Brennstoffemissionshandelsgesetz (BEHG), §10 price path", "publisher": "Bundesministerium der Justiz",
+             "url": "https://www.gesetze-im-internet.de/behg/__10.html"},
     "own": {"title": "Tipping Point assumption, set by the builder for Nico's review", "publisher": "Tipping Point",
             "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"},
 }
@@ -469,6 +471,9 @@ for m in MARKETS:
         "youngCarExportRate": assume(EXPORT[m], "share of a cohort per year", "Net export of young used cars (lease returns). Germany's BEV fleet in 2023 is about 14% below the BEVs registered since 2018, which this explains.", 0.0, EXPORT[m] * 2 + 0.01),
         "fleet2023": fleet_passport(m),
         "bevFleetShare2023": FLEET["bevFleetShare"][m]["2023"],
+        "nationalCo2PriceInFuel": (passport(55, "EUR per t CO2 (2025)", "behg", note="Germany's national CO2 price (BEHG) was €55/t in 2025 and is already in the 2025 fuel price; ETS2 replaces it, so only the difference is added from 2028.", low=55, high=65)
+                                   if m == "DE" else
+                                   assume(0, "EUR per t CO2 (2025)", "No national CO2 price that ETS2 replaces; ETS2 comes on top. France's carbon component in TICPE may be adjusted when ETS2 starts (doubt D15).", 0, 45 if m == "FR" else 0)),
         "marginalIncomeTax": assume(INCOME_TAX[m], "share", "Marginal income tax rate of a typical company-car driver.", INCOME_TAX[m] - 0.08, INCOME_TAX[m] + 0.06),
         "dieselShareOfIce2025": passport(reg25["diesel"] / (reg25["petrol"] + reg25["diesel"]), "share", "acea_fy25", method="derived",
                                          frm=[f"registrations.{m}.2025"], note="Diesel among petrol plus diesel registrations, 2025."),

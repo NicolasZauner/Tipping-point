@@ -181,6 +181,91 @@ export type RunOptions = {
   groupSizes: GroupSizes;
 };
 
+/** Raw effective ratios (no hurdle) for each year and cell; they don't depend on the fitted
+ * parameters, so calibration computes them once. */
+export type RatioPath = {
+  year: number;
+  zev: boolean;
+  hurdleOverride: number | null;
+  ratios: Record<string, Record<Powertrain, number | null>>;
+}[];
+
+const ZEV_ONLY: Shares = { ICE: 0, FHEV: 0, PHEV: 0, BEV: 1 };
+
+/** The adjustment core shared by the full run and the calibration: equilibrium per cell, the
+ * first year raked to `start`, then partial adjustment with speed λ. From the zero-emission year
+ * (2035 under current EU law) only BEVs are registered. */
+export function simulateCells(
+  path: RatioPath,
+  p: Params,
+  sizes: GroupSizes,
+  w: Record<string, number>,
+  m: Market,
+  start: Shares,
+) {
+  const out: {
+    cells: Record<string, Shares>;
+    eq: Record<string, Shares>;
+    ratios: Record<string, Record<Powertrain, number | null>>;
+  }[] = [];
+  let prev: Record<string, Shares> | null = null;
+  for (const step of path) {
+    const hurdle = step.hurdleOverride ?? p.hurdle;
+    const eq: Record<string, Shares> = {};
+    const ratios: Record<string, Record<Powertrain, number | null>> = {};
+    for (const [id, raw] of Object.entries(step.ratios)) {
+      const r = { ...raw };
+      if (id.endsWith("/private-no-home") && r.BEV !== null) r.BEV *= 1 + hurdle;
+      ratios[id] = r;
+      eq[id] = step.zev ? { ...ZEV_ONLY } : equilibrium(r, sizes, p, m);
+    }
+    let cells: Record<string, Shares>;
+    if (step.zev) {
+      cells = {};
+      for (const id of Object.keys(eq)) cells[id] = { ...ZEV_ONLY };
+    } else if (!prev) cells = rake(eq, w, start);
+    else {
+      const pr: Record<string, Shares> = prev;
+      cells = {};
+      for (const id of Object.keys(eq)) {
+        const a = pr[id] as Shares;
+        const b = eq[id] as Shares;
+        const s = {} as Shares;
+        for (const k of POWERTRAINS) s[k] = a[k] + p.lambda * (b[k] - a[k]);
+        cells[id] = s;
+      }
+    }
+    prev = cells;
+    out.push({ cells, eq, ratios });
+  }
+  return out;
+}
+
+export function ratioPath(
+  inp: Inputs,
+  m: Market,
+  from: number,
+  to: number,
+  diff: readonly LeverChange[],
+): { path: RatioPath; tco: Record<string, CellTco>[] } {
+  const path: RatioPath = [];
+  const tcos: Record<string, CellTco>[] = [];
+  for (let y = from; y <= to; y++) {
+    const ratios: Record<string, Record<Powertrain, number | null>> = {};
+    const tcoBy: Record<string, CellTco> = {};
+    for (const c of CELLS) {
+      const id = cellId(c);
+      tcoBy[id] = cellTco(inp, diff, { market: m, year: y, cls: c.cls, buyer: c.buyer });
+      ratios[id] = effectiveRatios(tcoBy[id], c.buyer, 0);
+    }
+    const h = leverValue(diff, "no-home-hurdle", { market: m, year: y }, Number.NaN);
+    const zevYear = leverValue(diff, "zero-emission-year", { market: m, year: y }, 2035);
+    path.push({ year: y, zev: y >= zevYear, hurdleOverride: Number.isNaN(h) ? null : h, ratios });
+    tcos.push(tcoBy);
+  }
+  return { path, tco: tcos };
+}
+
 /** Shares, volumes and CO2 for one market, year by year, with partial adjustment from the raked
  * start (model spec section 4). Years after 2025 use total-market growth; earlier years use the
  * observed totals. */
@@ -188,33 +273,11 @@ export function runMarket(inp: Inputs, m: Market, o: RunOptions): YearResult[] {
   const w = cellWeights(inp, m);
   const mk = inp.markets[m];
   const co2 = (cls: VehicleClass, k: Powertrain) => inp.vehicles[cls][k]?.co2.value ?? 0;
-  const out: YearResult[] = [];
-  let prev: Record<string, Shares> | null = null;
-  for (let y = o.from; y <= o.to; y++) {
-    const tcoBy: Record<string, CellTco> = {};
-    const ratios: Record<string, Record<Powertrain, number | null>> = {};
-    const eq: Record<string, Shares> = {};
-    for (const c of CELLS) {
-      const id = cellId(c);
-      tcoBy[id] = cellTco(inp, o.diff, { market: m, year: y, cls: c.cls, buyer: c.buyer });
-      const hurdle = leverValue(o.diff, "no-home-hurdle", { market: m, year: y }, o.params.hurdle);
-      ratios[id] = effectiveRatios(tcoBy[id], c.buyer, hurdle);
-      eq[id] = equilibrium(ratios[id], o.groupSizes, o.params, m);
-    }
-    let cells: Record<string, Shares>;
-    if (!prev) cells = rake(eq, w, observedShares(inp, m, y));
-    else {
-      const p: Record<string, Shares> = prev;
-      cells = {};
-      for (const id of Object.keys(eq)) {
-        const a = p[id] as Shares;
-        const b = eq[id] as Shares;
-        const s = {} as Shares;
-        for (const k of POWERTRAINS) s[k] = a[k] + o.params.lambda * (b[k] - a[k]);
-        cells[id] = s;
-      }
-    }
-    prev = cells;
+  const { path, tco } = ratioPath(inp, m, o.from, o.to, o.diff);
+  const sim = simulateCells(path, o.params, o.groupSizes, w, m, observedShares(inp, m, o.from));
+  return sim.map((step, i) => {
+    const y = o.from + i;
+    const cells = step.cells;
     const shares = weighted(cells, w);
     const growth = leverValue(o.diff, "market-growth", { market: m, year: y }, mk.cagr.value);
     const total =
@@ -235,7 +298,7 @@ export function runMarket(inp: Inputs, m: Market, o: RunOptions): YearResult[] {
       byClass[cls] = s;
       for (const k of POWERTRAINS) co2Sum += s[k] * co2(cls, k);
     }
-    out.push({
+    return {
       year: y,
       total,
       volumes,
@@ -243,13 +306,14 @@ export function runMarket(inp: Inputs, m: Market, o: RunOptions): YearResult[] {
       byClass,
       fleetCo2: total > 0 ? co2Sum / total : 0,
       cells,
-      equilibrium: eq,
-      ratios,
-      tco: tcoBy,
-    });
-  }
-  return out;
+      equilibrium: step.eq,
+      ratios: step.ratios,
+      tco: tco[i] as Record<string, CellTco>,
+    };
+  });
 }
+
+export const weightedShares = weighted;
 
 // ---- Stock and charging need (model spec section 5) ------------------------------------------
 

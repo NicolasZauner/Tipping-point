@@ -75,13 +75,17 @@ function fuelPrice(
   const vat = v(inp.markets[m].vat);
   let p: number;
   if (yy <= 2025) p = hist(e[fuel].history, yy);
-  else {
+  else if (yy === 2026) {
+    // 2026 is observed: the year-to-date average, about 2% inflation taken out (assumption M15).
+    p = (e[fuel].ytd2026Nominal / 1.02) * leverValue(diff, "fuel-price", { market: m, year: yy });
+  } else {
     p = hist(e[fuel].history, 2025) * (1 + v(c.fuelPricePath)) ** (yy - 2025);
     p *= leverValue(diff, "fuel-price", { market: m, year: yy });
   }
   const ets = c.ets2;
   if (yy >= v(ets.startYear)) {
-    const perTonne = leverValue(diff, "ets2-price", { market: m, year: yy }, v(ets.pricePerTonne));
+    // ETS2 replaces a national CO2 price already in the 2025 fuel price (Germany's BEHG).
+    const perTonne = leverValue(diff, "ets2-price", { market: m, year: yy }, v(ets.pricePerTonne)) - v(inp.markets[m].nationalCo2PriceInFuel);
     const kg = v(fuel === "petrol" ? ets.petrolKgPerLitre : ets.dieselKgPerLitre);
     p += ((perTonne * kg) / 1000) * (1 + vat);
   }

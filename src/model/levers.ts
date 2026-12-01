@@ -27,6 +27,7 @@ export const LEVER_IDS = [
   "residual-shift",
   "no-home-hurdle",
   "market-growth",
+  "zero-emission-year",
 ] as const;
 export type LeverKey = (typeof LEVER_IDS)[number];
 
@@ -177,6 +178,17 @@ export const LEVERS: Record<LeverKey, LeverDef> = {
     max: 0.5,
     scopable: ["market"],
     monotone: true,
+    kind: "set",
+  },
+  "zero-emission-year": {
+    id: "zero-emission-year",
+    group: "taxes",
+    unit: "first year only zero-emission cars are registered (2051 = never)",
+    neutral: Number.NaN,
+    min: 2035,
+    max: 2051,
+    scopable: [],
+    monotone: false,
     kind: "set",
   },
   "market-growth": {

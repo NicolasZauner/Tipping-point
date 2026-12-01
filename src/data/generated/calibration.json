@@ -1,0 +1,2028 @@
+{
+ "generatedBy": "scripts/calibrate.ts",
+ "quick": true,
+ "settings": {
+  "starts": 2,
+  "evalsPerStart": 1500,
+  "observationSd": 0.01,
+  "fitYears": [
+   2019,
+   2025
+  ],
+  "keys": [
+   "BEV",
+   "PHEV",
+   "FHEV"
+  ]
+ },
+ "params": {
+  "laggard": 0.721374,
+  "gaps": [
+   0.211055,
+   0.090331,
+   0.115026,
+   0.251203
+  ],
+  "gamma": {
+   "DE": 0.004232,
+   "FR": -0.086067,
+   "ES": -0.238256,
+   "IT": -0.258344,
+   "NL": 0.036872,
+   "BE": 0.177898
+  },
+  "sigma": 0.062797,
+  "novelty": {
+   "PHEV": 0.753451,
+   "FHEV": 0.120124
+  },
+  "appeal": {
+   "BEV": -0.061512,
+   "PHEV": 0.049082,
+   "FHEV": -0.159988
+  },
+  "tau": 0.179119,
+  "hurdle": 0.068396,
+  "lambda": 0.194746
+ },
+ "vector": [
+  0.721374,
+  -1.555638,
+  -2.404274,
+  -2.162594,
+  -1.381493,
+  0.004232,
+  -0.086067,
+  -0.238256,
+  -0.258344,
+  0.036872,
+  0.177898,
+  -2.76785,
+  1.117101,
+  -1.991253,
+  -0.061512,
+  0.049082,
+  -0.159988,
+  -1.719706,
+  -2.682447,
+  -1.41946
+ ],
+ "objective": 1658.418397,
+ "bestSeed": 1,
+ "starts": [
+  {
+   "seed": 1,
+   "f": 1658.418397
+  },
+  {
+   "seed": 2,
+   "f": 1696.206845
+  }
+ ],
+ "inSampleMae": {
+  "DE": 0.028377,
+  "FR": 0.020998,
+  "ES": 0.015464,
+  "IT": 0.015797,
+  "NL": 0.032141,
+  "BE": 0.053086
+ },
+ "fitted": {
+  "DE": [
+   {
+    "year": 2019,
+    "observed": {
+     "ICE": 0.951014,
+     "FHEV": 0.018814,
+     "PHEV": 0.012571,
+     "BEV": 0.017601
+    },
+    "fitted": {
+     "ICE": 0.872127,
+     "FHEV": 0.040224,
+     "PHEV": 0.041882,
+     "BEV": 0.045767
+    }
+   },
+   {
+    "year": 2020,
+    "observed": {
+     "ICE": 0.825364,
+     "FHEV": 0.039274,
+     "PHEV": 0.068709,
+     "BEV": 0.066653
+    },
+    "fitted": {
+     "ICE": 0.789922,
+     "FHEV": 0.063784,
+     "PHEV": 0.066787,
+     "BEV": 0.079507
+    }
+   },
+   {
+    "year": 2021,
+    "observed": {
+     "ICE": 0.682672,
+     "FHEV": 0.057281,
+     "PHEV": 0.124117,
+     "BEV": 0.13593
+    },
+    "fitted": {
+     "ICE": 0.718099,
+     "FHEV": 0.081667,
+     "PHEV": 0.087423,
+     "BEV": 0.11281
+    }
+   },
+   {
+    "year": 2022,
+    "observed": {
+     "ICE": 0.624539,
+     "FHEV": 0.061414,
+     "PHEV": 0.136569,
+     "BEV": 0.177479
+    },
+    "fitted": {
+     "ICE": 0.657848,
+     "FHEV": 0.095756,
+     "PHEV": 0.104528,
+     "BEV": 0.141868
+    }
+   },
+   {
+    "year": 2023,
+    "observed": {
+     "ICE": 0.672171,
+     "FHEV": 0.08177,
+     "PHEV": 0.061774,
+     "BEV": 0.184285
+    },
+    "fitted": {
+     "ICE": 0.610573,
+     "FHEV": 0.108005,
+     "PHEV": 0.117126,
+     "BEV": 0.164295
+    }
+   },
+   {
+    "year": 2024,
+    "observed": {
+     "ICE": 0.702933,
+     "FHEV": 0.093856,
+     "PHEV": 0.068116,
+     "BEV": 0.135096
+    },
+    "fitted": {
+     "ICE": 0.573135,
+     "FHEV": 0.118692,
+     "PHEV": 0.128257,
+     "BEV": 0.179916
+    }
+   },
+   {
+    "year": 2025,
+    "observed": {
+     "ICE": 0.6003,
+     "FHEV": 0.099958,
+     "PHEV": 0.108972,
+     "BEV": 0.19077
+    },
+    "fitted": {
+     "ICE": 0.540121,
+     "FHEV": 0.126595,
+     "PHEV": 0.137655,
+     "BEV": 0.195629
+    }
+   }
+  ],
+  "FR": [
+   {
+    "year": 2019,
+    "observed": {
+     "ICE": 0.945739,
+     "FHEV": 0.026523,
+     "PHEV": 0.008396,
+     "BEV": 0.019341
+    },
+    "fitted": {
+     "ICE": 0.869664,
+     "FHEV": 0.058498,
+     "PHEV": 0.021118,
+     "BEV": 0.050721
+    }
+   },
+   {
+    "year": 2020,
+    "observed": {
+     "ICE": 0.831164,
+     "FHEV": 0.056287,
+     "PHEV": 0.045204,
+     "BEV": 0.067345
+    },
+    "fitted": {
+     "ICE": 0.796088,
+     "FHEV": 0.085533,
+     "PHEV": 0.03402,
+     "BEV": 0.084359
+    }
+   },
+   {
+    "year": 2021,
+    "observed": {
+     "ICE": 0.721171,
+     "FHEV": 0.096088,
+     "PHEV": 0.084991,
+     "BEV": 0.09775
+    },
+    "fitted": {
+     "ICE": 0.732889,
+     "FHEV": 0.106942,
+     "PHEV": 0.045356,
+     "BEV": 0.114813
+    }
+   },
+   {
+    "year": 2022,
+    "observed": {
+     "ICE": 0.664858,
+     "FHEV": 0.119662,
+     "PHEV": 0.082763,
+     "BEV": 0.132717
+    },
+    "fitted": {
+     "ICE": 0.680081,
+     "FHEV": 0.124497,
+     "PHEV": 0.054679,
+     "BEV": 0.140743
+    }
+   },
+   {
+    "year": 2023,
+    "observed": {
+     "ICE": 0.606173,
+     "FHEV": 0.133973,
+     "PHEV": 0.091817,
+     "BEV": 0.168037
+    },
+    "fitted": {
+     "ICE": 0.638194,
+     "FHEV": 0.140222,
+     "PHEV": 0.062861,
+     "BEV": 0.158723
+    }
+   },
+   {
+    "year": 2024,
+    "observed": {
+     "ICE": 0.557207,
+     "FHEV": 0.188482,
+     "PHEV": 0.085194,
+     "BEV": 0.169117
+    },
+    "fitted": {
+     "ICE": 0.603178,
+     "FHEV": 0.152896,
+     "PHEV": 0.069941,
+     "BEV": 0.173985
+    }
+   },
+   {
+    "year": 2025,
+    "observed": {
+     "ICE": 0.491816,
+     "FHEV": 0.241328,
+     "PHEV": 0.066554,
+     "BEV": 0.200301
+    },
+    "fitted": {
+     "ICE": 0.572099,
+     "FHEV": 0.162434,
+     "PHEV": 0.075772,
+     "BEV": 0.189695
+    }
+   }
+  ],
+  "ES": [
+   {
+    "year": 2019,
+    "observed": {
+     "ICE": 0.938606,
+     "FHEV": 0.047507,
+     "PHEV": 0.005907,
+     "BEV": 0.007981
+    },
+    "fitted": {
+     "ICE": 0.8971,
+     "FHEV": 0.070503,
+     "PHEV": 0.018492,
+     "BEV": 0.013905
+    }
+   },
+   {
+    "year": 2020,
+    "observed": {
+     "ICE": 0.86276,
+     "FHEV": 0.088796,
+     "PHEV": 0.027383,
+     "BEV": 0.021061
+    },
+    "fitted": {
+     "ICE": 0.843355,
+     "FHEV": 0.100917,
+     "PHEV": 0.030815,
+     "BEV": 0.024913
+    }
+   },
+   {
+    "year": 2021,
+    "observed": {
+     "ICE": 0.781729,
+     "FHEV": 0.140414,
+     "PHEV": 0.050293,
+     "BEV": 0.027563
+    },
+    "fitted": {
+     "ICE": 0.794803,
+     "FHEV": 0.124967,
+     "PHEV": 0.042947,
+     "BEV": 0.037283
+    }
+   },
+   {
+    "year": 2022,
+    "observed": {
+     "ICE": 0.741655,
+     "FHEV": 0.162065,
+     "PHEV": 0.058756,
+     "BEV": 0.037524
+    },
+    "fitted": {
+     "ICE": 0.752379,
+     "FHEV": 0.144057,
+     "PHEV": 0.05386,
+     "BEV": 0.049705
+    }
+   },
+   {
+    "year": 2023,
+    "observed": {
+     "ICE": 0.704705,
+     "FHEV": 0.17545,
+     "PHEV": 0.06548,
+     "BEV": 0.054365
+    },
+    "fitted": {
+     "ICE": 0.712994,
+     "FHEV": 0.158404,
+     "PHEV": 0.064609,
+     "BEV": 0.063993
+    }
+   },
+   {
+    "year": 2024,
+    "observed": {
+     "ICE": 0.673781,
+     "FHEV": 0.212211,
+     "PHEV": 0.057588,
+     "BEV": 0.056419
+    },
+    "fitted": {
+     "ICE": 0.676079,
+     "FHEV": 0.16888,
+     "PHEV": 0.075159,
+     "BEV": 0.079883
+    }
+   },
+   {
+    "year": 2025,
+    "observed": {
+     "ICE": 0.572368,
+     "FHEV": 0.231214,
+     "PHEV": 0.107943,
+     "BEV": 0.088475
+    },
+    "fitted": {
+     "ICE": 0.643362,
+     "FHEV": 0.177173,
+     "PHEV": 0.084323,
+     "BEV": 0.095142
+    }
+   }
+  ],
+  "IT": [
+   {
+    "year": 2019,
+    "observed": {
+     "ICE": 0.96524,
+     "FHEV": 0.025803,
+     "PHEV": 0.003383,
+     "BEV": 0.005573
+    },
+    "fitted": {
+     "ICE": 0.915534,
+     "FHEV": 0.054879,
+     "PHEV": 0.012414,
+     "BEV": 0.017172
+    }
+   },
+   {
+    "year": 2020,
+    "observed": {
+     "ICE": 0.884374,
+     "FHEV": 0.072272,
+     "PHEV": 0.019834,
+     "BEV": 0.023521
+    },
+    "fitted": {
+     "ICE": 0.864201,
+     "FHEV": 0.083395,
+     "PHEV": 0.021007,
+     "BEV": 0.031398
+    }
+   },
+   {
+    "year": 2021,
+    "observed": {
+     "ICE": 0.775251,
+     "FHEV": 0.130283,
+     "PHEV": 0.048326,
+     "BEV": 0.04614
+    },
+    "fitted": {
+     "ICE": 0.820132,
+     "FHEV": 0.106754,
+     "PHEV": 0.028476,
+     "BEV": 0.044638
+    }
+   },
+   {
+    "year": 2022,
+    "observed": {
+     "ICE": 0.759498,
+     "FHEV": 0.154088,
+     "PHEV": 0.049078,
+     "BEV": 0.037336
+    },
+    "fitted": {
+     "ICE": 0.787384,
+     "FHEV": 0.127339,
+     "PHEV": 0.033832,
+     "BEV": 0.051445
+    }
+   },
+   {
+    "year": 2023,
+    "observed": {
+     "ICE": 0.750998,
+     "FHEV": 0.162584,
+     "PHEV": 0.044085,
+     "BEV": 0.042333
+    },
+    "fitted": {
+     "ICE": 0.757552,
+     "FHEV": 0.143548,
+     "PHEV": 0.038613,
+     "BEV": 0.060287
+    }
+   },
+   {
+    "year": 2024,
+    "observed": {
+     "ICE": 0.744224,
+     "FHEV": 0.179841,
+     "PHEV": 0.033825,
+     "BEV": 0.04211
+    },
+    "fitted": {
+     "ICE": 0.731016,
+     "FHEV": 0.157016,
+     "PHEV": 0.043101,
+     "BEV": 0.068867
+    }
+   },
+   {
+    "year": 2025,
+    "observed": {
+     "ICE": 0.67516,
+     "FHEV": 0.198293,
+     "PHEV": 0.064492,
+     "BEV": 0.062055
+    },
+    "fitted": {
+     "ICE": 0.708906,
+     "FHEV": 0.168764,
+     "PHEV": 0.047373,
+     "BEV": 0.074956
+    }
+   }
+  ],
+  "NL": [
+   {
+    "year": 2019,
+    "observed": {
+     "ICE": 0.808302,
+     "FHEV": 0.04209,
+     "PHEV": 0.011015,
+     "BEV": 0.138593
+    },
+    "fitted": {
+     "ICE": 0.771717,
+     "FHEV": 0.051911,
+     "PHEV": 0.042132,
+     "BEV": 0.134239
+    }
+   },
+   {
+    "year": 2020,
+    "observed": {
+     "ICE": 0.665688,
+     "FHEV": 0.087018,
+     "PHEV": 0.041896,
+     "BEV": 0.205399
+    },
+    "fitted": {
+     "ICE": 0.666755,
+     "FHEV": 0.070468,
+     "PHEV": 0.072354,
+     "BEV": 0.190422
+    }
+   },
+   {
+    "year": 2021,
+    "observed": {
+     "ICE": 0.561178,
+     "FHEV": 0.144039,
+     "PHEV": 0.096075,
+     "BEV": 0.198708
+    },
+    "fitted": {
+     "ICE": 0.582094,
+     "FHEV": 0.085705,
+     "PHEV": 0.0984,
+     "BEV": 0.2338
+    }
+   },
+   {
+    "year": 2022,
+    "observed": {
+     "ICE": 0.492221,
+     "FHEV": 0.161734,
+     "PHEV": 0.111326,
+     "BEV": 0.234719
+    },
+    "fitted": {
+     "ICE": 0.516316,
+     "FHEV": 0.099963,
+     "PHEV": 0.12291,
+     "BEV": 0.26081
+    }
+   },
+   {
+    "year": 2023,
+    "observed": {
+     "ICE": 0.406128,
+     "FHEV": 0.158321,
+     "PHEV": 0.127321,
+     "BEV": 0.308231
+    },
+    "fitted": {
+     "ICE": 0.463599,
+     "FHEV": 0.111958,
+     "PHEV": 0.144328,
+     "BEV": 0.280115
+    }
+   },
+   {
+    "year": 2024,
+    "observed": {
+     "ICE": 0.332304,
+     "FHEV": 0.182921,
+     "PHEV": 0.138302,
+     "BEV": 0.346474
+    },
+    "fitted": {
+     "ICE": 0.418643,
+     "FHEV": 0.12021,
+     "PHEV": 0.161823,
+     "BEV": 0.299324
+    }
+   },
+   {
+    "year": 2025,
+    "observed": {
+     "ICE": 0.236905,
+     "FHEV": 0.17142,
+     "PHEV": 0.18928,
+     "BEV": 0.402395
+    },
+    "fitted": {
+     "ICE": 0.38451,
+     "FHEV": 0.128525,
+     "PHEV": 0.179543,
+     "BEV": 0.307421
+    }
+   }
+  ],
+  "BE": [
+   {
+    "year": 2019,
+    "observed": {
+     "ICE": 0.950509,
+     "FHEV": 0.017242,
+     "PHEV": 0.016182,
+     "BEV": 0.016067
+    },
+    "fitted": {
+     "ICE": 0.847456,
+     "FHEV": 0.045277,
+     "PHEV": 0.042797,
+     "BEV": 0.06447
+    }
+   },
+   {
+    "year": 2020,
+    "observed": {
+     "ICE": 0.872419,
+     "FHEV": 0.01938,
+     "PHEV": 0.073452,
+     "BEV": 0.034749
+    },
+    "fitted": {
+     "ICE": 0.754005,
+     "FHEV": 0.068624,
+     "PHEV": 0.06326,
+     "BEV": 0.114111
+    }
+   },
+   {
+    "year": 2021,
+    "observed": {
+     "ICE": 0.78789,
+     "FHEV": 0.028258,
+     "PHEV": 0.124662,
+     "BEV": 0.05919
+    },
+    "fitted": {
+     "ICE": 0.674411,
+     "FHEV": 0.086459,
+     "PHEV": 0.080179,
+     "BEV": 0.158952
+    }
+   },
+   {
+    "year": 2022,
+    "observed": {
+     "ICE": 0.694315,
+     "FHEV": 0.041183,
+     "PHEV": 0.161803,
+     "BEV": 0.102699
+    },
+    "fitted": {
+     "ICE": 0.607366,
+     "FHEV": 0.100241,
+     "PHEV": 0.094221,
+     "BEV": 0.198172
+    }
+   },
+   {
+    "year": 2023,
+    "observed": {
+     "ICE": 0.551429,
+     "FHEV": 0.042439,
+     "PHEV": 0.210433,
+     "BEV": 0.195699
+    },
+    "fitted": {
+     "ICE": 0.550256,
+     "FHEV": 0.110471,
+     "PHEV": 0.105837,
+     "BEV": 0.233437
+    }
+   },
+   {
+    "year": 2024,
+    "observed": {
+     "ICE": 0.5154,
+     "FHEV": 0.051132,
+     "PHEV": 0.148593,
+     "BEV": 0.284875
+    },
+    "fitted": {
+     "ICE": 0.497438,
+     "FHEV": 0.116018,
+     "PHEV": 0.114471,
+     "BEV": 0.272074
+    }
+   },
+   {
+    "year": 2025,
+    "observed": {
+     "ICE": 0.495393,
+     "FHEV": 0.062354,
+     "PHEV": 0.095436,
+     "BEV": 0.346816
+    },
+    "fitted": {
+     "ICE": 0.453144,
+     "FHEV": 0.120125,
+     "PHEV": 0.121903,
+     "BEV": 0.304828
+    }
+   }
+  ]
+ },
+ "recovery": {
+  "truth": {
+   "laggard": 0.8,
+   "gaps": [
+    0.13,
+    0.09,
+    0.13,
+    0.2
+   ],
+   "gamma": {
+    "DE": 0.05,
+    "FR": 0,
+    "ES": -0.12,
+    "IT": -0.1,
+    "NL": 0.12,
+    "BE": 0.02
+   },
+   "sigma": 0.08,
+   "novelty": {
+    "FHEV": 0.2,
+    "PHEV": 0.6
+   },
+   "appeal": {
+    "BEV": -0.12,
+    "PHEV": -0.05,
+    "FHEV": 0.04
+   },
+   "tau": 0.03,
+   "hurdle": 0.08,
+   "lambda": 0.45
+  },
+  "recovered": {
+   "laggard": 0.729513,
+   "gaps": [
+    0.13328,
+    0.090067,
+    0.122387,
+    0.273142
+   ],
+   "gamma": {
+    "DE": 0.05666,
+    "FR": 0.010798,
+    "ES": -0.110995,
+    "IT": -0.093529,
+    "NL": 0.128947,
+    "BE": 0.030129
+   },
+   "sigma": 0.085014,
+   "novelty": {
+    "PHEV": 0.618645,
+    "FHEV": 0.216446
+   },
+   "appeal": {
+    "BEV": -0.055795,
+    "PHEV": -0.003336,
+    "FHEV": 0.055162
+   },
+   "tau": 0.02906,
+   "hurdle": 0.08662,
+   "lambda": 0.448698
+  },
+  "objective": 33.827039,
+  "maxShareErrorPoints": 1.19175
+ },
+ "backtest": {
+  "rows": [
+   {
+    "origin": 2021,
+    "market": "DE",
+    "year": 2022,
+    "key": "BEV",
+    "actual": 0.177479,
+    "model": 0.162314,
+    "naiveLast": 0.13593,
+    "naiveTrend": 0.195095
+   },
+   {
+    "origin": 2021,
+    "market": "DE",
+    "year": 2022,
+    "key": "PHEV",
+    "actual": 0.136569,
+    "model": 0.139425,
+    "naiveLast": 0.124117,
+    "naiveTrend": 0.179889
+   },
+   {
+    "origin": 2021,
+    "market": "DE",
+    "year": 2022,
+    "key": "FHEV",
+    "actual": 0.061414,
+    "model": 0.067542,
+    "naiveLast": 0.057281,
+    "naiveTrend": 0.076515
+   },
+   {
+    "origin": 2021,
+    "market": "DE",
+    "year": 2023,
+    "key": "BEV",
+    "actual": 0.184285,
+    "model": 0.181843,
+    "naiveLast": 0.13593,
+    "naiveTrend": 0.254259
+   },
+   {
+    "origin": 2021,
+    "market": "DE",
+    "year": 2023,
+    "key": "PHEV",
+    "actual": 0.061774,
+    "model": 0.149825,
+    "naiveLast": 0.124117,
+    "naiveTrend": 0.235662
+   },
+   {
+    "origin": 2021,
+    "market": "DE",
+    "year": 2023,
+    "key": "FHEV",
+    "actual": 0.08177,
+    "model": 0.07701,
+    "naiveLast": 0.057281,
+    "naiveTrend": 0.095749
+   },
+   {
+    "origin": 2021,
+    "market": "FR",
+    "year": 2022,
+    "key": "BEV",
+    "actual": 0.132717,
+    "model": 0.12345,
+    "naiveLast": 0.09775,
+    "naiveTrend": 0.136954
+   },
+   {
+    "origin": 2021,
+    "market": "FR",
+    "year": 2022,
+    "key": "PHEV",
+    "actual": 0.082763,
+    "model": 0.081379,
+    "naiveLast": 0.084991,
+    "naiveTrend": 0.123289
+   },
+   {
+    "origin": 2021,
+    "market": "FR",
+    "year": 2022,
+    "key": "FHEV",
+    "actual": 0.119662,
+    "model": 0.106617,
+    "naiveLast": 0.096088,
+    "naiveTrend": 0.130871
+   },
+   {
+    "origin": 2021,
+    "market": "FR",
+    "year": 2023,
+    "key": "BEV",
+    "actual": 0.168037,
+    "model": 0.139616,
+    "naiveLast": 0.09775,
+    "naiveTrend": 0.176158
+   },
+   {
+    "origin": 2021,
+    "market": "FR",
+    "year": 2023,
+    "key": "PHEV",
+    "actual": 0.091817,
+    "model": 0.079741,
+    "naiveLast": 0.084991,
+    "naiveTrend": 0.161586
+   },
+   {
+    "origin": 2021,
+    "market": "FR",
+    "year": 2023,
+    "key": "FHEV",
+    "actual": 0.133973,
+    "model": 0.117472,
+    "naiveLast": 0.096088,
+    "naiveTrend": 0.165653
+   },
+   {
+    "origin": 2021,
+    "market": "ES",
+    "year": 2022,
+    "key": "BEV",
+    "actual": 0.037524,
+    "model": 0.043826,
+    "naiveLast": 0.027563,
+    "naiveTrend": 0.037354
+   },
+   {
+    "origin": 2021,
+    "market": "ES",
+    "year": 2022,
+    "key": "PHEV",
+    "actual": 0.058756,
+    "model": 0.065797,
+    "naiveLast": 0.050293,
+    "naiveTrend": 0.072487
+   },
+   {
+    "origin": 2021,
+    "market": "ES",
+    "year": 2022,
+    "key": "FHEV",
+    "actual": 0.162065,
+    "model": 0.146287,
+    "naiveLast": 0.140414,
+    "naiveTrend": 0.186868
+   },
+   {
+    "origin": 2021,
+    "market": "ES",
+    "year": 2023,
+    "key": "BEV",
+    "actual": 0.054365,
+    "model": 0.065379,
+    "naiveLast": 0.027563,
+    "naiveTrend": 0.047146
+   },
+   {
+    "origin": 2021,
+    "market": "ES",
+    "year": 2023,
+    "key": "PHEV",
+    "actual": 0.06548,
+    "model": 0.081918,
+    "naiveLast": 0.050293,
+    "naiveTrend": 0.09468
+   },
+   {
+    "origin": 2021,
+    "market": "ES",
+    "year": 2023,
+    "key": "FHEV",
+    "actual": 0.17545,
+    "model": 0.148854,
+    "naiveLast": 0.140414,
+    "naiveTrend": 0.233321
+   },
+   {
+    "origin": 2021,
+    "market": "IT",
+    "year": 2022,
+    "key": "BEV",
+    "actual": 0.037336,
+    "model": 0.055429,
+    "naiveLast": 0.04614,
+    "naiveTrend": 0.066423
+   },
+   {
+    "origin": 2021,
+    "market": "IT",
+    "year": 2022,
+    "key": "PHEV",
+    "actual": 0.049078,
+    "model": 0.051038,
+    "naiveLast": 0.048326,
+    "naiveTrend": 0.070798
+   },
+   {
+    "origin": 2021,
+    "market": "IT",
+    "year": 2022,
+    "key": "FHEV",
+    "actual": 0.154088,
+    "model": 0.13343,
+    "naiveLast": 0.130283,
+    "naiveTrend": 0.182523
+   },
+   {
+    "origin": 2021,
+    "market": "IT",
+    "year": 2023,
+    "key": "BEV",
+    "actual": 0.042333,
+    "model": 0.069992,
+    "naiveLast": 0.04614,
+    "naiveTrend": 0.086706
+   },
+   {
+    "origin": 2021,
+    "market": "IT",
+    "year": 2023,
+    "key": "PHEV",
+    "actual": 0.044085,
+    "model": 0.05393,
+    "naiveLast": 0.048326,
+    "naiveTrend": 0.09327
+   },
+   {
+    "origin": 2021,
+    "market": "IT",
+    "year": 2023,
+    "key": "FHEV",
+    "actual": 0.162584,
+    "model": 0.134983,
+    "naiveLast": 0.130283,
+    "naiveTrend": 0.234763
+   },
+   {
+    "origin": 2021,
+    "market": "NL",
+    "year": 2022,
+    "key": "BEV",
+    "actual": 0.234719,
+    "model": 0.210691,
+    "naiveLast": 0.198708,
+    "naiveTrend": 0.228765
+   },
+   {
+    "origin": 2021,
+    "market": "NL",
+    "year": 2022,
+    "key": "PHEV",
+    "actual": 0.111326,
+    "model": 0.122112,
+    "naiveLast": 0.096075,
+    "naiveTrend": 0.138605
+   },
+   {
+    "origin": 2021,
+    "market": "NL",
+    "year": 2022,
+    "key": "FHEV",
+    "actual": 0.161734,
+    "model": 0.148307,
+    "naiveLast": 0.144039,
+    "naiveTrend": 0.195014
+   },
+   {
+    "origin": 2021,
+    "market": "NL",
+    "year": 2023,
+    "key": "BEV",
+    "actual": 0.308231,
+    "model": 0.216407,
+    "naiveLast": 0.198708,
+    "naiveTrend": 0.258822
+   },
+   {
+    "origin": 2021,
+    "market": "NL",
+    "year": 2023,
+    "key": "PHEV",
+    "actual": 0.127321,
+    "model": 0.145941,
+    "naiveLast": 0.096075,
+    "naiveTrend": 0.181135
+   },
+   {
+    "origin": 2021,
+    "market": "NL",
+    "year": 2023,
+    "key": "FHEV",
+    "actual": 0.158321,
+    "model": 0.152558,
+    "naiveLast": 0.144039,
+    "naiveTrend": 0.245989
+   },
+   {
+    "origin": 2021,
+    "market": "BE",
+    "year": 2022,
+    "key": "BEV",
+    "actual": 0.102699,
+    "model": 0.076741,
+    "naiveLast": 0.05919,
+    "naiveTrend": 0.080751
+   },
+   {
+    "origin": 2021,
+    "market": "BE",
+    "year": 2022,
+    "key": "PHEV",
+    "actual": 0.161803,
+    "model": 0.111908,
+    "naiveLast": 0.124662,
+    "naiveTrend": 0.178903
+   },
+   {
+    "origin": 2021,
+    "market": "BE",
+    "year": 2022,
+    "key": "FHEV",
+    "actual": 0.041183,
+    "model": 0.055562,
+    "naiveLast": 0.028258,
+    "naiveTrend": 0.033766
+   },
+   {
+    "origin": 2021,
+    "market": "BE",
+    "year": 2023,
+    "key": "BEV",
+    "actual": 0.195699,
+    "model": 0.094432,
+    "naiveLast": 0.05919,
+    "naiveTrend": 0.102313
+   },
+   {
+    "origin": 2021,
+    "market": "BE",
+    "year": 2023,
+    "key": "PHEV",
+    "actual": 0.210433,
+    "model": 0.102513,
+    "naiveLast": 0.124662,
+    "naiveTrend": 0.233143
+   },
+   {
+    "origin": 2021,
+    "market": "BE",
+    "year": 2023,
+    "key": "FHEV",
+    "actual": 0.042439,
+    "model": 0.077168,
+    "naiveLast": 0.028258,
+    "naiveTrend": 0.039274
+   },
+   {
+    "origin": 2022,
+    "market": "DE",
+    "year": 2023,
+    "key": "BEV",
+    "actual": 0.184285,
+    "model": 0.198826,
+    "naiveLast": 0.177479,
+    "naiveTrend": 0.232891
+   },
+   {
+    "origin": 2022,
+    "market": "DE",
+    "year": 2023,
+    "key": "PHEV",
+    "actual": 0.061774,
+    "model": 0.15428,
+    "naiveLast": 0.136569,
+    "naiveTrend": 0.170499
+   },
+   {
+    "origin": 2022,
+    "market": "DE",
+    "year": 2023,
+    "key": "FHEV",
+    "actual": 0.08177,
+    "model": 0.073162,
+    "naiveLast": 0.061414,
+    "naiveTrend": 0.072483
+   },
+   {
+    "origin": 2022,
+    "market": "DE",
+    "year": 2024,
+    "key": "BEV",
+    "actual": 0.135096,
+    "model": 0.212953,
+    "naiveLast": 0.177479,
+    "naiveTrend": 0.288304
+   },
+   {
+    "origin": 2022,
+    "market": "DE",
+    "year": 2024,
+    "key": "PHEV",
+    "actual": 0.068116,
+    "model": 0.170117,
+    "naiveLast": 0.136569,
+    "naiveTrend": 0.204429
+   },
+   {
+    "origin": 2022,
+    "market": "DE",
+    "year": 2024,
+    "key": "FHEV",
+    "actual": 0.093856,
+    "model": 0.084075,
+    "naiveLast": 0.061414,
+    "naiveTrend": 0.083553
+   },
+   {
+    "origin": 2022,
+    "market": "FR",
+    "year": 2023,
+    "key": "BEV",
+    "actual": 0.168037,
+    "model": 0.150139,
+    "naiveLast": 0.132717,
+    "naiveTrend": 0.165403
+   },
+   {
+    "origin": 2022,
+    "market": "FR",
+    "year": 2023,
+    "key": "PHEV",
+    "actual": 0.091817,
+    "model": 0.088197,
+    "naiveLast": 0.082763,
+    "naiveTrend": 0.101542
+   },
+   {
+    "origin": 2022,
+    "market": "FR",
+    "year": 2023,
+    "key": "FHEV",
+    "actual": 0.133973,
+    "model": 0.130997,
+    "naiveLast": 0.119662,
+    "naiveTrend": 0.15135
+   },
+   {
+    "origin": 2022,
+    "market": "FR",
+    "year": 2024,
+    "key": "BEV",
+    "actual": 0.169117,
+    "model": 0.165299,
+    "naiveLast": 0.132717,
+    "naiveTrend": 0.198089
+   },
+   {
+    "origin": 2022,
+    "market": "FR",
+    "year": 2024,
+    "key": "PHEV",
+    "actual": 0.085194,
+    "model": 0.093297,
+    "naiveLast": 0.082763,
+    "naiveTrend": 0.120321
+   },
+   {
+    "origin": 2022,
+    "market": "FR",
+    "year": 2024,
+    "key": "FHEV",
+    "actual": 0.188482,
+    "model": 0.140348,
+    "naiveLast": 0.119662,
+    "naiveTrend": 0.183038
+   },
+   {
+    "origin": 2022,
+    "market": "ES",
+    "year": 2023,
+    "key": "BEV",
+    "actual": 0.054365,
+    "model": 0.054386,
+    "naiveLast": 0.037524,
+    "naiveTrend": 0.045755
+   },
+   {
+    "origin": 2022,
+    "market": "ES",
+    "year": 2023,
+    "key": "PHEV",
+    "actual": 0.06548,
+    "model": 0.076026,
+    "naiveLast": 0.058756,
+    "naiveTrend": 0.074443
+   },
+   {
+    "origin": 2022,
+    "market": "ES",
+    "year": 2023,
+    "key": "FHEV",
+    "actual": 0.17545,
+    "model": 0.165949,
+    "naiveLast": 0.162065,
+    "naiveTrend": 0.198699
+   },
+   {
+    "origin": 2022,
+    "market": "ES",
+    "year": 2024,
+    "key": "BEV",
+    "actual": 0.056419,
+    "model": 0.073634,
+    "naiveLast": 0.037524,
+    "naiveTrend": 0.053987
+   },
+   {
+    "origin": 2022,
+    "market": "ES",
+    "year": 2024,
+    "key": "PHEV",
+    "actual": 0.057588,
+    "model": 0.092997,
+    "naiveLast": 0.058756,
+    "naiveTrend": 0.090129
+   },
+   {
+    "origin": 2022,
+    "market": "ES",
+    "year": 2024,
+    "key": "FHEV",
+    "actual": 0.212211,
+    "model": 0.167662,
+    "naiveLast": 0.162065,
+    "naiveTrend": 0.235334
+   },
+   {
+    "origin": 2022,
+    "market": "IT",
+    "year": 2023,
+    "key": "BEV",
+    "actual": 0.042333,
+    "model": 0.050167,
+    "naiveLast": 0.037336,
+    "naiveTrend": 0.044244
+   },
+   {
+    "origin": 2022,
+    "market": "IT",
+    "year": 2023,
+    "key": "PHEV",
+    "actual": 0.044085,
+    "model": 0.054442,
+    "naiveLast": 0.049078,
+    "naiveTrend": 0.0637
+   },
+   {
+    "origin": 2022,
+    "market": "IT",
+    "year": 2023,
+    "key": "FHEV",
+    "actual": 0.162584,
+    "model": 0.157882,
+    "naiveLast": 0.154088,
+    "naiveTrend": 0.194995
+   },
+   {
+    "origin": 2022,
+    "market": "IT",
+    "year": 2024,
+    "key": "BEV",
+    "actual": 0.04211,
+    "model": 0.062574,
+    "naiveLast": 0.037336,
+    "naiveTrend": 0.051152
+   },
+   {
+    "origin": 2022,
+    "market": "IT",
+    "year": 2024,
+    "key": "PHEV",
+    "actual": 0.033825,
+    "model": 0.059799,
+    "naiveLast": 0.049078,
+    "naiveTrend": 0.078322
+   },
+   {
+    "origin": 2022,
+    "market": "IT",
+    "year": 2024,
+    "key": "FHEV",
+    "actual": 0.179841,
+    "model": 0.16133,
+    "naiveLast": 0.154088,
+    "naiveTrend": 0.235903
+   },
+   {
+    "origin": 2022,
+    "market": "NL",
+    "year": 2023,
+    "key": "BEV",
+    "actual": 0.308231,
+    "model": 0.239271,
+    "naiveLast": 0.234719,
+    "naiveTrend": 0.24938
+   },
+   {
+    "origin": 2022,
+    "market": "NL",
+    "year": 2023,
+    "key": "PHEV",
+    "actual": 0.127321,
+    "model": 0.139457,
+    "naiveLast": 0.111326,
+    "naiveTrend": 0.146041
+   },
+   {
+    "origin": 2022,
+    "market": "NL",
+    "year": 2023,
+    "key": "FHEV",
+    "actual": 0.158321,
+    "model": 0.163884,
+    "naiveLast": 0.161734,
+    "naiveTrend": 0.199092
+   },
+   {
+    "origin": 2022,
+    "market": "NL",
+    "year": 2024,
+    "key": "BEV",
+    "actual": 0.346474,
+    "model": 0.246568,
+    "naiveLast": 0.234719,
+    "naiveTrend": 0.26404
+   },
+   {
+    "origin": 2022,
+    "market": "NL",
+    "year": 2024,
+    "key": "PHEV",
+    "actual": 0.138302,
+    "model": 0.163351,
+    "naiveLast": 0.111326,
+    "naiveTrend": 0.180756
+   },
+   {
+    "origin": 2022,
+    "market": "NL",
+    "year": 2024,
+    "key": "FHEV",
+    "actual": 0.182921,
+    "model": 0.164171,
+    "naiveLast": 0.161734,
+    "naiveTrend": 0.23645
+   },
+   {
+    "origin": 2022,
+    "market": "BE",
+    "year": 2023,
+    "key": "BEV",
+    "actual": 0.195699,
+    "model": 0.132738,
+    "naiveLast": 0.102699,
+    "naiveTrend": 0.136674
+   },
+   {
+    "origin": 2022,
+    "market": "BE",
+    "year": 2023,
+    "key": "PHEV",
+    "actual": 0.210433,
+    "model": 0.1596,
+    "naiveLast": 0.161803,
+    "naiveTrend": 0.205979
+   },
+   {
+    "origin": 2022,
+    "market": "BE",
+    "year": 2023,
+    "key": "FHEV",
+    "actual": 0.042439,
+    "model": 0.064925,
+    "naiveLast": 0.041183,
+    "naiveTrend": 0.052084
+   },
+   {
+    "origin": 2022,
+    "market": "BE",
+    "year": 2024,
+    "key": "BEV",
+    "actual": 0.284875,
+    "model": 0.167032,
+    "naiveLast": 0.102699,
+    "naiveTrend": 0.170649
+   },
+   {
+    "origin": 2022,
+    "market": "BE",
+    "year": 2024,
+    "key": "PHEV",
+    "actual": 0.148593,
+    "model": 0.157548,
+    "naiveLast": 0.161803,
+    "naiveTrend": 0.250154
+   },
+   {
+    "origin": 2022,
+    "market": "BE",
+    "year": 2024,
+    "key": "FHEV",
+    "actual": 0.051132,
+    "model": 0.081969,
+    "naiveLast": 0.041183,
+    "naiveTrend": 0.062986
+   },
+   {
+    "origin": 2023,
+    "market": "DE",
+    "year": 2024,
+    "key": "BEV",
+    "actual": 0.135096,
+    "model": 0.196822,
+    "naiveLast": 0.184285,
+    "naiveTrend": 0.208463
+   },
+   {
+    "origin": 2023,
+    "market": "DE",
+    "year": 2024,
+    "key": "PHEV",
+    "actual": 0.068116,
+    "model": 0.090558,
+    "naiveLast": 0.061774,
+    "naiveTrend": 0.030603
+   },
+   {
+    "origin": 2023,
+    "market": "DE",
+    "year": 2024,
+    "key": "FHEV",
+    "actual": 0.093856,
+    "model": 0.092863,
+    "naiveLast": 0.08177,
+    "naiveTrend": 0.094014
+   },
+   {
+    "origin": 2023,
+    "market": "DE",
+    "year": 2025,
+    "key": "BEV",
+    "actual": 0.19077,
+    "model": 0.210044,
+    "naiveLast": 0.184285,
+    "naiveTrend": 0.23264
+   },
+   {
+    "origin": 2023,
+    "market": "DE",
+    "year": 2025,
+    "key": "PHEV",
+    "actual": 0.108972,
+    "model": 0.113996,
+    "naiveLast": 0.061774,
+    "naiveTrend": 0
+   },
+   {
+    "origin": 2023,
+    "market": "DE",
+    "year": 2025,
+    "key": "FHEV",
+    "actual": 0.099958,
+    "model": 0.101093,
+    "naiveLast": 0.08177,
+    "naiveTrend": 0.106258
+   },
+   {
+    "origin": 2023,
+    "market": "FR",
+    "year": 2024,
+    "key": "BEV",
+    "actual": 0.169117,
+    "model": 0.1797,
+    "naiveLast": 0.168037,
+    "naiveTrend": 0.203181
+   },
+   {
+    "origin": 2023,
+    "market": "FR",
+    "year": 2024,
+    "key": "PHEV",
+    "actual": 0.085194,
+    "model": 0.095418,
+    "naiveLast": 0.091817,
+    "naiveTrend": 0.09523
+   },
+   {
+    "origin": 2023,
+    "market": "FR",
+    "year": 2024,
+    "key": "FHEV",
+    "actual": 0.188482,
+    "model": 0.143329,
+    "naiveLast": 0.133973,
+    "naiveTrend": 0.152915
+   },
+   {
+    "origin": 2023,
+    "market": "FR",
+    "year": 2025,
+    "key": "BEV",
+    "actual": 0.200301,
+    "model": 0.192404,
+    "naiveLast": 0.168037,
+    "naiveTrend": 0.238324
+   },
+   {
+    "origin": 2023,
+    "market": "FR",
+    "year": 2025,
+    "key": "PHEV",
+    "actual": 0.066554,
+    "model": 0.098427,
+    "naiveLast": 0.091817,
+    "naiveTrend": 0.098643
+   },
+   {
+    "origin": 2023,
+    "market": "FR",
+    "year": 2025,
+    "key": "FHEV",
+    "actual": 0.241328,
+    "model": 0.150266,
+    "naiveLast": 0.133973,
+    "naiveTrend": 0.171857
+   },
+   {
+    "origin": 2023,
+    "market": "ES",
+    "year": 2024,
+    "key": "BEV",
+    "actual": 0.056419,
+    "model": 0.068824,
+    "naiveLast": 0.054365,
+    "naiveTrend": 0.067766
+   },
+   {
+    "origin": 2023,
+    "market": "ES",
+    "year": 2024,
+    "key": "PHEV",
+    "actual": 0.057588,
+    "model": 0.076429,
+    "naiveLast": 0.06548,
+    "naiveTrend": 0.073073
+   },
+   {
+    "origin": 2023,
+    "market": "ES",
+    "year": 2024,
+    "key": "FHEV",
+    "actual": 0.212211,
+    "model": 0.177734,
+    "naiveLast": 0.17545,
+    "naiveTrend": 0.192968
+   },
+   {
+    "origin": 2023,
+    "market": "ES",
+    "year": 2025,
+    "key": "BEV",
+    "actual": 0.088475,
+    "model": 0.082696,
+    "naiveLast": 0.054365,
+    "naiveTrend": 0.081167
+   },
+   {
+    "origin": 2023,
+    "market": "ES",
+    "year": 2025,
+    "key": "PHEV",
+    "actual": 0.107943,
+    "model": 0.085939,
+    "naiveLast": 0.06548,
+    "naiveTrend": 0.080667
+   },
+   {
+    "origin": 2023,
+    "market": "ES",
+    "year": 2025,
+    "key": "FHEV",
+    "actual": 0.231214,
+    "model": 0.179538,
+    "naiveLast": 0.17545,
+    "naiveTrend": 0.210485
+   },
+   {
+    "origin": 2023,
+    "market": "IT",
+    "year": 2024,
+    "key": "BEV",
+    "actual": 0.04211,
+    "model": 0.054715,
+    "naiveLast": 0.042333,
+    "naiveTrend": 0.04043
+   },
+   {
+    "origin": 2023,
+    "market": "IT",
+    "year": 2024,
+    "key": "PHEV",
+    "actual": 0.033825,
+    "model": 0.048928,
+    "naiveLast": 0.044085,
+    "naiveTrend": 0.041965
+   },
+   {
+    "origin": 2023,
+    "market": "IT",
+    "year": 2024,
+    "key": "FHEV",
+    "actual": 0.179841,
+    "model": 0.166692,
+    "naiveLast": 0.162584,
+    "naiveTrend": 0.178735
+   },
+   {
+    "origin": 2023,
+    "market": "IT",
+    "year": 2025,
+    "key": "BEV",
+    "actual": 0.062055,
+    "model": 0.063734,
+    "naiveLast": 0.042333,
+    "naiveTrend": 0.038526
+   },
+   {
+    "origin": 2023,
+    "market": "IT",
+    "year": 2025,
+    "key": "PHEV",
+    "actual": 0.064492,
+    "model": 0.053553,
+    "naiveLast": 0.044085,
+    "naiveTrend": 0.039844
+   },
+   {
+    "origin": 2023,
+    "market": "IT",
+    "year": 2025,
+    "key": "FHEV",
+    "actual": 0.198293,
+    "model": 0.170826,
+    "naiveLast": 0.162584,
+    "naiveTrend": 0.194885
+   },
+   {
+    "origin": 2023,
+    "market": "NL",
+    "year": 2024,
+    "key": "BEV",
+    "actual": 0.346474,
+    "model": 0.308954,
+    "naiveLast": 0.308231,
+    "naiveTrend": 0.362992
+   },
+   {
+    "origin": 2023,
+    "market": "NL",
+    "year": 2024,
+    "key": "PHEV",
+    "actual": 0.138302,
+    "model": 0.150988,
+    "naiveLast": 0.127321,
+    "naiveTrend": 0.142943
+   },
+   {
+    "origin": 2023,
+    "market": "NL",
+    "year": 2024,
+    "key": "FHEV",
+    "actual": 0.182921,
+    "model": 0.157665,
+    "naiveLast": 0.158321,
+    "naiveTrend": 0.165461
+   },
+   {
+    "origin": 2023,
+    "market": "NL",
+    "year": 2025,
+    "key": "BEV",
+    "actual": 0.402395,
+    "model": 0.302579,
+    "naiveLast": 0.308231,
+    "naiveTrend": 0.417754
+   },
+   {
+    "origin": 2023,
+    "market": "NL",
+    "year": 2025,
+    "key": "PHEV",
+    "actual": 0.18928,
+    "model": 0.173508,
+    "naiveLast": 0.127321,
+    "naiveTrend": 0.158566
+   },
+   {
+    "origin": 2023,
+    "market": "NL",
+    "year": 2025,
+    "key": "FHEV",
+    "actual": 0.17142,
+    "model": 0.15854,
+    "naiveLast": 0.158321,
+    "naiveTrend": 0.172602
+   },
+   {
+    "origin": 2023,
+    "market": "BE",
+    "year": 2024,
+    "key": "BEV",
+    "actual": 0.284875,
+    "model": 0.223229,
+    "naiveLast": 0.195699,
+    "naiveTrend": 0.263954
+   },
+   {
+    "origin": 2023,
+    "market": "BE",
+    "year": 2024,
+    "key": "PHEV",
+    "actual": 0.148593,
+    "model": 0.199126,
+    "naiveLast": 0.210433,
+    "naiveTrend": 0.253318
+   },
+   {
+    "origin": 2023,
+    "market": "BE",
+    "year": 2024,
+    "key": "FHEV",
+    "actual": 0.051132,
+    "model": 0.063332,
+    "naiveLast": 0.042439,
+    "naiveTrend": 0.049529
+   },
+   {
+    "origin": 2023,
+    "market": "BE",
+    "year": 2025,
+    "key": "BEV",
+    "actual": 0.346816,
+    "model": 0.246826,
+    "naiveLast": 0.195699,
+    "naiveTrend": 0.332209
+   },
+   {
+    "origin": 2023,
+    "market": "BE",
+    "year": 2025,
+    "key": "PHEV",
+    "actual": 0.095436,
+    "model": 0.19076,
+    "naiveLast": 0.210433,
+    "naiveTrend": 0.296203
+   },
+   {
+    "origin": 2023,
+    "market": "BE",
+    "year": 2025,
+    "key": "FHEV",
+    "actual": 0.062354,
+    "model": 0.079814,
+    "naiveLast": 0.042439,
+    "naiveTrend": 0.05662
+   }
+  ],
+  "summary": {
+   "model": 0.028532,
+   "naiveLast": 0.033667,
+   "naiveTrend": 0.035294,
+   "byKey": {
+    "BEV": {
+     "model": 0.036158,
+     "naiveLast": 0.047633,
+     "naiveTrend": 0.03389
+    },
+    "PHEV": {
+     "model": 0.02842,
+     "naiveLast": 0.027383,
+     "naiveTrend": 0.048054
+    },
+    "FHEV": {
+     "model": 0.021019,
+     "naiveLast": 0.025984,
+     "naiveTrend": 0.023939
+    }
+   },
+   "byMarket": {
+    "DE": {
+     "model": 0.029738,
+     "naiveLast": 0.032113,
+     "naiveTrend": 0.059361
+    },
+    "FR": {
+     "model": 0.020113,
+     "naiveLast": 0.031622,
+     "naiveTrend": 0.026893
+    },
+    "ES": {
+     "model": 0.0192,
+     "naiveLast": 0.022406,
+     "naiveTrend": 0.018517
+    },
+    "IT": {
+     "model": 0.015256,
+     "naiveLast": 0.01342,
+     "naiveTrend": 0.026168
+    },
+    "NL": {
+     "model": 0.033263,
+     "naiveLast": 0.039994,
+     "naiveTrend": 0.035558
+    },
+    "BE": {
+     "model": 0.053623,
+     "naiveLast": 0.062444,
+     "naiveTrend": 0.045269
+    }
+   }
+  },
+  "params": {
+   "2021": {
+    "laggard": 0.671573,
+    "gaps": [
+     0.181836,
+     0.087598,
+     0.13766,
+     0.174702
+    ],
+    "gamma": {
+     "DE": 0.136725,
+     "FR": 0.017295,
+     "ES": 0.001568,
+     "IT": 0.003868,
+     "NL": 0.01725,
+     "BE": 0.041776
+    },
+    "sigma": 0.058611,
+    "novelty": {
+     "PHEV": 0.84595,
+     "FHEV": 0.314796
+    },
+    "appeal": {
+     "BEV": -0.087013,
+     "PHEV": 0.066283,
+     "FHEV": -0.102639
+    },
+    "tau": 0.086847,
+    "hurdle": 0.047352,
+    "lambda": 0.202855
+   },
+   "2022": {
+    "laggard": 0.729224,
+    "gaps": [
+     0.236917,
+     0.081414,
+     0.134896,
+     0.226289
+    ],
+    "gamma": {
+     "DE": 0.117855,
+     "FR": -0.036667,
+     "ES": -0.131457,
+     "IT": -0.140569,
+     "NL": -0.030968,
+     "BE": 0.094043
+    },
+    "sigma": 0.046477,
+    "novelty": {
+     "PHEV": 0.778465,
+     "FHEV": 0.258636
+    },
+    "appeal": {
+     "BEV": -0.11049,
+     "PHEV": 0.068245,
+     "FHEV": -0.128204
+    },
+    "tau": 0.130618,
+    "hurdle": 0.071117,
+    "lambda": 0.174785
+   },
+   "2023": {
+    "laggard": 0.655278,
+    "gaps": [
+     0.251113,
+     0.084373,
+     0.135068,
+     0.212735
+    ],
+    "gamma": {
+     "DE": 0.073196,
+     "FR": -0.050048,
+     "ES": -0.230292,
+     "IT": -0.214796,
+     "NL": 0.014561,
+     "BE": 0.126551
+    },
+    "sigma": 0.075655,
+    "novelty": {
+     "PHEV": 0.807248,
+     "FHEV": 0.144848
+    },
+    "appeal": {
+     "BEV": -0.084236,
+     "PHEV": 0.065343,
+     "FHEV": -0.182024
+    },
+    "tau": 0.174621,
+    "hurdle": 0.055795,
+    "lambda": 0.199729
+   }
+  }
+ }
+}

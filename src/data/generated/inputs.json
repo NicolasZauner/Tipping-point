@@ -5941,6 +5941,21 @@
     "high": 0.0295,
     "note": "Cars in use: 49,098,685. Read from a copy of the ACEA PDF; the publication page is the source."
    },
+   "nationalCo2PriceInFuel": {
+    "value": 55,
+    "unit": "EUR per t CO2 (2025)",
+    "method": "data",
+    "source": {
+     "title": "Brennstoffemissionshandelsgesetz (BEHG), §10 price path",
+     "publisher": "Bundesministerium der Justiz",
+     "url": "https://www.gesetze-im-internet.de/behg/__10.html"
+    },
+    "retrieved": "2026-12-01",
+    "confidence": "high",
+    "low": 55,
+    "high": 65,
+    "note": "Germany's national CO2 price (BEHG) was €55/t in 2025 and is already in the 2025 fuel price; ETS2 replaces it, so only the difference is added from 2028."
+   },
    "marginalIncomeTax": {
     "value": 0.42,
     "unit": "share",
@@ -6241,6 +6256,21 @@
     "low": 0.0215,
     "high": 0.0225,
     "note": "Cars in use: 39,258,632. Read from a copy of the ACEA PDF; the publication page is the source."
+   },
+   "nationalCo2PriceInFuel": {
+    "value": 0,
+    "unit": "EUR per t CO2 (2025)",
+    "method": "assumption",
+    "source": {
+     "title": "Tipping Point assumption, set by the builder for Nico's review",
+     "publisher": "Tipping Point",
+     "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+    },
+    "retrieved": "2026-12-01",
+    "confidence": "low",
+    "low": 0,
+    "high": 45,
+    "note": "No national CO2 price that ETS2 replaces; ETS2 comes on top. France's carbon component in TICPE may be adjusted when ETS2 starts (doubt D15)."
    },
    "marginalIncomeTax": {
     "value": 0.3,
@@ -6543,6 +6573,21 @@
     "high": 0.0065,
     "note": "Cars in use: 26,020,504. Read from a copy of the ACEA PDF; the publication page is the source."
    },
+   "nationalCo2PriceInFuel": {
+    "value": 0,
+    "unit": "EUR per t CO2 (2025)",
+    "method": "assumption",
+    "source": {
+     "title": "Tipping Point assumption, set by the builder for Nico's review",
+     "publisher": "Tipping Point",
+     "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+    },
+    "retrieved": "2026-12-01",
+    "confidence": "low",
+    "low": 0,
+    "high": 0,
+    "note": "No national CO2 price that ETS2 replaces; ETS2 comes on top. France's carbon component in TICPE may be adjusted when ETS2 starts (doubt D15)."
+   },
    "marginalIncomeTax": {
     "value": 0.37,
     "unit": "share",
@@ -6843,6 +6888,21 @@
     "low": 0.0045,
     "high": 0.0055,
     "note": "Cars in use: 40,915,229. Read from a copy of the ACEA PDF; the publication page is the source."
+   },
+   "nationalCo2PriceInFuel": {
+    "value": 0,
+    "unit": "EUR per t CO2 (2025)",
+    "method": "assumption",
+    "source": {
+     "title": "Tipping Point assumption, set by the builder for Nico's review",
+     "publisher": "Tipping Point",
+     "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+    },
+    "retrieved": "2026-12-01",
+    "confidence": "low",
+    "low": 0,
+    "high": 0,
+    "note": "No national CO2 price that ETS2 replaces; ETS2 comes on top. France's carbon component in TICPE may be adjusted when ETS2 starts (doubt D15)."
    },
    "marginalIncomeTax": {
     "value": 0.38,
@@ -7145,6 +7205,21 @@
     "high": 0.0495,
     "note": "Cars in use: 9,413,692. Read from a copy of the ACEA PDF; the publication page is the source."
    },
+   "nationalCo2PriceInFuel": {
+    "value": 0,
+    "unit": "EUR per t CO2 (2025)",
+    "method": "assumption",
+    "source": {
+     "title": "Tipping Point assumption, set by the builder for Nico's review",
+     "publisher": "Tipping Point",
+     "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+    },
+    "retrieved": "2026-12-01",
+    "confidence": "low",
+    "low": 0,
+    "high": 0,
+    "note": "No national CO2 price that ETS2 replaces; ETS2 comes on top. France's carbon component in TICPE may be adjusted when ETS2 starts (doubt D15)."
+   },
    "marginalIncomeTax": {
     "value": 0.3748,
     "unit": "share",
@@ -7445,6 +7520,21 @@
     "low": 0.0295,
     "high": 0.0305,
     "note": "Cars in use: 5,963,882. Read from a copy of the ACEA PDF; the publication page is the source."
+   },
+   "nationalCo2PriceInFuel": {
+    "value": 0,
+    "unit": "EUR per t CO2 (2025)",
+    "method": "assumption",
+    "source": {
+     "title": "Tipping Point assumption, set by the builder for Nico's review",
+     "publisher": "Tipping Point",
+     "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+    },
+    "retrieved": "2026-12-01",
+    "confidence": "low",
+    "low": 0,
+    "high": 0,
+    "note": "No national CO2 price that ETS2 replaces; ETS2 comes on top. France's carbon component in TICPE may be adjusted when ETS2 starts (doubt D15)."
    },
    "marginalIncomeTax": {
     "value": 0.45,

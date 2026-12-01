@@ -127,22 +127,36 @@ const GH_NODES = 48;
 
 function soft(ls: Line[], mu: number, sigma: number, tau: number): Shares {
   const { x, w } = gaussHermite(GH_NODES);
-  const s = zero();
-  const u = new Array<number>(ls.length);
-  for (let i = 0; i < GH_NODES; i++) {
-    const t = mu + Math.SQRT2 * sigma * (x[i] as number);
-    let mx = -Infinity;
-    ls.forEach((l, j) => {
-      u[j] = (l.slope * t + l.icept) / tau;
-      mx = Math.max(mx, u[j] as number);
-    });
-    let den = 0;
-    for (let j = 0; j < ls.length; j++) den += Math.exp((u[j] as number) - mx);
-    const wi = (w[i] as number) / Math.sqrt(Math.PI);
-    ls.forEach((l, j) => {
-      s[l.k] += (wi * Math.exp((u[j] as number) - mx)) / den;
-    });
+  const n = ls.length;
+  const slope = new Float64Array(n);
+  const icept = new Float64Array(n);
+  const acc = new Float64Array(n);
+  const u = new Float64Array(n);
+  for (let j = 0; j < n; j++) {
+    slope[j] = (ls[j] as Line).slope / tau;
+    icept[j] = (ls[j] as Line).icept / tau;
   }
+  const scale = Math.SQRT2 * sigma;
+  const norm = 1 / Math.sqrt(Math.PI);
+  for (let i = 0; i < GH_NODES; i++) {
+    const t = mu + scale * (x[i] as number);
+    let mx = -Infinity;
+    for (let j = 0; j < n; j++) {
+      const v = (slope[j] as number) * t + (icept[j] as number);
+      u[j] = v;
+      if (v > mx) mx = v;
+    }
+    let den = 0;
+    for (let j = 0; j < n; j++) {
+      const e = Math.exp((u[j] as number) - mx);
+      u[j] = e;
+      den += e;
+    }
+    const wi = ((w[i] as number) * norm) / den;
+    for (let j = 0; j < n; j++) acc[j] = (acc[j] as number) + wi * (u[j] as number);
+  }
+  const s = zero();
+  for (let j = 0; j < n; j++) s[(ls[j] as Line).k] = acc[j] as number;
   return s;
 }
 
