@@ -30,7 +30,7 @@ export const PRIOR_SD = {
   noveltyPHEV: 0.2,
   noveltyFHEV: 0.1,
   appeal: 0.1,
-  appealBevMarket: 0.1,
+  bevCharging: 0.05,
   tau: 0.02,
   hurdle: 0.05,
   lambda: 0.2,
@@ -39,7 +39,7 @@ export const PRIOR_SD = {
 
 const logit = (p: number) => Math.log(p / (1 - p));
 const expit = (z: number) => 1 / (1 + Math.exp(-z));
-export const N_PARAMS = 27;
+export const N_PARAMS = 22;
 
 /** Natural parameters to the unconstrained vector the optimiser moves in. */
 export function toVector(p: Params): number[] {
@@ -57,7 +57,7 @@ export function toVector(p: Params): number[] {
     Math.log(p.hurdle),
     logit(p.lambda),
     logit(p.pullForward),
-    ...MARKETS.map((m) => p.appealBevMarket[m]),
+    p.bevCharging,
   ];
 }
 
@@ -74,10 +74,7 @@ export function fromVector(x: number[]): Params {
     hurdle: Math.exp(g(18)),
     lambda: expit(g(19)),
     pullForward: expit(g(20)),
-    appealBevMarket: Object.fromEntries(MARKETS.map((m, i) => [m, g(21 + i)])) as Record<
-      Market,
-      number
-    >,
+    bevCharging: g(21),
   };
 }
 
@@ -95,7 +92,7 @@ export function penalty(p: Params): number {
   t += sq(p.hurdle, PRIOR.hurdle, PRIOR_SD.hurdle);
   t += sq(p.lambda, PRIOR.lambda, PRIOR_SD.lambda);
   t += sq(p.pullForward, PRIOR.pullForward, PRIOR_SD.pullForward);
-  for (const m of MARKETS) t += sq(p.appealBevMarket[m], 0, PRIOR_SD.appealBevMarket);
+  t += sq(p.bevCharging, PRIOR.bevCharging, PRIOR_SD.bevCharging);
   return t;
 }
 

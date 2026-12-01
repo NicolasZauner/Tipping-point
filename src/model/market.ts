@@ -14,6 +14,7 @@ import {
   type Powertrain,
   type VehicleClass,
 } from "../domain/types";
+import { CHARGING_INDEX } from "./charging";
 import { groupShares, type Shares } from "./choice";
 import { leverValue } from "./levers";
 import {
@@ -33,9 +34,9 @@ export type Params = {
   sigma: number;
   novelty: { FHEV: number; PHEV: number };
   appeal: { FHEV: number; PHEV: number; BEV: number };
-  /** Market-specific BEV preference on top of the shared BEV appeal: what costs and adopter
-   * groups don't explain (charging network, familiarity, years of incentives). Added 1 Dec 2026. */
-  appealBevMarket: Record<Market, number>;
+  /** BEV preference per unit of the market's charging-density index (src/model/charging.ts):
+   * what costs and adopter groups don't explain. Added 1 Dec 2026. */
+  bevCharging: number;
   tau: number;
   hurdle: number;
   lambda: number;
@@ -52,7 +53,7 @@ export const PRIOR: Params = {
   sigma: 0.08,
   novelty: { FHEV: 0.2, PHEV: 0.6 },
   appeal: { FHEV: 0, PHEV: 0, BEV: 0 },
-  appealBevMarket: { DE: 0, FR: 0, ES: 0, IT: 0, NL: 0, BE: 0 },
+  bevCharging: 0,
   tau: 0.03,
   hurdle: 0.08,
   lambda: 0.6,
@@ -88,7 +89,7 @@ export function equilibrium(
   const out: Shares = { ICE: 0, FHEV: 0, PHEV: 0, BEV: 0 };
   const choice = {
     novelty: { ICE: 0, FHEV: p.novelty.FHEV, PHEV: p.novelty.PHEV, BEV: 1 },
-    appeal: { ICE: 0, ...p.appeal, BEV: p.appeal.BEV + (p.appealBevMarket?.[m] ?? 0) },
+    appeal: { ICE: 0, ...p.appeal, BEV: p.appeal.BEV + (p.bevCharging ?? 0) * CHARGING_INDEX[m] },
     tau: p.tau,
   };
   for (const g of ADOPTER_GROUPS) {

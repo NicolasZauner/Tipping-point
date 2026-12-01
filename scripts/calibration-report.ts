@@ -65,11 +65,7 @@ const flat = (p: Params): [string, number, number][] => [
   ["no-home hurdle", p.hurdle, PRIOR_SD.hurdle],
   ["adjustment speed λ", p.lambda, PRIOR_SD.lambda],
   ["pull-forward φ", p.pullForward ?? 0, PRIOR_SD.pullForward],
-  ...MARKETS.map((m): [string, number, number] => [
-    `BEV preference ${m}`,
-    p.appealBevMarket?.[m] ?? 0,
-    PRIOR_SD.appealBevMarket,
-  ]),
+  ["BEV preference per log charging density", p.bevCharging ?? 0, PRIOR_SD.bevCharging],
 ];
 const truth = flat(c.recovery.truth);
 const rec = flat(c.recovery.recovered);

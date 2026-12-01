@@ -87,6 +87,7 @@ const market = z
     corporateTax: P,
     youngCarExportRate: P,
     fleet2023: P,
+    publicChargingPoints2023: P,
     bevFleetShare2023: P,
     nationalCo2PriceInFuel: P,
   })

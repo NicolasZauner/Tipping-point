@@ -105,6 +105,8 @@ S = {
                "url": "https://lavoie.nl/onewebmedia/MiC%20Auto%2010_10_25%20CLICK%20DEF.pdf"},
     "rdw_brands": {"title": "Personenauto's op kenteken per merk naar registratiedatum (RDW open data)", "publisher": "AlleCijfers.nl, from RDW",
                    "url": "https://allecijfers.nl/nieuws/autoregistraties-per-merk/"},
+    "acea_charging": {"title": "Charging ahead: accelerating the roll-out of EU electric vehicle charging infrastructure (April 2024)", "publisher": "ACEA",
+                      "url": "https://www.acea.auto/files/Charging_ahead-Accelerating_the_roll-out_of_EU_electric_vehicle_charging_infrastructure.pdf"},
     "kba25": {"title": "Kfz-Zulassungen im Dezember 2025 - Jahresbilanz (KBA press release, republished)", "publisher": "Kraftfahrt-Bundesamt via kfz-auskunft.de",
               "url": "https://www.kfz-auskunft.de/news/32521.html"},
     "behg": {"title": "Brennstoffemissionshandelsgesetz (BEHG), §10 price path", "publisher": "Bundesministerium der Justiz",
@@ -489,6 +491,8 @@ def fleet_passport(m):
             "confidence": "high", "low": cars, "high": cars, "note": "ACEA, Vehicles on European roads (January 2025): passenger cars in use, 2023."}
 
 
+# Public charging points at the end of 2023 (ACEA, Charging ahead, April 2024).
+CHARGING_POINTS_2023 = {"DE": 120625, "FR": 119255, "ES": 30385, "IT": 41114, "NL": 144453, "BE": 44363}
 CORP_TAX = {"DE": 0.30, "FR": 0.25, "ES": 0.25, "IT": 0.24, "NL": 0.258, "BE": 0.25}
 EXPORT = {"DE": 0.05, "FR": 0.02, "ES": 0.01, "IT": 0.01, "NL": 0.04, "BE": 0.06}
 FLEET = json.loads((ROOT / "src/data/sources/acea-fleet.json").read_text())
@@ -545,6 +549,8 @@ for m in MARKETS:
         "corporateTax": assume(CORP_TAX[m], "share", "Statutory corporate tax rate (Germany including trade tax); sets the tax shield on company-car costs.", CORP_TAX[m] - 0.03, CORP_TAX[m] + 0.03, confidence="medium"),
         "youngCarExportRate": assume(EXPORT[m], "share of a cohort per year", "Net export of young used cars (lease returns). Germany's BEV fleet in 2023 is about 14% below the BEVs registered since 2018, which this explains.", 0.0, EXPORT[m] * 2 + 0.01),
         "fleet2023": fleet_passport(m),
+        "publicChargingPoints2023": passport(CHARGING_POINTS_2023[m], "public charging points, end of 2023", "acea_charging", confidence="high",
+                                             note="ACEA, Charging ahead (April 2024), public charging points per country at the end of 2023. Divided by the 2023 car fleet, it is the market's charging-density index for the BEV preference (model spec 3)."),
         "bevFleetShare2023": FLEET["bevFleetShare"][m]["2023"],
         "nationalCo2PriceInFuel": (passport(55, "EUR per t CO2 (2025)", "behg", note="Germany's national CO2 price (BEHG) was €55/t in 2025 and is already in the 2025 fuel price; ETS2 replaces it, so only the difference is added from 2028.", low=55, high=65)
                                    if m == "DE" else

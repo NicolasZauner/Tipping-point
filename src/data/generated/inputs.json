@@ -5926,6 +5926,21 @@
     "high": 49098685.0,
     "note": "ACEA, Vehicles on European roads (January 2025): passenger cars in use, 2023."
    },
+   "publicChargingPoints2023": {
+    "value": 120625,
+    "unit": "public charging points, end of 2023",
+    "method": "data",
+    "source": {
+     "title": "Charging ahead: accelerating the roll-out of EU electric vehicle charging infrastructure (April 2024)",
+     "publisher": "ACEA",
+     "url": "https://www.acea.auto/files/Charging_ahead-Accelerating_the_roll-out_of_EU_electric_vehicle_charging_infrastructure.pdf"
+    },
+    "retrieved": "2026-12-01",
+    "confidence": "high",
+    "low": 120625,
+    "high": 120625,
+    "note": "ACEA, Charging ahead (April 2024), public charging points per country at the end of 2023. Divided by the 2023 car fleet, it is the market's charging-density index for the BEV preference (model spec 3)."
+   },
    "bevFleetShare2023": {
     "value": 0.029,
     "unit": "share of cars in use",
@@ -6267,6 +6282,21 @@
     "low": 39258632.0,
     "high": 39258632.0,
     "note": "ACEA, Vehicles on European roads (January 2025): passenger cars in use, 2023."
+   },
+   "publicChargingPoints2023": {
+    "value": 119255,
+    "unit": "public charging points, end of 2023",
+    "method": "data",
+    "source": {
+     "title": "Charging ahead: accelerating the roll-out of EU electric vehicle charging infrastructure (April 2024)",
+     "publisher": "ACEA",
+     "url": "https://www.acea.auto/files/Charging_ahead-Accelerating_the_roll-out_of_EU_electric_vehicle_charging_infrastructure.pdf"
+    },
+    "retrieved": "2026-12-01",
+    "confidence": "high",
+    "low": 119255,
+    "high": 119255,
+    "note": "ACEA, Charging ahead (April 2024), public charging points per country at the end of 2023. Divided by the 2023 car fleet, it is the market's charging-density index for the BEV preference (model spec 3)."
    },
    "bevFleetShare2023": {
     "value": 0.022,
@@ -6610,6 +6640,21 @@
     "high": 26020504.0,
     "note": "ACEA, Vehicles on European roads (January 2025): passenger cars in use, 2023."
    },
+   "publicChargingPoints2023": {
+    "value": 30385,
+    "unit": "public charging points, end of 2023",
+    "method": "data",
+    "source": {
+     "title": "Charging ahead: accelerating the roll-out of EU electric vehicle charging infrastructure (April 2024)",
+     "publisher": "ACEA",
+     "url": "https://www.acea.auto/files/Charging_ahead-Accelerating_the_roll-out_of_EU_electric_vehicle_charging_infrastructure.pdf"
+    },
+    "retrieved": "2026-12-01",
+    "confidence": "high",
+    "low": 30385,
+    "high": 30385,
+    "note": "ACEA, Charging ahead (April 2024), public charging points per country at the end of 2023. Divided by the 2023 car fleet, it is the market's charging-density index for the BEV preference (model spec 3)."
+   },
    "bevFleetShare2023": {
     "value": 0.006,
     "unit": "share of cars in use",
@@ -6951,6 +6996,21 @@
     "low": 40915229.0,
     "high": 40915229.0,
     "note": "ACEA, Vehicles on European roads (January 2025): passenger cars in use, 2023."
+   },
+   "publicChargingPoints2023": {
+    "value": 41114,
+    "unit": "public charging points, end of 2023",
+    "method": "data",
+    "source": {
+     "title": "Charging ahead: accelerating the roll-out of EU electric vehicle charging infrastructure (April 2024)",
+     "publisher": "ACEA",
+     "url": "https://www.acea.auto/files/Charging_ahead-Accelerating_the_roll-out_of_EU_electric_vehicle_charging_infrastructure.pdf"
+    },
+    "retrieved": "2026-12-01",
+    "confidence": "high",
+    "low": 41114,
+    "high": 41114,
+    "note": "ACEA, Charging ahead (April 2024), public charging points per country at the end of 2023. Divided by the 2023 car fleet, it is the market's charging-density index for the BEV preference (model spec 3)."
    },
    "bevFleetShare2023": {
     "value": 0.005,
@@ -7294,6 +7354,21 @@
     "high": 9413692.0,
     "note": "ACEA, Vehicles on European roads (January 2025): passenger cars in use, 2023."
    },
+   "publicChargingPoints2023": {
+    "value": 144453,
+    "unit": "public charging points, end of 2023",
+    "method": "data",
+    "source": {
+     "title": "Charging ahead: accelerating the roll-out of EU electric vehicle charging infrastructure (April 2024)",
+     "publisher": "ACEA",
+     "url": "https://www.acea.auto/files/Charging_ahead-Accelerating_the_roll-out_of_EU_electric_vehicle_charging_infrastructure.pdf"
+    },
+    "retrieved": "2026-12-01",
+    "confidence": "high",
+    "low": 144453,
+    "high": 144453,
+    "note": "ACEA, Charging ahead (April 2024), public charging points per country at the end of 2023. Divided by the 2023 car fleet, it is the market's charging-density index for the BEV preference (model spec 3)."
+   },
    "bevFleetShare2023": {
     "value": 0.049,
     "unit": "share of cars in use",
@@ -7635,6 +7710,21 @@
     "low": 5963882.0,
     "high": 5963882.0,
     "note": "ACEA, Vehicles on European roads (January 2025): passenger cars in use, 2023."
+   },
+   "publicChargingPoints2023": {
+    "value": 44363,
+    "unit": "public charging points, end of 2023",
+    "method": "data",
+    "source": {
+     "title": "Charging ahead: accelerating the roll-out of EU electric vehicle charging infrastructure (April 2024)",
+     "publisher": "ACEA",
+     "url": "https://www.acea.auto/files/Charging_ahead-Accelerating_the_roll-out_of_EU_electric_vehicle_charging_infrastructure.pdf"
+    },
+    "retrieved": "2026-12-01",
+    "confidence": "high",
+    "low": 44363,
+    "high": 44363,
+    "note": "ACEA, Charging ahead (April 2024), public charging points per country at the end of 2023. Divided by the 2023 car fleet, it is the market's charging-density index for the BEV preference (model spec 3)."
    },
    "bevFleetShare2023": {
     "value": 0.03,
