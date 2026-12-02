@@ -44,9 +44,14 @@ describe("forecast facade", () => {
       }
     }
   });
-  it("leaves markets outside a one-market scenario at the base", () => {
+  it("moves markets outside a one-market scenario only through the shared CO2 pool", () => {
+    // Spain's bonus lowers the six-market CO2 a little, so carmakers' compliance pricing (pooled,
+    // M23) eases slightly everywhere; the other markets stay within 0.2 points of the base.
     const s2 = forecast(inp, "S2");
-    expect(s2.markets.DE.years).toEqual(base.markets.DE.years);
+    for (const [i, y] of s2.markets.DE.years.entries())
+      expect(Math.abs(y.shares.BEV - (base.markets.DE.years[i]?.shares.BEV ?? 0))).toBeLessThan(
+        0.002,
+      );
     expect(s2.markets.ES.years.find((y) => y.year === 2030)?.shares.BEV).toBeGreaterThan(
       base.markets.ES.years.find((y) => y.year === 2030)?.shares.BEV ?? 1,
     );

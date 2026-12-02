@@ -314,9 +314,9 @@ export const de: Record<Key, string> = {
   "market.note.zev": "Regel 2035",
   "market.readingNotes": "So liest man das",
   "market.read1":
-    "Die Prognose startet beim beobachteten Mix 2026 und bewegt sich auf den Mix zu, den Kosten und Adoptergruppen nahelegen. Sie wird schneller, je häufiger BEV auf der Straße sind (Nachahmung), so wie es die Märkte 2019 bis 2026 zeigen.",
+    "Die Prognose startet beim beobachteten Mix 2026 und bewegt sich auf den Mix zu, den Kosten und Adoptergruppen nahelegen. Sie wird schneller, je häufiger BEV auf der Straße sind (Nachahmung), und die Hersteller senken BEV-Preise, solange die sechs Märkte über dem EU-CO2-Ziel liegen, wie 2020/21 und 2025/26.",
   "market.read2":
-    "Angekündigte Förderenden ziehen Käufe vor: Das Jahr vor dem Ende steigt, das Jahr danach fällt ab. Nur mit Daten bis 2023 angepasst, trifft das Modell den deutschen Einbruch 2024 auf einen halben Punkt genau.",
+    "Angekündigte Förderenden ziehen Käufe vor: Das Jahr vor dem Ende steigt, das Jahr danach fällt ab. Nur mit Daten bis 2023 angepasst, trifft das Modell den deutschen Einbruch 2024 auf einen Punkt genau.",
   "market.read3":
     "Ab 2035 dürfen nach geltendem Recht nur emissionsfreie Autos verkauft werden; der Sprung auf 100 % ist also Recht, keine Nachfrageprognose. Szenario S5 zeigt den Markt ohne die Regel.",
   "outside.title": "Außensicht: {year}",

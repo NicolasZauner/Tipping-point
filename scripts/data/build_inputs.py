@@ -100,7 +100,7 @@ S = {
     "bnef_evo26": {"title": "BNEF forecast: global electric car market to grow by eleven per cent in 2026 (reporting BNEF's Electric Vehicle Outlook 2026)",
                    "publisher": "electrive (BloombergNEF)", "url": "https://www.electrive.com/2026/06/17/bnef-forecast-global-electric-car-market-to-grow-by-eleven-per-cent-in-2026/"},
     "now_cleanroom": {"title": "Cleanroom-Gespräche Pkw 2025: Hochlauf der Elektromobilität aus Sicht der Hersteller (Broschüre, 20.04.2026)",
-                      "publisher": "NOW GmbH, Nationale Leitstelle Ladeinfrastruktur, for the Federal Ministry of Transport",
+                      "publisher": "NOW GmbH",
                       "url": "https://nationale-leitstelle.de/wp-content/uploads/2026/04/260420_Broschuere_Cleanroom-Gespraeche.pdf"},
     "te_progress26": {"title": "EV progress report: EV sales and affordability are reaching a tipping point", "publisher": "Transport & Environment",
                       "url": "https://www.transportenvironment.org/articles/ev-progress-report-2026"},

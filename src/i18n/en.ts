@@ -303,9 +303,9 @@ export const en = {
   "market.note.zev": "2035 rule",
   "market.readingNotes": "How to read this",
   "market.read1":
-    "The forecast starts from the observed 2026 split and moves towards the mix that costs and adopter groups imply. It moves faster as BEVs become common on the road (imitation), which is what 2019-2026 says markets do.",
+    "The forecast starts from the observed 2026 split and moves towards the mix that costs and adopter groups imply. It moves faster as BEVs become common on the road (imitation), and carmakers cut BEV prices while the six markets sit above the EU CO2 target, as they did in 2020-21 and 2025-26.",
   "market.read2":
-    "Announced grant ends pull purchases forward: the year before the end rises and the year after dips. Fitted on data to 2023 only, the model reproduces Germany's 2024 dip within half a point.",
+    "Announced grant ends pull purchases forward: the year before the end rises and the year after dips. Fitted on data to 2023 only, the model reproduces Germany's 2024 dip within a point.",
   "market.read3":
     "From 2035 only zero-emission cars can be sold under current law, so the step to 100% is legal, not a forecast of demand. Scenario S5 shows the market without the rule.",
   "outside.title": "Outside view: {year}",

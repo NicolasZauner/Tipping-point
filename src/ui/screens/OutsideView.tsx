@@ -129,19 +129,12 @@ export function OutsideView({ forecast, market }: { forecast: Forecast; market: 
                     strokeWidth={1}
                     vectorEffect="non-scaling-stroke"
                   />
-                  {range ? (
-                    <rect
-                      x={v.low * 100}
-                      width={(v.high - v.low) * 100}
-                      y={5}
-                      height={6}
-                      rx={3}
-                      fill="var(--fg-muted)"
-                      opacity={0.55}
-                    />
-                  ) : null}
                 </svg>
-                <Markers theirs={range ? null : v.value} mine={mine} />
+                <Markers
+                  theirs={range ? null : v.value}
+                  band={range ? [v.low, v.high] : null}
+                  mine={mine}
+                />
               </div>
               <p className="flex flex-wrap items-baseline gap-x-3 text-xs sm:justify-end">
                 <span>
@@ -168,10 +161,24 @@ export function OutsideView({ forecast, market }: { forecast: Forecast; market: 
 }
 
 /** The two markers, drawn as HTML so the dot and diamond keep their shape at any width. */
-function Markers({ theirs, mine }: { theirs: number | null; mine: number }) {
+function Markers({
+  theirs,
+  band,
+  mine,
+}: {
+  theirs: number | null;
+  band: [number, number] | null;
+  mine: number;
+}) {
   const at = (x: number) => ({ left: `${Math.min(100, Math.max(0, x * 100))}%` });
   return (
     <div className="pointer-events-none absolute inset-0">
+      {band ? (
+        <span
+          className="absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-[var(--fg-muted)] opacity-60"
+          style={{ left: `${band[0] * 100}%`, width: `${(band[1] - band[0]) * 100}%` }}
+        />
+      ) : null}
       {theirs !== null ? (
         <span
           className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--fg-muted)] ring-2 ring-[var(--surface)]"
