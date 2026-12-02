@@ -150,10 +150,16 @@ in 2030) where the others expect it to fall.
 - **C7 Compliance simplifications.** Six markets stand in for the EU pool; no anticipation of the
   2030 step; 2025-27 averaging, 2020 phase-in and super-credits ignored; ψ is one number for all
   years (identified mainly by 2020-21 and 2025-26).
-- **C8 PHEVs keep growing** (Germany 11% in 2026 to 18% in 2030, Netherlands 22% to 28%) against
-  every outside forecast. The utility-factor change makes them weaker for compliance but they stay
-  below the 2025-29 target, so they get a small discount until 2030. Candidate fix: real-world
-  PHEV fuel use in the TCO (company drivers), or a PHEV appeal trend. Needs Nico's call.
+- **C8 PHEVs keep growing** (Germany 11% in 2026 to 17% in 2030, Netherlands 22% to 29%) against
+  every outside forecast. Diagnosed 2 Dec 2026: not the fuel cost, since real-world electric
+  driving is already in the TCO (20% of km for company PHEVs, 45% private with a home charger,
+  ICCT). The model sits above observed PHEV shares in Germany (fitted 13.1, 14.9 and 15.8% for
+  2024-26 against 6.8, 10.9 and 11.1%) and Belgium (13.8% against 6.0% in 2026), so equilibrium
+  PHEV shares are too high there, and partial adjustment pulls the forecast up towards them. The
+  likely cause is that company-car rules are one value for all years: Belgium's deductibility
+  reforms from July 2023 and Germany's PHEV conditions for the 0.5% rule (50 g/km or 60 km range to
+  2024, 80 km from 2025) aren't in the data. Fix: time-varying company-car rules, about a day of
+  research; parked for v1.1 with the full-year 2026 data (Nico, 2 Dec 2026). Model frozen.
 - **C9 S5 now models the Automotive Package** (proposal, not law): no 2035 rule and compliance
   pricing at 60% from 2030 (assumption for the 2030-32 averaging). The 60% is a judgement.
 - S1 hindcast: Germany 2024 14.2% against 13.5% (was 13.9%). Goal seek S2: €3,870 for 20% (was
