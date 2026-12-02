@@ -5,6 +5,7 @@ import type { Inputs } from "../data/inputs";
 import {
   ADOPTER_GROUPS,
   BUYER_TYPES,
+  MARKETS,
   POWERTRAINS,
   VEHICLE_CLASSES,
   type AdopterGroup,
@@ -185,6 +186,18 @@ export function observedCo2(inp: Inputs, m: Market, s: Shares, year: number): nu
   return total;
 }
 
+/** Volume-weighted compliance CO2 of the six markets' observed registrations in a year. */
+export function observedPooledCo2(inp: Inputs, year: number): number {
+  let num = 0;
+  let den = 0;
+  for (const m of MARKETS) {
+    const tot = observedRow(inp, m, year)?.total ?? 0;
+    num += tot * observedCo2(inp, m, observedShares(inp, m, year), year);
+    den += tot;
+  }
+  return den > 0 ? num / den : 0;
+}
+
 /**
  * Raking (iterative proportional fitting): adjust cell shares so that, weighted, they match the
  * target split exactly while every cell still sums to 1 and zeros stay zero.
@@ -244,6 +257,8 @@ export type RunOptions = {
   params: Params;
   diff: readonly LeverChange[];
   groupSizes: GroupSizes;
+  /** Six-market new-car CO2 by year for the forecast years (see RatioPath.pooledPrev). */
+  pooledCo2?: Readonly<Record<number, number>>;
 };
 
 /** Raw effective ratios (no hurdle) for each year and cell; they don't depend on the fitted
@@ -267,6 +282,11 @@ export type RatioPath = {
   slope: Record<string, Record<Powertrain, number | null>>;
   /** New-car CO2 in the year before the start (null before 2018); same on every step. */
   co2Before: number | null;
+  /** Average new-car CO2 of the six markets in the year before (volume-weighted): observed to
+   * 2026, then from a pooled forecast pass (`pooledCo2Path`). The EU target binds each
+   * carmaker's pool, so pricing pressure is common to all markets; null falls back to this
+   * market's own last-year CO2. */
+  pooledPrev: number | null;
 }[];
 
 /** Share of the car fleet renewed each year (a car lives about 15 years): exposure is the
@@ -301,7 +321,9 @@ function adjustCells(
     const ratios: Record<string, Record<Powertrain, number | null>> = {};
     // Shadow price per g/km (real EUR) from last year's new-car CO2 against this year's target.
     const shadow =
-      (p.compliance ?? 0) * step.premium * pressure(prevCo2, step.target, step.fullGap);
+      (p.compliance ?? 0) *
+      step.premium *
+      pressure(step.pooledPrev ?? prevCo2, step.target, step.fullGap);
     for (const [id, raw] of Object.entries(step.ratios)) {
       const r = shadow > 0 && !step.zev ? compliancePriced(raw, step, id, shadow) : { ...raw };
       if (id.endsWith("/private-no-home") && r.BEV !== null) r.BEV *= 1 + hurdle;
@@ -466,6 +488,7 @@ export function ratioPath(
   from: number,
   to: number,
   diff: readonly LeverChange[],
+  pooled?: Readonly<Record<number, number>>,
 ): { path: RatioPath; tco: Record<string, CellTco>[] } {
   const path: RatioPath = [];
   const tcos: Record<string, CellTco>[] = [];
@@ -518,6 +541,10 @@ export function ratioPath(
       co2,
       slope,
       co2Before,
+      pooledPrev:
+        y - 1 >= 2018 && y - 1 <= OBSERVED_TO
+          ? observedPooledCo2(inp, y - 1)
+          : (pooled?.[y - 1] ?? null),
     });
     tcos.push(tcoBy);
   }
@@ -530,7 +557,7 @@ export function ratioPath(
 export function runMarket(inp: Inputs, m: Market, o: RunOptions): YearResult[] {
   const w = cellWeights(inp, m);
   const mk = inp.markets[m];
-  const { path, tco } = ratioPath(inp, m, o.from, o.to, o.diff);
+  const { path, tco } = ratioPath(inp, m, o.from, o.to, o.diff, o.pooledCo2);
   const sim = simulateCells(path, o.params, o.groupSizes, w, m, observedShares(inp, m, o.from));
   return sim.map((step, i) => {
     const y = o.from + i;
@@ -569,6 +596,44 @@ export function runMarket(inp: Inputs, m: Market, o: RunOptions): YearResult[] {
       tco: tco[i] as Record<string, CellTco>,
     };
   });
+}
+
+/**
+ * Six-market new-car CO2 by forecast year, volume-weighted, for the pooled compliance pressure.
+ * Two passes: the first lets each market use its own CO2 after 2026, the second uses the pooled
+ * path of the first (the pressure is lagged a year and saturates, so a second pass settles it;
+ * the change from a third is below 0.1 g/km in the base).
+ */
+export function pooledCo2Path(
+  inp: Inputs,
+  diff: readonly LeverChange[],
+  params: Params,
+  groupSizes: (m: Market) => GroupSizes,
+  to = 2040,
+  passes = 2,
+): Record<number, number> {
+  let pooled: Record<number, number> = {};
+  for (let pass = 0; pass < passes; pass++) {
+    const num: Record<number, number> = {};
+    const den: Record<number, number> = {};
+    for (const m of MARKETS)
+      for (const r of runMarket(inp, m, {
+        from: OBSERVED_TO,
+        to,
+        params,
+        diff,
+        groupSizes: groupSizes(m),
+        pooledCo2: pooled,
+      })) {
+        num[r.year] = (num[r.year] ?? 0) + r.total * r.fleetCo2;
+        den[r.year] = (den[r.year] ?? 0) + r.total;
+      }
+    const next: Record<number, number> = {};
+    for (const y of Object.keys(num).map(Number))
+      if (y > OBSERVED_TO) next[y] = (num[y] ?? 0) / (den[y] || 1);
+    pooled = next;
+  }
+  return pooled;
 }
 
 export const weightedShares = weighted;

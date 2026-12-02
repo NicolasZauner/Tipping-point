@@ -154,13 +154,14 @@ The net price of powertrain k in class c moves by
 
 ```latex
 \Delta p_{c,k,y} = s_{m,y}\,(g_{c,k,y} - T_y), \qquad
-s_{m,y} = \psi\, P^{real}_{m,y}\, \min\!\Big(1, \max\!\Big(0, \tfrac{\overline{\mathrm{CO_2}}_{m,y-1} - T_y}{G}\Big)\Big)
+s_{m,y} = \psi\, P^{real}_{m,y}\, \min\!\Big(1, \max\!\Big(0, \tfrac{\overline{\mathrm{CO_2}}_{EU6,y-1} - T_y}{G}\Big)\Big)
 ```
 
 with T_y the target in force (115.1 g/km WLTP for 2020-2024, 93.6 for 2025-2029, 49.5 for
 2030-2034, 0 from 2035), g the compliance CO2 (PHEVs at each year's official utility factor,
-Euro 6e-bis), last year's new-car CO2 of the market from the simulation (observed in the year
-before the start), G = 10 g/km the gap at which pricing is at full pass-through, and ψ ∈ (0, 1)
+Euro 6e-bis), last year's new-car CO2 of the six markets together, volume-weighted (observed to
+2026, then from a forecast pass of all six markets, repeated once so the pooled path is
+consistent), G = 10 g/km the gap at which pricing is at full pass-through, and ψ ∈ (0, 1)
 the share of the premium passed into prices, calibrated (prior 0.3, sd 0.2). P is HICP-deflated
 to 2025 and eroded by 2% a year after 2025, because the €95 is nominal. Only s matters for
 choices: the price gap between two powertrains is s·(g_a − g_b) whatever the target.
@@ -171,8 +172,14 @@ the effective ratio becomes (e_k + a_k Δp_k)/(1 + a_ICE Δp_ICE), with a_k the 
 of net price divided by the ICE TCO. A unit test checks that this equals re-pricing the cars and
 recomputing the TCO. The `co2-pressure` lever scales s (S5 uses 0.6 from 2030).
 
-Simplifications (flag C7): the pressure uses the market's own CO2, while the target binds each
-carmaker's EU pool (pricing is set Europe-wide in reality); the 2025-2027 averaging, the 2020
+The pressure is pooled because the target binds each carmaker's EU-wide fleet, so the same
+shadow price applies in every market; markets differ in how buyers respond. A first version used
+each market's own CO2 and the calibration rejected it (pass-through at its prior's edge, worse
+fit): Italy and Spain had the highest CO2 in 2020 and didn't move. Observed pooled CO2 gives full
+pressure in 2020 and 2021, almost none in 2022 to 2024 and full again in 2025 and 2026, the
+pattern of the BEV stall and restart.
+
+Simplifications (flag C7): six markets stand in for the EU pool; the 2025-2027 averaging, the 2020
 phase-in and the 2020-2022 super-credits are ignored; carmakers don't price ahead of a target
 step.
 

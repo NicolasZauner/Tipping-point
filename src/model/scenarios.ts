@@ -14,7 +14,14 @@ import {
 import { backtestForecast } from "./calibrate";
 import { groupSizesFor } from "./groups";
 import { LEVERS, type LeverKey } from "./levers";
-import { OBSERVED_TO, PRIOR, runMarket, type Params, type YearResult } from "./market";
+import {
+  OBSERVED_TO,
+  PRIOR,
+  pooledCo2Path,
+  runMarket,
+  type Params,
+  type YearResult,
+} from "./market";
 
 type CalibrationFile = { params?: Params; backtest?: { params?: Record<string, Params> } };
 const cal = calibration as unknown as CalibrationFile;
@@ -135,6 +142,7 @@ export function runScenario(
   if (!s) throw new Error(`unknown scenario ${id}`);
   if (s.kind === "hindcast") throw new Error("S1 is a hindcast; read it from the backtest");
   const diff = [...s.diff(inp), ...extra];
+  const pooledCo2 = pooledCo2Path(inp, diff, params, groupSizesFor, to);
   const out: Partial<ScenarioRun> = {};
   for (const m of s.markets)
     out[m] = runMarket(inp, m, {
@@ -143,6 +151,7 @@ export function runScenario(
       params,
       diff,
       groupSizes: groupSizesFor(m),
+      pooledCo2,
     });
   return out;
 }
@@ -217,6 +226,8 @@ export function seekSpainBonus(
         ),
       ),
     );
+  // Spain is a sixth of the pool: its bonus barely moves pooled CO2, so the base path is held.
+  const pooledCo2 = pooledCo2Path(inp, [], params, groupSizesFor, year);
   const bev = (eur: number) => {
     const r = runMarket(inp, "ES", {
       from: OBSERVED_TO,
@@ -224,6 +235,7 @@ export function seekSpainBonus(
       params,
       diff: diffFor(eur),
       groupSizes: groupSizesFor("ES"),
+      pooledCo2,
     });
     return (r.at(-1) as YearResult).shares.BEV;
   };
@@ -273,6 +285,9 @@ export function sensitivity(
   year: number,
   params: Params = CALIBRATED,
 ): Swing[] {
+  // One market's lever held against the base pooled CO2 (a one-market change moves the pool a
+  // little; the swing is that market's own response).
+  const pooledCo2 = pooledCo2Path(inp, [], params, groupSizesFor, year);
   const at = (diff: LeverChange[]) => {
     const r = runMarket(inp, m, {
       from: OBSERVED_TO,
@@ -280,6 +295,7 @@ export function sensitivity(
       params,
       diff,
       groupSizes: groupSizesFor(m),
+      pooledCo2,
     });
     return (r.at(-1) as YearResult).shares.BEV;
   };

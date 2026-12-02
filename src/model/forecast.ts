@@ -18,6 +18,7 @@ import {
   observedCo2,
   observedRow,
   observedShares,
+  pooledCo2Path,
   ratioPath,
   registrationsPath,
   runMarket,
@@ -79,6 +80,13 @@ export function marketForecast(
   m: Market,
   diff: readonly LeverChange[],
   params: Params = CALIBRATED,
+  pooled: Readonly<Record<number, number>> = pooledCo2Path(
+    inp,
+    diff,
+    params,
+    groupSizesFor,
+    TO_YEAR,
+  ),
 ): MarketForecast {
   const run = runMarket(inp, m, {
     from: OBSERVED_TO,
@@ -86,6 +94,7 @@ export function marketForecast(
     params,
     diff,
     groupSizes: groupSizesFor(m),
+    pooledCo2: pooled,
   });
   const years: MarketYear[] = [];
   for (let y = FROM_YEAR; y < OBSERVED_TO; y++) {
@@ -118,7 +127,7 @@ export function marketForecast(
     return { year: s.year, total: s.total, shares, afirKw: s.afirKw };
   });
 
-  const { path } = ratioPath(inp, m, FROM_YEAR, TO_YEAR, diff);
+  const { path } = ratioPath(inp, m, FROM_YEAR, TO_YEAR, diff, pooled);
   const bevRatio = {} as MarketForecast["bevRatio"];
   const parityYear = {} as MarketForecast["parityYear"];
   for (const b of BUYER_TYPES) {
@@ -143,7 +152,8 @@ export function forecast(
 ): Forecast {
   const diff = scenarioDiff(inp, scenario);
   const markets = {} as Record<Market, MarketForecast>;
-  for (const m of MARKETS) markets[m] = marketForecast(inp, m, diff, params);
+  const pooled = pooledCo2Path(inp, diff, params, groupSizesFor, TO_YEAR);
+  for (const m of MARKETS) markets[m] = marketForecast(inp, m, diff, params, pooled);
   return { scenario, markets };
 }
 
