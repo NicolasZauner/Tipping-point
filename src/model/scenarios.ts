@@ -89,15 +89,16 @@ export const SCENARIOS: ScenarioDef[] = [
         change("vehicle-price", 0.85, { powertrain: "BEV", vehicleClass: c }, [2027, 2040]),
       ),
   },
-  // S5 2035 softened: the 90% target keeps non-BEVs on sale after 2035; OEM compliance discounts
-  // on BEVs shrink (BEV prices 5% higher from 2030).
+  // S5 Automotive Package (Commission proposal, Dec 2025; not law): the 90% target keeps
+  // non-BEVs on sale after 2035, and 2030-2032 averaging plus banking lets carmakers price less
+  // hard for compliance (compliance pricing at 60% of current law from 2030, M23).
   {
     id: "S5",
     markets: MARKETS,
     kind: "forecast",
     diff: () => [
       change("zero-emission-year", 2051, {}, [2026, 2040]),
-      change("vehicle-price", 1.05, { powertrain: "BEV" }, [2030, 2040]),
+      change("co2-pressure", 0.6, {}, [2030, 2040]),
     ],
   },
   // S6 The Middle East conflict persists: fuel stays at its 2026 level through 2030 instead of

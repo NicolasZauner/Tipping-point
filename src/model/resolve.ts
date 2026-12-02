@@ -507,6 +507,40 @@ export function cellTco(inp: Inputs, diff: readonly LeverChange[], k: CellKey): 
   return out;
 }
 
+/**
+ * How much each powertrain's TCO moves per euro of net list price (VAT, insurance, residual
+ * value, benefit in kind and the company tax shield all follow the price; grants and registration
+ * taxes are held). TCO is linear in these, so one finite step is exact. Used to turn the CO2
+ * compliance shadow price, a change in net price, into a change in TCO (M23).
+ */
+export function cellPriceSlope(
+  inp: Inputs,
+  diff: readonly LeverChange[],
+  k: CellKey,
+): Record<Pt, number | null> {
+  const out = {} as Record<Pt, number | null>;
+  const eps = 0.01;
+  for (const pt of POWERTRAINS) {
+    const i = tcoInput(inp, diff, k, pt);
+    const net = netPrice(inp, diff, k, pt);
+    if (!i || net === null) {
+      out[pt] = null;
+      continue;
+    }
+    const j: TcoInput = {
+      ...i,
+      price: i.price * (1 + eps),
+      insurancePerYear: i.insurancePerYear * (1 + eps),
+      residualBase: i.residualBase * (1 + eps),
+      company: i.company
+        ? { ...i.company, bikPerYear: i.company.bikPerYear.map((b) => b * (1 + eps)) }
+        : null,
+    };
+    out[pt] = (tco(j).total - tco(i).total) / (eps * net);
+  }
+  return out;
+}
+
 /** Effective ratios e_k = TCO_k / TCO_ICE, with the BEV hurdle for private buyers without a
  * home charger (model spec section 2). */
 export function effectiveRatios(

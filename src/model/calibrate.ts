@@ -36,11 +36,12 @@ export const PRIOR_SD = {
   hurdle: 0.05,
   lambda: 0.2,
   pullForward: 0.1,
+  compliance: 0.2,
 };
 
 const logit = (p: number) => Math.log(p / (1 - p));
 const expit = (z: number) => 1 / (1 + Math.exp(-z));
-export const N_PARAMS = 23;
+export const N_PARAMS = 24;
 
 /** Natural parameters to the unconstrained vector the optimiser moves in. */
 export function toVector(p: Params): number[] {
@@ -60,6 +61,7 @@ export function toVector(p: Params): number[] {
     logit(p.pullForward),
     p.bevCharging,
     Math.log(Math.max(1e-6, p.imitation)),
+    logit(Math.min(0.999, Math.max(0.001, p.compliance ?? PRIOR.compliance))),
   ];
 }
 
@@ -78,6 +80,7 @@ export function fromVector(x: number[]): Params {
     pullForward: expit(g(20)),
     bevCharging: g(21),
     imitation: Math.exp(g(22)),
+    compliance: expit(g(23)),
   };
 }
 
@@ -97,6 +100,7 @@ export function penalty(p: Params): number {
   t += sq(p.pullForward, PRIOR.pullForward, PRIOR_SD.pullForward);
   t += sq(p.bevCharging, PRIOR.bevCharging, PRIOR_SD.bevCharging);
   t += sq(p.imitation, PRIOR.imitation, PRIOR_SD.imitation);
+  t += sq(p.compliance ?? PRIOR.compliance, PRIOR.compliance, PRIOR_SD.compliance);
   return t;
 }
 

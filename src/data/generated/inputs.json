@@ -5745,6 +5745,149 @@
     "low": 0,
     "high": 9.4,
     "note": "100% reduction from 2035 under current law; scenario S5 uses the proposed 90%."
+   },
+   "2020": {
+    "value": 115.1,
+    "unit": "g/km WLTP, EU fleet",
+    "method": "data",
+    "source": {
+     "title": "CO2 performance of new passenger cars in Europe (indicator)",
+     "publisher": "European Environment Agency",
+     "url": "https://www.eea.europa.eu/ims/co2-performance-of-new-passenger"
+    },
+    "retrieved": "2026-12-01",
+    "confidence": "high",
+    "low": 110.1,
+    "high": 115.1,
+    "note": "2020-2024: the 95 g/km NEDC target, about 115.1 g/km in WLTP terms (EEA). Phase-in (95% of cars in 2020) and super-credits ignored (flag C7)."
+   },
+   "2019": {
+    "value": 157.5,
+    "unit": "g/km WLTP, EU fleet",
+    "method": "derived",
+    "source": {
+     "title": "CO2 performance of new passenger cars in Europe (indicator)",
+     "publisher": "European Environment Agency",
+     "url": "https://www.eea.europa.eu/ims/co2-performance-of-new-passenger"
+    },
+    "retrieved": "2026-12-01",
+    "confidence": "high",
+    "low": 150.0,
+    "high": 160.0,
+    "from": [
+     "130 g/km NEDC 2015-2019 target",
+     "WLTP/NEDC ratio 115.1/95"
+    ],
+    "note": "2015-2019: 130 g/km NEDC scaled by the EEA's WLTP/NEDC ratio for the 95 g target; not binding for any market."
+   }
+  },
+  "co2Compliance": {
+   "excessPremium": {
+    "value": 95,
+    "unit": "EUR per g/km per car (nominal)",
+    "method": "data",
+    "source": {
+     "title": "Regulation (EU) 2019/631, consolidated text of 9 July 2025 (incl. Regulation (EU) 2025/1214, 2025-2027 averaging)",
+     "publisher": "EUR-Lex",
+     "url": "https://eur-lex.europa.eu/eli/reg/2019/631/2025-07-09/eng/pdf"
+    },
+    "retrieved": "2026-12-01",
+    "confidence": "high",
+    "low": 95,
+    "high": 95,
+    "note": "Excess-emissions premium, Regulation (EU) 2019/631 Art. 8; fixed in nominal euros, deflated in the model."
+   },
+   "fullPressureGap": {
+    "value": 10.0,
+    "unit": "g/km above target",
+    "method": "assumption",
+    "source": {
+     "title": "Tipping Point assumption, set by the builder for Nico's review",
+     "publisher": "Tipping Point",
+     "url": "https://github.com/NicolasZauner/Tipping-point/blob/main/docs/data-report.md"
+    },
+    "retrieved": "2026-12-01",
+    "confidence": "low",
+    "low": 5.0,
+    "high": 20.0,
+    "note": "Gap between last year's new-car CO2 and this year's target at which carmakers price at the full pass-through; below it pressure falls linearly to zero (mix management, pooling and credits close small gaps)."
+   },
+   "inflation": {
+    "value": 0.02,
+    "unit": "per year",
+    "method": "assumption",
+    "source": {
+     "title": "The ECB's monetary policy strategy statement (2% inflation target)",
+     "publisher": "European Central Bank",
+     "url": "https://www.ecb.europa.eu/home/search/review/html/ecb.strategyreview_monpol_strategy_statement.en.html"
+    },
+    "retrieved": "2026-12-01",
+    "confidence": "medium",
+    "low": 0.01,
+    "high": 0.03,
+    "note": "Erodes the nominal €95 premium after 2025."
+   },
+   "phevUfFactor": {
+    "2025": {
+     "value": 1.25,
+     "unit": "x pre-2025 official PHEV CO2",
+     "method": "assumption",
+     "source": {
+      "title": "Commission Regulation (EU) 2023/443 amending Regulation (EU) 2017/1151 (Euro 6e-bis, PHEV utility factors)",
+      "publisher": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/443/oj"
+     },
+     "retrieved": "2026-12-01",
+     "confidence": "medium",
+     "low": 1.1,
+     "high": 1.5,
+     "note": "New types only in 2025: about a quarter of PHEV registrations at the new factor."
+    },
+    "2026": {
+     "value": 2.0,
+     "unit": "x pre-2025 official PHEV CO2",
+     "method": "assumption",
+     "source": {
+      "title": "Update of PHEV utility factors: analysis",
+      "publisher": "Transport & Environment",
+      "url": "https://transportenvironment.org/uploads/files/TE-Anlaysis_-Update-of-PHEV-utility-factors-1.pdf"
+     },
+     "retrieved": "2026-12-01",
+     "confidence": "medium",
+     "low": 1.7,
+     "high": 2.2,
+     "note": "Euro 6e-bis for all new cars: +39 g/km on about 37 g/km (T&E)."
+    },
+    "2027": {
+     "value": 2.2,
+     "unit": "x pre-2025 official PHEV CO2",
+     "method": "assumption",
+     "source": {
+      "title": "Commission Regulation (EU) 2023/443 amending Regulation (EU) 2017/1151 (Euro 6e-bis, PHEV utility factors)",
+      "publisher": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/443/oj"
+     },
+     "retrieved": "2026-12-01",
+     "confidence": "medium",
+     "low": 2.0,
+     "high": 2.5,
+     "note": "Euro 6e-bis-FCM for new types only."
+    },
+    "2028": {
+     "value": 2.7,
+     "unit": "x pre-2025 official PHEV CO2",
+     "method": "assumption",
+     "source": {
+      "title": "Plug-in hybrids 2025: policy brief (utility factor regimes and real-world gap)",
+      "publisher": "Oeko-Institut / Fraunhofer ISI",
+      "url": "https://www.oeko.de/fileadmin/oekodoc/PHEV2025_Policy_Brief_EN_final.pdf"
+     },
+     "retrieved": "2026-12-01",
+     "confidence": "medium",
+     "low": 2.3,
+     "high": 3.0,
+     "note": "Euro 6e-bis-FCM for all new cars: the real-world gap falls from >300% to about 40% (Oeko/Fraunhofer), so official values rise to about 2.7x."
+    }
    }
   }
  },
@@ -9380,5 +9523,117 @@
    },
    "confidence": "low"
   }
- }
+ },
+ "benchmarks": [
+  {
+   "id": "bnef-de",
+   "scope": "DE",
+   "metric": "plugin",
+   "year": 2030,
+   "basis": "forecast",
+   "value": {
+    "value": 0.58,
+    "unit": "share of new cars, BEV + PHEV",
+    "method": "data",
+    "source": {
+     "title": "BNEF forecast: global electric car market to grow by eleven per cent in 2026 (reporting BNEF's Electric Vehicle Outlook 2026)",
+     "publisher": "electrive (BloombergNEF)",
+     "url": "https://www.electrive.com/2026/06/17/bnef-forecast-global-electric-car-market-to-grow-by-eleven-per-cent-in-2026/"
+    },
+    "retrieved": "2026-12-01",
+    "confidence": "high",
+    "low": 0.58,
+    "high": 0.58,
+    "note": "BNEF Electric Vehicle Outlook 2026, as reported by electrive."
+   }
+  },
+  {
+   "id": "bnef-fr",
+   "scope": "FR",
+   "metric": "plugin",
+   "year": 2030,
+   "basis": "forecast",
+   "value": {
+    "value": 0.51,
+    "unit": "share of new cars, BEV + PHEV",
+    "method": "data",
+    "source": {
+     "title": "BNEF forecast: global electric car market to grow by eleven per cent in 2026 (reporting BNEF's Electric Vehicle Outlook 2026)",
+     "publisher": "electrive (BloombergNEF)",
+     "url": "https://www.electrive.com/2026/06/17/bnef-forecast-global-electric-car-market-to-grow-by-eleven-per-cent-in-2026/"
+    },
+    "retrieved": "2026-12-01",
+    "confidence": "high",
+    "low": 0.51,
+    "high": 0.51,
+    "note": "BNEF Electric Vehicle Outlook 2026, as reported by electrive."
+   }
+  },
+  {
+   "id": "now-de",
+   "scope": "DE",
+   "metric": "bev",
+   "year": 2030,
+   "basis": "carmakers",
+   "value": {
+    "value": 0.6,
+    "unit": "share of new cars, BEV",
+    "method": "data",
+    "source": {
+     "title": "Cleanroom-Gespräche Pkw 2025: Hochlauf der Elektromobilität aus Sicht der Hersteller (Broschüre, 20.04.2026)",
+     "publisher": "NOW GmbH, Nationale Leitstelle Ladeinfrastruktur, for the Federal Ministry of Transport",
+     "url": "https://nationale-leitstelle.de/wp-content/uploads/2026/04/260420_Broschuere_Cleanroom-Gespraeche.pdf"
+    },
+    "retrieved": "2026-12-01",
+    "confidence": "medium",
+    "low": 0.6,
+    "high": 0.6,
+    "note": "Carmakers' own plans (survey July to September 2025): about 1.8 million BEVs; PHEVs fall to about 225,000."
+   }
+  },
+  {
+   "id": "te-eu",
+   "scope": "EU",
+   "metric": "bev",
+   "year": 2030,
+   "basis": "forecast",
+   "value": {
+    "value": 0.525,
+    "unit": "share of new cars, BEV",
+    "method": "data",
+    "source": {
+     "title": "EV progress report: EV sales and affordability are reaching a tipping point",
+     "publisher": "Transport & Environment",
+     "url": "https://www.transportenvironment.org/articles/ev-progress-report-2026"
+    },
+    "retrieved": "2026-12-01",
+    "confidence": "high",
+    "low": 0.45,
+    "high": 0.6,
+    "note": "EU, current CO2 rules (three-year averaging ends 2027)."
+   }
+  },
+  {
+   "id": "te-eu-package",
+   "scope": "EU",
+   "metric": "bev",
+   "year": 2030,
+   "basis": "forecast",
+   "value": {
+    "value": 0.4,
+    "unit": "share of new cars, BEV",
+    "method": "data",
+    "source": {
+     "title": "EV progress report: EV sales and affordability are reaching a tipping point",
+     "publisher": "Transport & Environment",
+     "url": "https://www.transportenvironment.org/articles/ev-progress-report-2026"
+    },
+    "retrieved": "2026-12-01",
+    "confidence": "high",
+    "low": 0.3,
+    "high": 0.5,
+    "note": "EU, if the proposed five-year averaging for 2030 becomes law."
+   }
+  }
+ ]
 }

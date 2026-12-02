@@ -59,6 +59,24 @@ test("market screen: KPIs, tabs, table view and a scenario switch", async ({ pag
   expect(errors).toEqual([]);
 });
 
+test("market screen shows the outside view with sources, per market", async ({ page }) => {
+  const errors = noErrors(page);
+  await page.goto(`${served}#/market`);
+  const view = page.getByTestId("outside-view");
+  await expect(view).toContainText("Outside view: 2030", { timeout: 20_000 });
+  await expect(page.getByTestId("outside-bnef-de")).toContainText("58%");
+  await expect(page.getByTestId("outside-now-de")).toContainText("60%");
+  await expect(page.getByTestId("outside-te-eu")).toContainText("45% to 60%");
+  await expect(view.getByRole("link", { name: "Transport & Environment" }).first()).toHaveAttribute(
+    "href",
+    /transportenvironment\.org/,
+  );
+  await page.getByTestId("market-picker").getByRole("radio", { name: "Italy" }).click();
+  await expect(view).toContainText("None of these sources publishes a 2030 figure for Italy");
+  await expect(page.getByTestId("outside-bnef-de")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
 test("TCO lab recomputes when class and buyer change", async ({ page }) => {
   const errors = noErrors(page);
   await page.goto(`${file}#/tco`);

@@ -191,13 +191,35 @@ export const inputsSchema = z
         afirKwPerPhev: P,
         dieselShareTrend: P,
         dieselLitresFactor: P,
-        euCo2Target: z.object({ "2025": P, "2030": P, "2035": P }).strict(),
+        euCo2Target: z.object({ "2019": P, "2020": P, "2025": P, "2030": P, "2035": P }).strict(),
+        /** Carmakers' CO2 compliance pricing (model spec 4, M23). */
+        co2Compliance: z
+          .object({
+            excessPremium: P,
+            fullPressureGap: P,
+            inflation: P,
+            phevUfFactor: z.object({ "2025": P, "2026": P, "2027": P, "2028": P }).strict(),
+          })
+          .strict(),
       })
       .strict(),
     markets: byMarket(market),
     taxes: byMarket(z.object({ registration: taxTable, annual: taxTable }).strict()),
     taxNotes: byMarket(z.string()),
     grants: z.array(grant),
+    /** Other forecasts, for the outside view on the Market screen; the model never reads them. */
+    benchmarks: z.array(
+      z
+        .object({
+          id: z.string(),
+          scope: z.enum(["DE", "FR", "ES", "IT", "NL", "BE", "EU"]),
+          metric: z.enum(["bev", "plugin"]),
+          year: z.number().int(),
+          basis: z.enum(["forecast", "carmakers"]),
+          value: P,
+        })
+        .strict(),
+    ),
     companyCars: byMarket(
       z
         .object({

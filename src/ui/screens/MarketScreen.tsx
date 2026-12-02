@@ -6,7 +6,15 @@ import { TimeChart, type TimeSeries } from "../charts/TimeChart";
 import { compact, dec, int, pct } from "../lib/format";
 import { useApp } from "../state/app";
 import { useForecast } from "../state/forecast";
-import { CO2_TARGET_2025, CO2_TARGET_2030, Kpi, MarketPicker, PageHeader } from "./shared";
+import { OutsideView } from "./OutsideView";
+import {
+  CO2_TARGET_2020,
+  CO2_TARGET_2025,
+  CO2_TARGET_2030,
+  Kpi,
+  MarketPicker,
+  PageHeader,
+} from "./shared";
 
 // Headline years stop before the 2035 rule; the step to 100% BEV is law, not demand.
 const HEADLINE_TO = 2034;
@@ -321,6 +329,12 @@ export function MarketScreen() {
               ]}
               steps={[
                 {
+                  from: 2020,
+                  to: 2024.99,
+                  value: CO2_TARGET_2020,
+                  label: t("market.targetLabel", { value: dec(lang, CO2_TARGET_2020, 1) }),
+                },
+                {
                   from: 2025,
                   to: 2029.99,
                   value: CO2_TARGET_2025,
@@ -342,6 +356,8 @@ export function MarketScreen() {
           <p className="mt-2 max-w-prose text-xs text-muted">{t("market.co2Note")}</p>
         </Tabs.Content>
       </Tabs.Root>
+
+      <OutsideView forecast={entry.data} market={market} />
 
       <section className="grid gap-3 text-sm md:grid-cols-3" aria-label={t("market.readingNotes")}>
         {(["read1", "read2", "read3"] as const).map((k) => (

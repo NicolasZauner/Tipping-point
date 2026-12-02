@@ -11,6 +11,7 @@ import { useT, type Key } from "../../i18n";
 import { loadInputs } from "../../data/inputs";
 
 const inp = loadInputs();
+export const CO2_TARGET_2020 = inp.common.euCo2Target["2020"]?.value ?? 115.1;
 export const CO2_TARGET_2025 = inp.common.euCo2Target["2025"]?.value ?? 93.6;
 export const CO2_TARGET_2030 = inp.common.euCo2Target["2030"]?.value ?? 49.5;
 

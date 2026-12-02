@@ -63,7 +63,8 @@ export const en = {
   "scenario.S4": "China price war",
   "scenario.S4.point": "BEV prices 15% lower from 2027: who tips first",
   "scenario.S5": "2035 softened",
-  "scenario.S5.point": "No zero-emission rule in 2035, and smaller BEV discounts",
+  "scenario.S5.point":
+    "The proposed Automotive Package: no zero-emission rule in 2035, softer 2030 pricing",
   "scenario.S6": "Conflict persists",
   "scenario.S6.point": "Fuel stays at its 2026 level until 2030",
 
@@ -191,7 +192,7 @@ export const en = {
     "From 2030, company BEVs get a €5,000 cost advantage in all six markets, a stand-in for the proposed EU rules on corporate fleets.",
   "scenario.S4.detail": "Small and medium BEVs cost 15% less from 2027 in every market.",
   "scenario.S5.detail":
-    "The 2035 zero-emission rule is dropped and BEV prices rise 5% from 2030 as carmakers discount less.",
+    "The Commission's Automotive Package (proposed Dec 2025, not law): non-BEVs stay on sale after 2035, and averaging over 2030 to 2032 lets carmakers price for CO2 compliance at 60% of current-law strength from 2030.",
   "scenario.S6.detail":
     "Fuel stays at its 2026 level until 2030 instead of easing; ETS2 still starts in 2028.",
   "theme.label": "Theme: {theme}. Change",
@@ -281,7 +282,7 @@ export const en = {
     "Line chart of the public charging power {market} needs under AFIR, 2018 to 2040.",
   "market.chart.co2": "{market}: average CO2 of new cars",
   "market.chart.co2Sub":
-    "WLTP grams per km, weighted by the forecast mix, against the EU fleet targets.",
+    "WLTP grams per km as they count for the EU targets (plug-in hybrids at each year's official utility factor), weighted by the forecast mix.",
   "market.chart.co2Aria":
     "Line chart of {market}'s average new-car CO2, {value} g/km in 2030, against the EU targets.",
   "market.co2": "New-car CO2",
@@ -291,7 +292,7 @@ export const en = {
   "market.target": "EU fleet target",
   "market.targetLabel": "EU target {value}",
   "market.co2Note":
-    "The EU target applies to each carmaker's sales across the EU, not to a country. The gap shows how far demand alone falls short; carmakers close it with prices and mix, which this model doesn't simulate.",
+    "The EU target applies to each carmaker's sales across the EU, not to a country. While a market sits above it, the model has carmakers cut BEV prices and raise ICE prices, the more so the larger last year's gap (CO2 compliance pricing).",
   "market.fleetTotal": "Cars in use",
   "market.afir": "AFIR power",
   "market.afirShort": "AFIR",
@@ -307,6 +308,26 @@ export const en = {
     "Announced grant ends pull purchases forward: the year before the end rises and the year after dips. Fitted on data to 2023 only, the model reproduces Germany's 2024 dip within half a point.",
   "market.read3":
     "From 2035 only zero-emission cars can be sold under current law, so the step to 100% is legal, not a forecast of demand. Scenario S5 shows the market without the rule.",
+  "outside.title": "Outside view: {year}",
+  "outside.lead":
+    "Other published forecasts next to ours, same year and same measure. They use their own data and methods, so a gap is a question to look into, not an error.",
+  "outside.legendTheirs": "Other forecast (bar: its range)",
+  "outside.legendOurs": "This model, current scenario",
+  "outside.theirs": "Theirs",
+  "outside.ours": "Ours",
+  "outside.range": "{low} to {high}",
+  "outside.gap": "{value} pts",
+  "outside.inside": "inside their range",
+  "outside.scopeEU": "EU (ours: six markets by volume)",
+  "outside.metric.bev": "BEV share",
+  "outside.metric.plugin": "BEV + PHEV share",
+  "outside.note.bnef-de": "BloombergNEF Electric Vehicle Outlook 2026, via",
+  "outside.note.bnef-fr": "BloombergNEF Electric Vehicle Outlook 2026, via",
+  "outside.note.now-de": "Carmakers' own plans, survey for the transport ministry (2025), by",
+  "outside.note.te-eu": "Current CO2 rules, by",
+  "outside.note.te-eu-package": "If the proposed 2030 averaging becomes law, by",
+  "outside.none":
+    "None of these sources publishes a 2030 figure for {market}; the EU rows still apply.",
   "tco.title": "TCO lab",
   "tco.lead":
     "What a car costs over the holding period, part by part, for one market, class and buyer. The ratio to the petrol car is what drives the forecast: below 1, the alternative costs less.",

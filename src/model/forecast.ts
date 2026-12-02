@@ -6,7 +6,6 @@ import {
   BUYER_TYPES,
   MARKETS,
   POWERTRAINS,
-  VEHICLE_CLASSES,
   type BuyerType,
   type LeverChange,
   type Market,
@@ -16,6 +15,7 @@ import type { Shares } from "./choice";
 import { groupSizesFor } from "./groups";
 import {
   OBSERVED_TO,
+  observedCo2,
   observedRow,
   observedShares,
   ratioPath,
@@ -68,25 +68,6 @@ export const TO_YEAR = 2040;
 const zero = (): Shares => ({ ICE: 0, FHEV: 0, PHEV: 0, BEV: 0 });
 const sum = (s: Shares) => POWERTRAINS.reduce((a, k) => a + s[k], 0);
 
-/** Average new-car CO2 from an observed powertrain split, using each powertrain's class-mix
- * weighted WLTP value (history years, where the model has no cell split). */
-function observedCo2(inp: Inputs, m: Market, s: Shares): number {
-  const mix = inp.markets[m].classMix;
-  let total = 0;
-  for (const k of POWERTRAINS) {
-    let num = 0;
-    let den = 0;
-    for (const c of VEHICLE_CLASSES) {
-      const v = inp.vehicles[c][k];
-      if (!v) continue;
-      num += mix[c].value * v.co2.value;
-      den += mix[c].value;
-    }
-    total += s[k] * (den > 0 ? num / den : 0);
-  }
-  return total;
-}
-
 export function scenarioDiff(inp: Inputs, scenario: ForecastScenario): LeverChange[] {
   const def = SCENARIOS.find((s) => s.id === scenario);
   if (!def) throw new Error(`unknown scenario ${scenario}`);
@@ -118,7 +99,7 @@ export function marketForecast(
       shares,
       volumes,
       total,
-      fleetCo2: observedCo2(inp, m, shares),
+      fleetCo2: observedCo2(inp, m, shares, y),
     });
   }
   for (const r of run)

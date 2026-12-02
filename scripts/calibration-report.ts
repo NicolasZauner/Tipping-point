@@ -36,6 +36,8 @@ const c = JSON.parse(readFileSync("src/data/generated/calibration.json", "utf8")
       model: number;
       naiveLast: number;
       naiveTrend: number;
+      recent?: Record<string, number>;
+      recentByMarket?: Record<string, Record<string, number>>;
       byKey: Record<string, Record<string, number>>;
       byMarket: Record<string, Record<string, number>>;
     };
@@ -67,6 +69,7 @@ const flat = (p: Params): [string, number, number][] => [
   ["pull-forward φ", p.pullForward ?? 0, PRIOR_SD.pullForward],
   ["BEV preference per log charging density", p.bevCharging ?? 0, PRIOR_SD.bevCharging],
   ["imitation κ", p.imitation ?? 0, PRIOR_SD.imitation],
+  ["CO2 compliance pass-through ψ", p.compliance ?? 0, PRIOR_SD.compliance],
 ];
 const truth = flat(c.recovery.truth);
 const rec = flat(c.recovery.recovered);
@@ -90,7 +93,7 @@ const s = c.backtest.summary;
 const lines = [
   "# Calibration results (generated)",
   "",
-  `Written by \`scripts/calibration-report.ts\` from \`src/data/generated/calibration.json\`${c.quick ? " (QUICK RUN, not final)" : ""}. Method in docs/model-spec.md sections 6 and 7: penalised least squares on BEV, PHEV and full-hybrid shares 2019-2026 in six markets (144 points; 2026 is ACEA's January to October, provisional; observation sd 1 point), 23 parameters, Nelder–Mead from ${c.settings.starts} seeded starts, ${c.settings.evalsPerStart} evaluations each.`,
+  `Written by \`scripts/calibration-report.ts\` from \`src/data/generated/calibration.json\`${c.quick ? " (QUICK RUN, not final)" : ""}. Method in docs/model-spec.md sections 6 and 7: penalised least squares on BEV, PHEV and full-hybrid shares 2019-2026 in six markets (144 points; 2026 is ACEA's January to October, provisional; observation sd 1 point), 24 parameters, Nelder–Mead from ${c.settings.starts} seeded starts, ${c.settings.evalsPerStart} evaluations each.`,
   "",
   "## Recovery test",
   "",
@@ -136,6 +139,11 @@ const lines = [
   "| | Model | Last value | Trend |",
   "| --- | --- | --- | --- |",
   `| All | ${pt(s.model)} | ${pt(s.naiveLast)} | ${pt(s.naiveTrend)} |`,
+  ...(s.recent
+    ? [
+        `| Origins 2023 to 2025 only | ${pt(s.recent.model ?? 0)} | ${pt(s.recent.naiveLast ?? 0)} | ${pt(s.recent.naiveTrend ?? 0)} |`,
+      ]
+    : []),
   ...Object.entries(s.byKey).map(
     ([k, v]) =>
       `| ${k} | ${pt(v.model ?? 0)} | ${pt(v.naiveLast ?? 0)} | ${pt(v.naiveTrend ?? 0)} |`,
@@ -144,6 +152,18 @@ const lines = [
     ([k, v]) =>
       `| ${k} | ${pt(v.model ?? 0)} | ${pt(v.naiveLast ?? 0)} | ${pt(v.naiveTrend ?? 0)} |`,
   ),
+  ...(s.recentByMarket
+    ? [
+        "",
+        "Origins 2023 to 2025 only (fits on five or more years, the regime the forecast runs in):",
+        "",
+        "| Market | Model | Last value |",
+        "| --- | --- | --- |",
+        ...Object.entries(s.recentByMarket).map(
+          ([k, v]) => `| ${k} | ${pt(v.model ?? 0)} | ${pt(v.naiveLast ?? 0)} |`,
+        ),
+      ]
+    : []),
   "",
 ];
 writeFileSync("docs/calibration-results.md", lines.join("\n"));

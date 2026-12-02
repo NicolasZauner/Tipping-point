@@ -85,6 +85,25 @@ S = {
                   "url": "https://theicct.org/publication/real-world-phev-use-jun22/"},
     "eu_co2": {"title": "Regulation (EU) 2023/851 amending Regulation (EU) 2019/631 (CO2 standards for new cars and vans)",
                "publisher": "EUR-Lex", "url": "https://eur-lex.europa.eu/eli/reg/2023/851/oj"},
+    "eu_co2_consol": {"title": "Regulation (EU) 2019/631, consolidated text of 9 July 2025 (incl. Regulation (EU) 2025/1214, 2025-2027 averaging)",
+                      "publisher": "EUR-Lex", "url": "https://eur-lex.europa.eu/eli/reg/2019/631/2025-07-09/eng/pdf"},
+    "eea_co2": {"title": "CO2 performance of new passenger cars in Europe (indicator)", "publisher": "European Environment Agency",
+                "url": "https://www.eea.europa.eu/ims/co2-performance-of-new-passenger"},
+    "eu_6ebis": {"title": "Commission Regulation (EU) 2023/443 amending Regulation (EU) 2017/1151 (Euro 6e-bis, PHEV utility factors)",
+                 "publisher": "EUR-Lex", "url": "https://eur-lex.europa.eu/eli/reg/2023/443/oj"},
+    "oeko_phev": {"title": "Plug-in hybrids 2025: policy brief (utility factor regimes and real-world gap)", "publisher": "Oeko-Institut / Fraunhofer ISI",
+                  "url": "https://www.oeko.de/fileadmin/oekodoc/PHEV2025_Policy_Brief_EN_final.pdf"},
+    "te_uf": {"title": "Update of PHEV utility factors: analysis", "publisher": "Transport & Environment",
+              "url": "https://transportenvironment.org/uploads/files/TE-Anlaysis_-Update-of-PHEV-utility-factors-1.pdf"},
+    "ecb_target": {"title": "The ECB's monetary policy strategy statement (2% inflation target)", "publisher": "European Central Bank",
+                   "url": "https://www.ecb.europa.eu/home/search/review/html/ecb.strategyreview_monpol_strategy_statement.en.html"},
+    "bnef_evo26": {"title": "BNEF forecast: global electric car market to grow by eleven per cent in 2026 (reporting BNEF's Electric Vehicle Outlook 2026)",
+                   "publisher": "electrive (BloombergNEF)", "url": "https://www.electrive.com/2026/06/17/bnef-forecast-global-electric-car-market-to-grow-by-eleven-per-cent-in-2026/"},
+    "now_cleanroom": {"title": "Cleanroom-Gespräche Pkw 2025: Hochlauf der Elektromobilität aus Sicht der Hersteller (Broschüre, 20.04.2026)",
+                      "publisher": "NOW GmbH, Nationale Leitstelle Ladeinfrastruktur, for the Federal Ministry of Transport",
+                      "url": "https://nationale-leitstelle.de/wp-content/uploads/2026/04/260420_Broschuere_Cleanroom-Gespraeche.pdf"},
+    "te_progress26": {"title": "EV progress report: EV sales and affordability are reaching a tipping point", "publisher": "Transport & Environment",
+                      "url": "https://www.transportenvironment.org/articles/ev-progress-report-2026"},
     "anfac25": {"title": "2025 cierra con 1.148.650 ventas de turismos (nota de prensa completa, diciembre 2025)", "publisher": "ANFAC",
                 "url": "https://anfac.com/wp-content/uploads/2026/01/Nota-de-Prensa-Completa-Diciembre-2025-1.pdf"},
     "unrae25": {"title": "Mercato Italia dicembre 2025 (comunicato stampa e infografica)", "publisher": "UNRAE",
@@ -423,6 +442,28 @@ common = {
         "2025": passport(93.6, "g/km WLTP, EU fleet", "eu_co2", note="2025-2029 target (15% below 2021), averaged over 2025-2027 after the 2025 amendment.", low=93.6, high=93.6),
         "2030": passport(49.5, "g/km WLTP, EU fleet", "eu_co2", note="2030-2034 target (55% below 2021).", low=49.5, high=49.5),
         "2035": passport(0, "g/km WLTP, EU fleet", "eu_co2", note="100% reduction from 2035 under current law; scenario S5 uses the proposed 90%.", low=0, high=9.4),
+        "2020": passport(115.1, "g/km WLTP, EU fleet", "eea_co2", note="2020-2024: the 95 g/km NEDC target, about 115.1 g/km in WLTP terms (EEA). Phase-in (95% of cars in 2020) and super-credits ignored (flag C7).", low=110.1, high=115.1),
+        "2019": passport(157.5, "g/km WLTP, EU fleet", "eea_co2", method="derived", frm=["130 g/km NEDC 2015-2019 target", "WLTP/NEDC ratio 115.1/95"], note="2015-2019: 130 g/km NEDC scaled by the EEA's WLTP/NEDC ratio for the 95 g target; not binding for any market.", low=150.0, high=160.0),
+    },
+    # Carmakers' CO2 compliance (model spec 4, added 2 Dec 2026, M23): above-target carmakers pay
+    # the excess-emissions premium, so they price as if each g/km of a car cost a shadow price up
+    # to that premium: cheaper BEVs, dearer ICEs.
+    "co2Compliance": {
+        "excessPremium": passport(95, "EUR per g/km per car (nominal)", "eu_co2_consol", note="Excess-emissions premium, Regulation (EU) 2019/631 Art. 8; fixed in nominal euros, deflated in the model."),
+        "fullPressureGap": assume(10.0, "g/km above target", "Gap between last year's new-car CO2 and this year's target at which carmakers price at the full pass-through; below it pressure falls linearly to zero (mix management, pooling and credits close small gaps).", 5.0, 20.0),
+        "inflation": passport(0.02, "per year", "ecb_target", method="assumption", confidence="medium", low=0.01, high=0.03, note="Erodes the nominal €95 premium after 2025."),
+        # Official PHEV CO2 relative to the pre-2025 utility factor, by registration year. Euro 6e-bis
+        # (dn 2,200 km) applies to new types from 2025 and all new cars from 2026; Euro 6e-bis-FCM
+        # (dn 4,260 km) to new types from 2027 and all from 2028. Official PHEV CO2 was about 37 g/km
+        # under the old factor; T&E puts the first step at +39 g/km (about 2x), Oeko/Fraunhofer the
+        # real-world gap at >300%, ~100% and ~40% for the three regimes, so the second step lands near
+        # 2.7x the old value.
+        "phevUfFactor": {
+            "2025": passport(1.25, "x pre-2025 official PHEV CO2", "eu_6ebis", method="assumption", confidence="medium", low=1.1, high=1.5, note="New types only in 2025: about a quarter of PHEV registrations at the new factor."),
+            "2026": passport(2.0, "x pre-2025 official PHEV CO2", "te_uf", method="assumption", confidence="medium", low=1.7, high=2.2, note="Euro 6e-bis for all new cars: +39 g/km on about 37 g/km (T&E)."),
+            "2027": passport(2.2, "x pre-2025 official PHEV CO2", "eu_6ebis", method="assumption", confidence="medium", low=2.0, high=2.5, note="Euro 6e-bis-FCM for new types only."),
+            "2028": passport(2.7, "x pre-2025 official PHEV CO2", "oeko_phev", method="assumption", confidence="medium", low=2.3, high=3.0, note="Euro 6e-bis-FCM for all new cars: the real-world gap falls from >300% to about 40% (Oeko/Fraunhofer), so official values rise to about 2.7x."),
+        },
     },
 }
 
@@ -781,6 +822,23 @@ inputs = {
     "grants": grants,
     "companyCars": company,
 }
+# ---------------------------------------------------------------- outside view (2 Dec 2026)
+# Other forecasts of 2030, shown next to ours on the Market screen. Not model inputs: nothing in
+# src/model reads them. Ranges keep the source's own low and high.
+benchmarks = [
+    {"id": "bnef-de", "scope": "DE", "metric": "plugin", "year": 2030, "basis": "forecast",
+     "value": passport(0.58, "share of new cars, BEV + PHEV", "bnef_evo26", note="BNEF Electric Vehicle Outlook 2026, as reported by electrive.")},
+    {"id": "bnef-fr", "scope": "FR", "metric": "plugin", "year": 2030, "basis": "forecast",
+     "value": passport(0.51, "share of new cars, BEV + PHEV", "bnef_evo26", note="BNEF Electric Vehicle Outlook 2026, as reported by electrive.")},
+    {"id": "now-de", "scope": "DE", "metric": "bev", "year": 2030, "basis": "carmakers",
+     "value": passport(0.60, "share of new cars, BEV", "now_cleanroom", confidence="medium", note="Carmakers' own plans (survey July to September 2025): about 1.8 million BEVs; PHEVs fall to about 225,000.")},
+    {"id": "te-eu", "scope": "EU", "metric": "bev", "year": 2030, "basis": "forecast",
+     "value": passport(0.525, "share of new cars, BEV", "te_progress26", low=0.45, high=0.60, note="EU, current CO2 rules (three-year averaging ends 2027).")},
+    {"id": "te-eu-package", "scope": "EU", "metric": "bev", "year": 2030, "basis": "forecast",
+     "value": passport(0.40, "share of new cars, BEV", "te_progress26", low=0.30, high=0.50, note="EU, if the proposed five-year averaging for 2030 becomes law.")},
+]
+inputs["benchmarks"] = benchmarks
+
 OUT_JSON.write_text(json.dumps(inputs, indent=1, ensure_ascii=False) + "\n")
 print("wrote", OUT_JSON.relative_to(ROOT))
 

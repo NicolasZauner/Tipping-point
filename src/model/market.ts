@@ -15,9 +15,11 @@ import {
   type VehicleClass,
 } from "../domain/types";
 import { CHARGING_INDEX } from "./charging";
+import { co2Target, complianceCo2, pressure, realPremium } from "./compliance";
 import { groupShares, type Shares } from "./choice";
 import { leverValue } from "./levers";
 import {
+  cellPriceSlope,
   cellTco,
   dayNumber,
   effectiveRatios,
@@ -47,6 +49,9 @@ export type Params = {
    * the road approximated from past registrations: λ_t = 1 − (1 − λ)·exp(−κ·exposure_t).
    * Added 1 Dec 2026. */
   imitation: number;
+  /** Share of the EU excess-emissions premium carmakers pass into prices when their fleet is
+   * above target (CO2 compliance pricing, model spec 4, M23). Added 2 Dec 2026. */
+  compliance: number;
 };
 
 /** Priors from model spec section 6; the starting point until TP P10 calibrates. */
@@ -63,6 +68,7 @@ export const PRIOR: Params = {
   lambda: 0.6,
   pullForward: 0.15,
   imitation: 5,
+  compliance: 0.3,
 };
 
 /** Group thresholds μ_g from the laggard threshold and the gaps, in ADOPTER_GROUPS order. */
@@ -160,6 +166,25 @@ export function observedShares(inp: Inputs, m: Market, y: number): Shares {
   };
 }
 
+/** Average compliance CO2 of an observed powertrain split, using each powertrain's class-mix
+ * weighted value (years where the model has no cell split). */
+export function observedCo2(inp: Inputs, m: Market, s: Shares, year: number): number {
+  const mix = inp.markets[m].classMix;
+  let total = 0;
+  for (const k of POWERTRAINS) {
+    let num = 0;
+    let den = 0;
+    for (const c of VEHICLE_CLASSES) {
+      const v = complianceCo2(inp, c, k, year);
+      if (v === null) continue;
+      num += mix[c].value * v;
+      den += mix[c].value;
+    }
+    total += s[k] * (den > 0 ? num / den : 0);
+  }
+  return total;
+}
+
 /**
  * Raking (iterative proportional fitting): adjust cell shares so that, weighted, they match the
  * target split exactly while every cell still sums to 1 and zeros stay zero.
@@ -232,6 +257,16 @@ export type RatioPath = {
   cuts: Record<string, GrantCut[]>;
   /** BEV exposure entering the start year (same on every step): see EXPOSURE_RATE. */
   exposureStart: number;
+  /** CO2 compliance (M23): the year's EU target, the premium in real euros times the
+   * co2-pressure lever, the gap at full pressure, per cell the compliance CO2 by powertrain and
+   * the TCO change per euro of net price divided by the ICE TCO. */
+  target: number;
+  premium: number;
+  fullGap: number;
+  co2: Record<string, Record<Powertrain, number | null>>;
+  slope: Record<string, Record<Powertrain, number | null>>;
+  /** New-car CO2 in the year before the start (null before 2018); same on every step. */
+  co2Before: number | null;
 }[];
 
 /** Share of the car fleet renewed each year (a car lives about 15 years): exposure is the
@@ -258,13 +293,17 @@ function adjustCells(
     ratios: Record<string, Record<Powertrain, number | null>>;
   }[] = [];
   let prev: Record<string, Shares> | null = null;
+  let prevCo2: number | null = path[0]?.co2Before ?? null;
   let exposure = path[0]?.exposureStart ?? 0;
   for (const step of path) {
     const hurdle = step.hurdleOverride ?? p.hurdle;
     const eq: Record<string, Shares> = {};
     const ratios: Record<string, Record<Powertrain, number | null>> = {};
+    // Shadow price per g/km (real EUR) from last year's new-car CO2 against this year's target.
+    const shadow =
+      (p.compliance ?? 0) * step.premium * pressure(prevCo2, step.target, step.fullGap);
     for (const [id, raw] of Object.entries(step.ratios)) {
-      const r = { ...raw };
+      const r = shadow > 0 && !step.zev ? compliancePriced(raw, step, id, shadow) : { ...raw };
       if (id.endsWith("/private-no-home") && r.BEV !== null) r.BEV *= 1 + hurdle;
       ratios[id] = r;
       eq[id] = step.zev ? { ...ZEV_ONLY } : equilibrium(r, sizes, p, m);
@@ -288,9 +327,46 @@ function adjustCells(
       }
     }
     prev = cells;
+    prevCo2 = cellsCo2(cells, step.co2, w);
     out.push({ cells, eq, ratios });
   }
   return out;
+}
+
+/** Ratios after carmakers move each net price by shadow × (CO2_k − target). */
+export function compliancePriced(
+  raw: Record<Powertrain, number | null>,
+  step: RatioPath[number],
+  id: string,
+  shadow: number,
+): Record<Powertrain, number | null> {
+  const co2 = step.co2[id];
+  const slope = step.slope[id];
+  if (!co2 || !slope) return { ...raw };
+  const delta = (k: Powertrain) => {
+    const c = co2[k];
+    const a = slope[k];
+    return c === null || a === null ? 0 : a * shadow * (c - step.target);
+  };
+  const ice = 1 + delta("ICE");
+  const out = {} as Record<Powertrain, number | null>;
+  for (const k of POWERTRAINS) {
+    const r = raw[k];
+    out[k] = r === null ? null : (r + delta(k)) / ice;
+  }
+  return out;
+}
+
+/** Average compliance CO2 of a year's non-tactical new cars (tactical ones follow the mix). */
+function cellsCo2(
+  cells: Record<string, Shares>,
+  co2: Record<string, Record<Powertrain, number | null>>,
+  w: Record<string, number>,
+): number {
+  let t = 0;
+  for (const [id, s] of Object.entries(cells))
+    for (const k of POWERTRAINS) t += (w[id] ?? 0) * s[k] * (co2[id]?.[k] ?? 0);
+  return t;
 }
 
 /** Move `delta` of share into (or out of) powertrain k, scaling the others so the cell sums to 1. */
@@ -399,15 +475,31 @@ export function ratioPath(
   for (let y = 2018; y < from; y++)
     exposureStart =
       (1 - EXPOSURE_RATE) * exposureStart + EXPOSURE_RATE * observedShares(inp, m, y).BEV;
+  const co2Before =
+    from - 1 >= 2018 ? observedCo2(inp, m, observedShares(inp, m, from - 1), from - 1) : null;
+  const fullGap = inp.common.co2Compliance.fullPressureGap.value;
   for (let y = from; y <= to; y++) {
     const ratios: Record<string, Record<Powertrain, number | null>> = {};
     const tcoBy: Record<string, CellTco> = {};
     const cuts: Record<string, GrantCut[]> = {};
+    const co2: Record<string, Record<Powertrain, number | null>> = {};
+    const slope: Record<string, Record<Powertrain, number | null>> = {};
     for (const c of CELLS) {
       const id = cellId(c);
       const key = { market: m, year: y, cls: c.cls, buyer: c.buyer };
       tcoBy[id] = cellTco(inp, diff, key);
       ratios[id] = effectiveRatios(tcoBy[id], c.buyer, 0);
+      const iceTotal = tcoBy[id].ICE?.total ?? 1;
+      const sl = cellPriceSlope(inp, diff, key);
+      const cs = {} as Record<Powertrain, number | null>;
+      const ss = {} as Record<Powertrain, number | null>;
+      for (const k of POWERTRAINS) {
+        cs[k] = complianceCo2(inp, c.cls, k, y);
+        const v = sl[k];
+        ss[k] = v === null ? null : v / iceTotal;
+      }
+      co2[id] = cs;
+      slope[id] = ss;
       const cc = grantCuts(inp, diff, key);
       if (cc.length) cuts[id] = cc;
     }
@@ -420,6 +512,12 @@ export function ratioPath(
       ratios,
       cuts,
       exposureStart,
+      target: co2Target(inp, y),
+      premium: realPremium(inp, m, y) * leverValue(diff, "co2-pressure", { market: m, year: y }),
+      fullGap,
+      co2,
+      slope,
+      co2Before,
     });
     tcos.push(tcoBy);
   }
@@ -432,7 +530,6 @@ export function ratioPath(
 export function runMarket(inp: Inputs, m: Market, o: RunOptions): YearResult[] {
   const w = cellWeights(inp, m);
   const mk = inp.markets[m];
-  const co2 = (cls: VehicleClass, k: Powertrain) => inp.vehicles[cls][k]?.co2.value ?? 0;
   const { path, tco } = ratioPath(inp, m, o.from, o.to, o.diff);
   const sim = simulateCells(path, o.params, o.groupSizes, w, m, observedShares(inp, m, o.from));
   return sim.map((step, i) => {
@@ -457,7 +554,7 @@ export function runMarket(inp: Inputs, m: Market, o: RunOptions): YearResult[] {
         for (const k of POWERTRAINS) s[k] += total * (w[id] ?? 0) * (cells[id] as Shares)[k];
       }
       byClass[cls] = s;
-      for (const k of POWERTRAINS) co2Sum += s[k] * co2(cls, k);
+      for (const k of POWERTRAINS) co2Sum += s[k] * (complianceCo2(inp, cls, k, y) ?? 0);
     }
     return {
       year: y,

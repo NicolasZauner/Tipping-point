@@ -65,6 +65,7 @@ const truth: Params = {
   pullForward: 0.2,
   bevCharging: 0.04,
   imitation: 8,
+  compliance: 0.45,
 };
 const rng = createRng(2026);
 const synthetic = history(2026).map((h) => {
@@ -150,6 +151,36 @@ const summary = {
         naiveTrend: mae(
           rows.filter((r) => r.key === k),
           "naiveTrend",
+        ),
+      },
+    ]),
+  ),
+  // Origins 2023 onwards only: fits on five or more years, the regime the forecast runs in.
+  recent: {
+    model: mae(
+      rows.filter((r) => r.origin >= 2023),
+      "model",
+    ),
+    naiveLast: mae(
+      rows.filter((r) => r.origin >= 2023),
+      "naiveLast",
+    ),
+    naiveTrend: mae(
+      rows.filter((r) => r.origin >= 2023),
+      "naiveTrend",
+    ),
+  },
+  recentByMarket: Object.fromEntries(
+    MARKETS.map((m) => [
+      m,
+      {
+        model: mae(
+          rows.filter((r) => r.market === m && r.origin >= 2023),
+          "model",
+        ),
+        naiveLast: mae(
+          rows.filter((r) => r.market === m && r.origin >= 2023),
+          "naiveLast",
         ),
       },
     ]),

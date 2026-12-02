@@ -145,6 +145,37 @@ cell scale so it still sums to 1. If the start year holds a rush (a backtest fro
 the start is de-rushed first so that the observed start split is still matched. Surprise ends
 and budgets that ran out move nothing.
 
+### CO2 compliance pricing (added 2 Dec 2026, M23)
+
+The equilibrium above is buyers only. Carmakers above their EU fleet target pay the
+excess-emissions premium P = €95 per g/km per car (Regulation (EU) 2019/631 Art. 8), so they
+price as if each g/km above the target cost a shadow price s and each g/km below it earned s back.
+The net price of powertrain k in class c moves by
+
+```latex
+\Delta p_{c,k,y} = s_{m,y}\,(g_{c,k,y} - T_y), \qquad
+s_{m,y} = \psi\, P^{real}_{m,y}\, \min\!\Big(1, \max\!\Big(0, \tfrac{\overline{\mathrm{CO_2}}_{m,y-1} - T_y}{G}\Big)\Big)
+```
+
+with T_y the target in force (115.1 g/km WLTP for 2020-2024, 93.6 for 2025-2029, 49.5 for
+2030-2034, 0 from 2035), g the compliance CO2 (PHEVs at each year's official utility factor,
+Euro 6e-bis), last year's new-car CO2 of the market from the simulation (observed in the year
+before the start), G = 10 g/km the gap at which pricing is at full pass-through, and ψ ∈ (0, 1)
+the share of the premium passed into prices, calibrated (prior 0.3, sd 0.2). P is HICP-deflated
+to 2025 and eroded by 2% a year after 2025, because the €95 is nominal. Only s matters for
+choices: the price gap between two powertrains is s·(g_a − g_b) whatever the target.
+
+The TCO effect uses each cell's exact price slope (VAT, insurance, residual value, benefit in
+kind and the company tax shield follow the price; grants and registration taxes are held), so
+the effective ratio becomes (e_k + a_k Δp_k)/(1 + a_ICE Δp_ICE), with a_k the TCO change per euro
+of net price divided by the ICE TCO. A unit test checks that this equals re-pricing the cars and
+recomputing the TCO. The `co2-pressure` lever scales s (S5 uses 0.6 from 2030).
+
+Simplifications (flag C7): the pressure uses the market's own CO2, while the target binds each
+carmaker's EU pool (pricing is set Europe-wide in reality); the 2025-2027 averaging, the 2020
+phase-in and the 2020-2022 super-credits are ignored; carmakers don't price ahead of a target
+step.
+
 Registrations:
 
 ```latex
@@ -175,11 +206,13 @@ Average tailpipe CO2 of new cars per market and year, from the forecast volumes:
 ```
 
 with g_{c,k} the WLTP g/km of the reference vehicle of class c and powertrain k (BEV 0; PHEV
-its type-approval value, not real-world, because the targets use type approval). Drawn against
+its type-approval value, not real-world, because the targets use type approval; from 2 Dec 2026
+multiplied by the Euro 6e-bis utility-factor step of the registration year: 1.25 in 2025, 2.0 in
+2026, 2.2 in 2027, 2.7 from 2028). Drawn against
 the EU fleet targets: 93.6 g/km for 2025 to 2029 (the 2025 to 2027 average allowed), 49.5 g/km
 for 2030 to 2034, 0 from 2035 under current law; scenario S5 uses the proposed 90% cut. The
 targets bind each manufacturer's EU fleet, so the screen calls this a market indicator, not a
-compliance check. Tactical registrations count with the market's average mix.
+compliance check. Since 2 Dec 2026 the same number drives compliance pricing (section 4). Tactical registrations count with the market's average mix.
 
 ## 6. Calibration
 
@@ -198,8 +231,9 @@ Parameters θ and their priors (mean, standard deviation):
 | Pull-forward φ                         | 0.15 (0.10)          | In (0, 1); share of the next 12 months bought ahead when a grant ends completely    |
 | Imitation κ                            | 5 (5)                | Non-negative; speed rises with BEV exposure                                         |
 | BEV preference β (charging)            | 0 (0.05)             | Times the centred log of public charging points per 1,000 cars (ACEA, end 2023)     |
+| CO2 compliance pass-through ψ          | 0.3 (0.2)            | In (0, 1); share of the €95 premium carmakers put into prices (section 4)           |
 
-That's 23 parameters against 144 observations (6 markets × 8 years × 3 shares). The objective
+That's 24 parameters against 144 observations (6 markets × 8 years × 3 shares). The objective
 is penalised least squares:
 
 ```latex

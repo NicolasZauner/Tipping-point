@@ -68,7 +68,8 @@ export const de: Record<Key, string> = {
   "scenario.S4": "Preiskrieg aus China",
   "scenario.S4.point": "BEV-Preise ab 2027 15 % niedriger: wer kippt zuerst",
   "scenario.S5": "2035 abgeschwächt",
-  "scenario.S5.point": "Keine Nullemissionsregel 2035 und kleinere BEV-Rabatte",
+  "scenario.S5.point":
+    "Das vorgeschlagene Automobilpaket: keine Nullemissionsregel 2035, mildere Preise ab 2030",
   "scenario.S6": "Konflikt hält an",
   "scenario.S6.point": "Kraftstoff bleibt bis 2030 auf dem Niveau von 2026",
 
@@ -202,7 +203,7 @@ export const de: Record<Key, string> = {
     "Ab 2030 haben BEV-Dienstwagen in allen sechs Märkten einen Kostenvorteil von 5.000 €, stellvertretend für die geplanten EU-Regeln für Firmenflotten.",
   "scenario.S4.detail": "Kleine und mittlere BEV kosten ab 2027 in allen Märkten 15 % weniger.",
   "scenario.S5.detail":
-    "Die Nullemissionsregel ab 2035 entfällt, und BEV werden ab 2030 um 5 % teurer, weil die Hersteller weniger Rabatt geben.",
+    "Das Automobilpaket der Kommission (Vorschlag Dez. 2025, kein Gesetz): Nicht-BEV bleiben nach 2035 erlaubt, und die Mittelung über 2030 bis 2032 lässt die Hersteller ab 2030 nur mit 60 % der heutigen Stärke für die CO2-Ziele bepreisen.",
   "scenario.S6.detail":
     "Kraftstoff bleibt bis 2030 auf dem Niveau von 2026, statt nachzulassen; ETS2 startet trotzdem 2028.",
   "theme.label": "Darstellung: {theme}. Ändern",
@@ -292,7 +293,7 @@ export const de: Record<Key, string> = {
     "Liniendiagramm der öffentlichen Ladeleistung, die {market} nach AFIR braucht, 2018 bis 2040.",
   "market.chart.co2": "{market}: durchschnittliches CO2 der Neuwagen",
   "market.chart.co2Sub":
-    "WLTP-Gramm pro km, gewichtet mit dem prognostizierten Mix, gegenüber den EU-Flottenzielen.",
+    "WLTP-Gramm pro km, wie sie für die EU-Ziele zählen (Plug-in-Hybride mit dem amtlichen Nutzungsfaktor des jeweiligen Jahres), gewichtet mit dem prognostizierten Mix.",
   "market.chart.co2Aria":
     "Liniendiagramm des durchschnittlichen Neuwagen-CO2 in {market}, {value} g/km im Jahr 2030, gegenüber den EU-Zielen.",
   "market.co2": "Neuwagen-CO2",
@@ -302,7 +303,7 @@ export const de: Record<Key, string> = {
   "market.target": "EU-Flottenziel",
   "market.targetLabel": "EU-Ziel {value}",
   "market.co2Note":
-    "Das EU-Ziel gilt für die Verkäufe jedes Herstellers in der ganzen EU, nicht für ein Land. Die Lücke zeigt, wie weit die Nachfrage allein zurückbleibt; Hersteller schließen sie über Preise und Mix, was dieses Modell nicht simuliert.",
+    "Das EU-Ziel gilt für die Verkäufe jedes Herstellers in der ganzen EU, nicht für ein Land. Solange ein Markt darüber liegt, senken die Hersteller im Modell BEV-Preise und erhöhen Verbrennerpreise, umso stärker, je größer die Lücke im Vorjahr war (CO2-Compliance-Preise).",
   "market.fleetTotal": "Bestand",
   "market.afir": "AFIR-Leistung",
   "market.afirShort": "AFIR",
@@ -318,6 +319,27 @@ export const de: Record<Key, string> = {
     "Angekündigte Förderenden ziehen Käufe vor: Das Jahr vor dem Ende steigt, das Jahr danach fällt ab. Nur mit Daten bis 2023 angepasst, trifft das Modell den deutschen Einbruch 2024 auf einen halben Punkt genau.",
   "market.read3":
     "Ab 2035 dürfen nach geltendem Recht nur emissionsfreie Autos verkauft werden; der Sprung auf 100 % ist also Recht, keine Nachfrageprognose. Szenario S5 zeigt den Markt ohne die Regel.",
+  "outside.title": "Außensicht: {year}",
+  "outside.lead":
+    "Andere veröffentlichte Prognosen neben unserer, gleiches Jahr, gleiche Größe. Sie beruhen auf eigenen Daten und Methoden; eine Abweichung ist eine Frage, kein Fehler.",
+  "outside.legendTheirs": "Andere Prognose (Balken: ihre Spanne)",
+  "outside.legendOurs": "Dieses Modell, aktuelles Szenario",
+  "outside.theirs": "Dort",
+  "outside.ours": "Hier",
+  "outside.range": "{low} bis {high}",
+  "outside.gap": "{value} Pkt.",
+  "outside.inside": "innerhalb ihrer Spanne",
+  "outside.scopeEU": "EU (hier: sechs Märkte, volumengewichtet)",
+  "outside.metric.bev": "BEV-Anteil",
+  "outside.metric.plugin": "Anteil BEV + PHEV",
+  "outside.note.bnef-de": "BloombergNEF Electric Vehicle Outlook 2026, über",
+  "outside.note.bnef-fr": "BloombergNEF Electric Vehicle Outlook 2026, über",
+  "outside.note.now-de":
+    "Planungen der Hersteller, Befragung für das Verkehrsministerium (2025), von",
+  "outside.note.te-eu": "Geltende CO2-Regeln, von",
+  "outside.note.te-eu-package": "Falls die vorgeschlagene Mittelung für 2030 Gesetz wird, von",
+  "outside.none":
+    "Keine dieser Quellen nennt eine Zahl für 2030 für {market}; die EU-Zeilen gelten weiter.",
   "tco.title": "TCO-Labor",
   "tco.lead":
     "Was ein Auto über die Haltedauer kostet, Posten für Posten, für einen Markt, eine Klasse und einen Käufer. Das Verhältnis zum Benziner treibt die Prognose: unter 1 ist die Alternative günstiger.",
