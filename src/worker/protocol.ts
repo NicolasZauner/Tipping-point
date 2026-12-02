@@ -1,4 +1,5 @@
-import type { Forecast, ForecastScenario } from "../model/forecast";
+import type { LeverChange } from "../domain/types";
+import type { Forecast, ScenarioKey } from "../model/forecast";
 
 // Messages between the page and the model worker. Plain data only, so the same functions can
 // also run on the main thread when a frame refuses workers.
@@ -15,7 +16,13 @@ export type SpikeResult = {
   where: "worker" | "main thread";
 };
 
-export type ForecastRequest = { kind: "forecast"; id: number; scenario: ForecastScenario };
+/** A saved scenario by name, or "custom" with its lever list. */
+export type ForecastRequest = {
+  kind: "forecast";
+  id: number;
+  scenario: ScenarioKey;
+  diff?: readonly LeverChange[];
+};
 export type ForecastReply =
   | { kind: "forecast"; id: number; ok: true; forecast: Forecast; millis: number }
   | { kind: "forecast"; id: number; ok: false; error: string };

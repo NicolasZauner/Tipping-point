@@ -2,7 +2,7 @@
 // from the forecast cache (forecast.ts) and are derived per render.
 import { create } from "zustand";
 import type { BuyerType, Market, VehicleClass } from "../../domain/types";
-import type { ForecastScenario } from "../../model/forecast";
+import type { ScenarioKey } from "../../model/forecast";
 import { readStored, writeStored } from "../../platform/storage";
 
 export type Theme = "system" | "light" | "dark";
@@ -20,14 +20,14 @@ export function applyTheme(t: Theme) {
 }
 
 type AppState = {
-  scenario: ForecastScenario;
+  scenario: ScenarioKey;
   market: Market;
   /** The year the overview and the TCO lab look at. */
   year: number;
   cls: VehicleClass;
   buyer: BuyerType;
   theme: Theme;
-  setScenario: (s: ForecastScenario) => void;
+  setScenario: (s: ScenarioKey) => void;
   setMarket: (m: Market) => void;
   setYear: (y: number) => void;
   setCls: (c: VehicleClass) => void;

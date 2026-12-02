@@ -29,6 +29,8 @@ import { CALIBRATED, SCENARIOS } from "./scenarios";
 
 export const FORECAST_SCENARIOS = ["base", "S2", "S3", "S4", "S5", "S6"] as const;
 export type ForecastScenario = (typeof FORECAST_SCENARIOS)[number];
+/** A saved scenario, or "custom": the scenario studio's (or the copilot's) own lever list. */
+export type ScenarioKey = ForecastScenario | "custom";
 
 export type MarketYear = {
   year: number;
@@ -62,7 +64,7 @@ export type MarketForecast = {
   bevRatio: Record<BuyerType, { year: number; ratio: number }[]>;
 };
 
-export type Forecast = { scenario: ForecastScenario; markets: Record<Market, MarketForecast> };
+export type Forecast = { scenario: ScenarioKey; markets: Record<Market, MarketForecast> };
 
 export const FROM_YEAR = 2018;
 export const TO_YEAR = 2040;
@@ -150,7 +152,16 @@ export function forecast(
   scenario: ForecastScenario,
   params: Params = CALIBRATED,
 ): Forecast {
-  const diff = scenarioDiff(inp, scenario);
+  return forecastFromDiff(inp, scenarioDiff(inp, scenario), scenario, params);
+}
+
+/** A forecast for any lever list: the studio's and the copilot's scenarios. */
+export function forecastFromDiff(
+  inp: Inputs,
+  diff: readonly LeverChange[],
+  scenario: ScenarioKey = "custom",
+  params: Params = CALIBRATED,
+): Forecast {
   const markets = {} as Record<Market, MarketForecast>;
   const pooled = pooledCo2Path(inp, diff, params, groupSizesFor, TO_YEAR);
   for (const m of MARKETS) markets[m] = marketForecast(inp, m, diff, params, pooled);

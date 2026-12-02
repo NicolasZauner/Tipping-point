@@ -317,3 +317,21 @@ With the prior thresholds and the Dutch group sizes (5, 23.8, 7.6, 36.1, 27.6%):
 The crisp row comes from the prototype's 201-point sum; the exact envelope method may differ by a few tenths of a point. Both rows overshoot Germany's actual BEV share among private buyers, which is the point: priors
 are a starting place and calibration does the rest. The numbers are reproducible with
 the prototype and the TP P8 tests will rebuild this table to the euro.
+
+## 10. Scenario studio and tipping-point view (added 2 Dec 2026)
+
+**Attribution.** For changes c_1..c_n on top of a starting scenario S, the part of change i in
+market m and year y is its Shapley value φ_i = Σ_{T ⊆ N∖{i}} |T|!(n−|T|−1)!/n! · (v(T∪{i}) − v(T)),
+with v(T) the BEV share with S plus the changes in T. Exact for n ≤ 6 (64 runs of one market);
+above that, each change's leave-one-out effect v(N) − v(N∖{i}), scaled so the parts add up to
+v(N) − v(∅). The six markets' CO2 pool is held at S's path during these runs, so a change in one
+market doesn't move the others' compliance pricing; the full forecast of "Your scenario" does
+include it, which is why the studio's table and its attribution can differ by a tenth of a point.
+
+**Tipping view.** For one market, class and buyer type and each year, the effective cost ratios
+e_k (after the no-home hurdle and compliance pricing) from a run from 2018. A buyer with
+tolerance t prefers the BEV to petrol when t − 1 − (e_BEV − 1) + c_BEV > 0, so the line sits at
+e_BEV − c_BEV. Group g's curve is size_g · φ((t − μ_g − γ_m)/σ)/σ. The big number per group is
+1 − Φ((line − μ_g − γ_m)/σ), BEV against petrol only; the small one is the group's BEV share
+under the full choice rule with all four powertrains and taste spread, which is what the
+forecast uses. Dragging the line changes only the first.

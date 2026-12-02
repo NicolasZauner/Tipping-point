@@ -245,3 +245,26 @@ with the trace linked), or `override` (a person typed it).
   interval 89% to 100%), all reconciliations passing. The miss: "Berlina grande" went to premium,
   expected medium. With 46 rows the interval's lower end is still under the 90% target, so the
   set grows to about 100 rows in TP P17 before the AI quality page claims the target is met.
+
+## Implementation notes (day 5, 2 Dec 2026)
+
+- **A1** (`src/ai/a1/copilot.ts`, `src/ui/ai/Copilot.tsx`). Step 1 asks for `{ reading, diff }`;
+  code fills `from` with the lever's current value instead of asking Claude for it, then runs
+  `checkChange` (lever known, scope allowed, value within limits, years 2026 to 2040). Rows that
+  fail are struck through with the reason and can't be ticked. Step 2 tools take no lever list
+  from Claude: `run_scenario`, `compare`, `explain_drivers`, `goal_seek` and `get_inputs` always
+  run the current scenario and the current scenario plus the confirmed rows, so the confirmation
+  means what it says. `goal_seek` searches one market-scoped monotone lever on top of the
+  confirmed rows. Checks in the trace: schema, levers, tools used, numbers. "Open in studio"
+  copies the confirmed rows into the studio and switches every screen to "Your scenario".
+- **A6** (`src/ai/a6/explain.ts`, `src/ui/ai/Explain.tsx`): on every `ChartFrame`; by default it
+  sends the chart's own table (columns as keys), or rows a chart passes itself (the tipping view
+  sends the line and the five groups). Quick tier, three sentences, guard on the rows.
+- **A7** (`src/ai/a7/brief.ts`, `src/ui/ai/Brief.tsx`): data are the scenario's shares for 2026,
+  2030 and 2034, registrations, parity years, CO2 against the target, the top four drivers from
+  the one-at-a-time sensitivity (measured on the base; Shapley was cut on 1 Dec), the outside view
+  for the market and two input passports. Fixed sections in the UI language. Any unmatched number
+  blocks Download; Edit, then "Check the numbers again", unblocks it. The template brief fills the
+  same sections by code and has zero escapes in every market and both languages (unit test).
+- Number guard: a percentage inside a data string ("BEV price ±15%") now also allows that
+  percentage in the answer.

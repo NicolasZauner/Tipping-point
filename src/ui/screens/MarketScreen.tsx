@@ -6,6 +6,7 @@ import { TimeChart, type TimeSeries } from "../charts/TimeChart";
 import { compact, dec, int, pct } from "../lib/format";
 import { useApp } from "../state/app";
 import { useForecast } from "../state/forecast";
+import { BriefButton } from "../ai/Brief";
 import { OutsideView } from "./OutsideView";
 import {
   CO2_TARGET_2020,
@@ -126,7 +127,18 @@ export function MarketScreen() {
 
   return (
     <div className="flex flex-col gap-6">
-      {header}
+      <div className="flex flex-col gap-3">
+        {header}
+        <div>
+          <BriefButton
+            forecast={entry.data}
+            market={market}
+            scenarioName={
+              scenario === "base" ? t("scenario.base") : t(`scenario.${scenario}` as Key)
+            }
+          />
+        </div>
+      </div>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4" data-testid="market-kpis">
         <Kpi
           label={t("market.kpi.bev2026")}

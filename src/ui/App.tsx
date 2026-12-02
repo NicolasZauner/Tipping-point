@@ -3,7 +3,8 @@ import { useEffect } from "react";
 import { Route, Router, Switch, useLocation } from "wouter";
 import { useHashLocation } from "wouter/use-hash-location";
 import { useLang, useT, type Key } from "../i18n";
-import { FORECAST_SCENARIOS, type ForecastScenario } from "../model/forecast";
+import { FORECAST_SCENARIOS, type ScenarioKey } from "../model/forecast";
+import { Copilot } from "./ai/Copilot";
 import { TraceDrawer } from "./ai/TraceDrawer";
 import { ChecksScreen } from "./ChecksScreen";
 import { MapperScreen } from "./mapper/MapperScreen";
@@ -11,11 +12,16 @@ import { MarketScreen } from "./screens/MarketScreen";
 import { OverviewScreen } from "./screens/OverviewScreen";
 import { SegmentsScreen } from "./screens/SegmentsScreen";
 import { TcoLabScreen } from "./screens/TcoLabScreen";
+import { TippingScreen } from "./screens/TippingScreen";
+import { StudioScreen } from "./studio/StudioScreen";
+import { useStudio } from "./state/studio";
 import { applyTheme, useApp, type Theme } from "./state/app";
 
 const NAV = [
   { path: "/overview", key: "nav.overview" },
   { path: "/market", key: "nav.market" },
+  { path: "/tipping", key: "nav.tipping" },
+  { path: "/studio", key: "nav.studio" },
   { path: "/tco", key: "nav.tco" },
   { path: "/segments", key: "nav.segments" },
   { path: "/mapper", key: "nav.mapper" },
@@ -27,13 +33,14 @@ const THEMES: Theme[] = ["system", "light", "dark"];
 function ScenarioSelect() {
   const t = useT();
   const { scenario, setScenario } = useApp();
+  const changes = useStudio((s) => s.changes.length);
   return (
     <label className="flex min-w-0 items-center gap-2 text-sm">
       <span className="text-muted">{t("scenario.label")}</span>
       <select
         id="scenario-select"
         value={scenario}
-        onChange={(e) => setScenario(e.target.value as ForecastScenario)}
+        onChange={(e) => setScenario(e.target.value as ScenarioKey)}
         className="min-h-9 min-w-0 max-w-[260px] rounded-md border border-line bg-surface px-2 text-sm"
       >
         {FORECAST_SCENARIOS.map((s) => (
@@ -41,8 +48,32 @@ function ScenarioSelect() {
             {s === "base" ? t("scenario.base") : `${s} · ${t(`scenario.${s}` as Key)}`}
           </option>
         ))}
+        {changes > 0 || scenario === "custom" ? (
+          <option value="custom">{t("scenario.custom.option", { count: changes })}</option>
+        ) : null}
       </select>
     </label>
+  );
+}
+
+function CustomDetail({ go }: { go: (p: string) => void }) {
+  const t = useT();
+  const { start, changes } = useStudio();
+  const startName = start === "base" ? t("scenario.base") : t(`scenario.${start}` as Key);
+  return (
+    <>
+      {t("scenario.custom.detail", { start: startName, count: changes.length })}{" "}
+      <a
+        href="#/studio"
+        onClick={(e) => {
+          e.preventDefault();
+          go("/studio");
+        }}
+        className="underline underline-offset-2"
+      >
+        {t("scenario.custom.edit")}
+      </a>
+    </>
   );
 }
 
@@ -90,6 +121,7 @@ function Shell() {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <ScenarioSelect />
+            <Copilot go={(p) => navigate(p)} />
             <TraceDrawer />
             <ThemeToggle />
             <button
@@ -133,13 +165,21 @@ function Shell() {
             data-testid="scenario-banner"
           >
             <strong className="font-semibold">{t(`scenario.${scenario}` as Key)}:</strong>{" "}
-            {t(`scenario.${scenario}.detail` as Key)}
+            {scenario === "custom" ? (
+              <CustomDetail go={(p) => navigate(p)} />
+            ) : (
+              t(`scenario.${scenario}.detail` as Key)
+            )}
           </p>
         ) : null}
       </header>
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <Switch>
           <Route path="/market" component={MarketScreen} />
+          <Route path="/tipping" component={TippingScreen} />
+          <Route path="/studio">
+            <StudioScreen go={(p) => navigate(p)} />
+          </Route>
           <Route path="/tco" component={TcoLabScreen} />
           <Route path="/segments" component={SegmentsScreen} />
           <Route path="/mapper" component={MapperScreen} />

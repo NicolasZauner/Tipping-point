@@ -4,6 +4,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { POWERTRAINS, type Powertrain } from "../../domain/types";
 import { useT, type Key } from "../../i18n";
+import { useExplain, type ExplainData } from "../ai/Explain";
 
 export const PT_VAR: Record<Powertrain, string> = {
   ICE: "var(--pt-ice)",
@@ -138,6 +139,7 @@ export function ChartFrame({
   actions,
   children,
   id,
+  explain,
 }: {
   title: string;
   subtitle?: ReactNode;
@@ -146,10 +148,19 @@ export function ChartFrame({
   actions?: ReactNode;
   children: ReactNode;
   id?: string;
+  /** What A6 reads; by default the chart's own table. */
+  explain?: ExplainData;
 }) {
   const t = useT();
   const [view, setView] = useState<"chart" | "table">("chart");
   const hid = useId();
+  const ex = useExplain(
+    title,
+    explain ?? {
+      axes: table.columns.join(", "),
+      rows: table.rows.map((r) => Object.fromEntries(table.columns.map((c, i) => [c, r[i]]))),
+    },
+  );
   return (
     <section
       aria-labelledby={hid}
@@ -165,6 +176,7 @@ export function ChartFrame({
         </div>
         <div className="flex items-center gap-2">
           {actions}
+          {ex.button}
           <div
             role="group"
             aria-label={t("chart.view")}
@@ -184,6 +196,7 @@ export function ChartFrame({
           </div>
         </div>
       </div>
+      {ex.panel}
       {legend && view === "chart" ? <Legend items={legend} /> : null}
       {view === "chart" ? children : <DataTable data={table} />}
     </section>

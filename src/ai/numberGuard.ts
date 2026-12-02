@@ -20,7 +20,11 @@ export function allowedFrom(sources: unknown[]): Allowed {
       if (Number.isInteger(v) && v >= 1990 && v <= 2060) a.years.add(v);
     } else if (typeof v === "string") {
       // Numbers inside data strings ("2018 to 2025", "€45,000") count too: they were sent.
-      for (const t of tokenize(v, "en")) walk(t.value, key);
+      for (const t of tokenize(v, "en")) {
+        walk(t.value, key);
+        // "±15%" in a sent label allows "15%" in the answer.
+        if (t.kind === "percent") a.shares.push(t.value / 100);
+      }
     } else if (Array.isArray(v)) v.forEach((x) => walk(x, key));
     else if (v && typeof v === "object")
       for (const [k, x] of Object.entries(v as Record<string, unknown>)) walk(x, k);

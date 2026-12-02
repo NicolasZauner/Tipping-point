@@ -2,7 +2,6 @@ import { useMemo } from "react";
 import { loadInputs } from "../../data/inputs";
 import { POWERTRAINS, type Powertrain } from "../../domain/types";
 import { useLang, useT, type Key } from "../../i18n";
-import { scenarioDiff } from "../../model/forecast";
 import { cellTco, effectiveRatios } from "../../model/resolve";
 import type { TcoBreakdown } from "../../model/tco";
 import { ChartFrame, PT_VAR, type TableData } from "../charts/common";
@@ -10,6 +9,7 @@ import { TcoBars, type TcoRow } from "../charts/TcoBars";
 import { TimeChart } from "../charts/TimeChart";
 import { dec, eur } from "../lib/format";
 import { useApp } from "../state/app";
+import { useScenarioDiff } from "../state/studio";
 import { BuyerPicker, ClassPicker, Kpi, MarketPicker, PageHeader } from "./shared";
 
 const inp = loadInputs();
@@ -31,7 +31,7 @@ export function TcoLabScreen() {
   const t = useT();
   const lang = useLang((s) => s.lang);
   const { scenario, market, setMarket, cls, setCls, buyer, setBuyer, year, setYear } = useApp();
-  const diff = useMemo(() => scenarioDiff(inp, scenario), [scenario]);
+  const diff = useScenarioDiff(scenario);
   const shownYear = Math.min(2040, Math.max(2018, year));
 
   const path = useMemo(

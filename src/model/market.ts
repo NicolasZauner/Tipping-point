@@ -90,6 +90,15 @@ export function thresholds(p: Params): Record<AdopterGroup, number> {
 
 export type GroupSizes = Record<AdopterGroup, number>;
 
+/** The choice rule's parameters in a market (BEV appeal includes the charging covariate). */
+export function choiceParams(p: Params, m: Market) {
+  return {
+    novelty: { ICE: 0, FHEV: p.novelty.FHEV, PHEV: p.novelty.PHEV, BEV: 1 },
+    appeal: { ICE: 0, ...p.appeal, BEV: p.appeal.BEV + (p.bevCharging ?? 0) * CHARGING_INDEX[m] },
+    tau: p.tau,
+  };
+}
+
 /** Equilibrium shares for one cell: group-size-weighted choice shares (model spec section 4). */
 export function equilibrium(
   ratios: Record<Powertrain, number | null>,
@@ -99,11 +108,7 @@ export function equilibrium(
 ): Shares {
   const mu = thresholds(p);
   const out: Shares = { ICE: 0, FHEV: 0, PHEV: 0, BEV: 0 };
-  const choice = {
-    novelty: { ICE: 0, FHEV: p.novelty.FHEV, PHEV: p.novelty.PHEV, BEV: 1 },
-    appeal: { ICE: 0, ...p.appeal, BEV: p.appeal.BEV + (p.bevCharging ?? 0) * CHARGING_INDEX[m] },
-    tau: p.tau,
-  };
+  const choice = choiceParams(p, m);
   for (const g of ADOPTER_GROUPS) {
     const s = groupShares(ratios, mu[g] + p.gamma[m], p.sigma, choice);
     for (const k of POWERTRAINS) out[k] += sizes[g] * s[k];

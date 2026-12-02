@@ -1,6 +1,7 @@
 import ModelWorker from "./model.worker?worker&inline";
 import { loadInputs } from "../data/inputs";
-import { forecast, type Forecast, type ForecastScenario } from "../model/forecast";
+import type { LeverChange } from "../domain/types";
+import { forecast, forecastFromDiff, type Forecast, type ScenarioKey } from "../model/forecast";
 import type { ForecastReply, ForecastRequest, SpikeRequest, SpikeResult } from "./protocol";
 import { runSpike } from "./spike";
 
@@ -51,12 +52,19 @@ let nextId = 1;
 const pending = new Map<number, (r: Forecast) => void>();
 const FORECAST_TIMEOUT_MS = 20_000;
 
-function mainThreadForecast(scenario: ForecastScenario): Promise<Forecast> {
+function mainThreadForecast(
+  scenario: ScenarioKey,
+  diff: readonly LeverChange[] = [],
+): Promise<Forecast> {
   // Yield first so the page can paint its loading state before the synchronous run.
   return new Promise((resolve, reject) =>
     setTimeout(() => {
       try {
-        resolve(forecast(loadInputs(), scenario));
+        resolve(
+          scenario === "custom"
+            ? forecastFromDiff(loadInputs(), diff, "custom")
+            : forecast(loadInputs(), scenario),
+        );
       } catch (e) {
         reject(e instanceof Error ? e : new Error(String(e)));
       }
@@ -90,9 +98,12 @@ function getForecastWorker(): Worker | null {
 
 /** A whole-scenario forecast, in the worker when the frame allows it, else on the main thread
  * (the offline copy on file://). A worker that errors or stays silent falls back too. */
-export function runForecast(scenario: ForecastScenario): Promise<Forecast> {
+export function runForecast(
+  scenario: ScenarioKey,
+  diff: readonly LeverChange[] = [],
+): Promise<Forecast> {
   const w = getForecastWorker();
-  if (!w) return mainThreadForecast(scenario);
+  if (!w) return mainThreadForecast(scenario, diff);
   return new Promise((resolve, reject) => {
     const id = nextId++;
     let settled = false;
@@ -102,7 +113,7 @@ export function runForecast(scenario: ForecastScenario): Promise<Forecast> {
       pending.delete(id);
       forecastWorker = null;
       w.terminate();
-      mainThreadForecast(scenario).then(resolve, reject);
+      mainThreadForecast(scenario, diff).then(resolve, reject);
     };
     const timer = setTimeout(fallback, FORECAST_TIMEOUT_MS);
     pending.set(id, (f) => {
@@ -112,7 +123,7 @@ export function runForecast(scenario: ForecastScenario): Promise<Forecast> {
       resolve(f);
     });
     w.addEventListener("error", fallback, { once: true });
-    const req: ForecastRequest = { kind: "forecast", id, scenario };
+    const req: ForecastRequest = { kind: "forecast", id, scenario, diff: [...diff] };
     w.postMessage(req);
   });
 }

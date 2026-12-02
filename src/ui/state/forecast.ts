@@ -2,42 +2,47 @@
 // frame allows) and shared by every screen.
 import { useEffect } from "react";
 import { create } from "zustand";
-import type { Forecast, ForecastScenario } from "../../model/forecast";
+import type { LeverChange } from "../../domain/types";
+import type { Forecast, ScenarioKey } from "../../model/forecast";
 import { runForecast } from "../../worker/client";
+import { diffFor, useStudio } from "./studio";
 
-type Entry =
+export type Entry =
   { status: "loading" } | { status: "ready"; data: Forecast } | { status: "error"; error: string };
 
 type CacheState = {
-  entries: Partial<Record<ForecastScenario, Entry>>;
-  load: (s: ForecastScenario) => void;
+  /** Keyed by scenario; the studio's runs by "custom:<version>". */
+  entries: Partial<Record<string, Entry>>;
+  load: (key: string, scenario: ScenarioKey, diff?: readonly LeverChange[]) => void;
 };
 
 export const useForecastCache = create<CacheState>((set, get) => ({
   entries: {},
-  load: (s) => {
-    const cur = get().entries[s];
+  load: (key, scenario, diff) => {
+    const cur = get().entries[key];
     if (cur && cur.status !== "error") return;
-    set((st) => ({ entries: { ...st.entries, [s]: { status: "loading" } } }));
-    runForecast(s).then(
-      (data) => set((st) => ({ entries: { ...st.entries, [s]: { status: "ready", data } } })),
+    set((st) => ({ entries: { ...st.entries, [key]: { status: "loading" } } }));
+    runForecast(scenario, diff).then(
+      (data) => set((st) => ({ entries: { ...st.entries, [key]: { status: "ready", data } } })),
       (e: unknown) =>
         set((st) => ({
           entries: {
             ...st.entries,
-            [s]: { status: "error", error: e instanceof Error ? e.message : String(e) },
+            [key]: { status: "error", error: e instanceof Error ? e.message : String(e) },
           },
         })),
     );
   },
 }));
 
-/** The forecast for a scenario; starts the run on first use. */
-export function useForecast(s: ForecastScenario): Entry {
-  const entry = useForecastCache((st) => st.entries[s]);
+/** The forecast for a scenario (the studio's when "custom"); starts the run on first use. */
+export function useForecast(s: ScenarioKey): Entry {
+  const version = useStudio((st) => st.version);
+  const key = s === "custom" ? `custom:${version}` : s;
+  const entry = useForecastCache((st) => st.entries[key]);
   const load = useForecastCache((st) => st.load);
   useEffect(() => {
-    load(s);
-  }, [s, load]);
+    load(key, s, s === "custom" ? diffFor("custom", useStudio.getState()) : undefined);
+  }, [key, s, load]);
   return entry ?? { status: "loading" };
 }

@@ -1,6 +1,6 @@
 /// <reference lib="webworker" />
 import { loadInputs } from "../data/inputs";
-import { forecast } from "../model/forecast";
+import { forecast, forecastFromDiff } from "../model/forecast";
 import type { ForecastReply, ForecastRequest, SpikeRequest } from "./protocol";
 import { runSpike } from "./spike";
 
@@ -17,7 +17,10 @@ self.onmessage = (event: MessageEvent<SpikeRequest | ForecastRequest>) => {
         kind: "forecast",
         id: req.id,
         ok: true,
-        forecast: forecast(loadInputs(), req.scenario),
+        forecast:
+          req.scenario === "custom"
+            ? forecastFromDiff(loadInputs(), req.diff ?? [], "custom")
+            : forecast(loadInputs(), req.scenario),
         millis: performance.now() - t0,
       };
     } catch (e) {

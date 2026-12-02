@@ -9,6 +9,8 @@ const CHECK_KEYS: Record<string, Key> = {
   weights: "trace.check.weights",
   reconciliation: "trace.check.reconciliation",
   numbers: "trace.check.numbers",
+  levers: "trace.check.levers",
+  tools: "trace.check.tools",
 };
 
 function Block({ title, children }: { title: string; children: string }) {
