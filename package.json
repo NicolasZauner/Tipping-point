@@ -1,6 +1,6 @@
 {
   "name": "tipping-point",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Tipping Point: EV sales forecast by market and powertrain from TCO and five adopter groups. AI drafts and explains, the model computes, people confirm.",

@@ -123,6 +123,7 @@ export function OverviewScreen({ go }: { go: (path: string) => void }) {
         <section
           className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4 sm:p-5"
           aria-labelledby="map-h"
+          data-tour="map"
         >
           <h2 id="map-h" className="text-sm font-semibold">
             {t("overview.mapTitle", { year: shown })}

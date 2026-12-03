@@ -47,6 +47,7 @@ export function OutsideView({ forecast, market }: { forecast: Forecast; market: 
       className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-4 sm:p-5"
       aria-labelledby="outside-h"
       data-testid="outside-view"
+      data-tour="outside-view"
     >
       <div className="flex flex-col gap-1">
         <h2 id="outside-h" className="text-sm font-semibold">

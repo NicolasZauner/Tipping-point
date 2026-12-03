@@ -387,6 +387,7 @@ export function StudioScreen({ go }: { go: (path: string) => void }) {
         className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-4 sm:p-5"
         aria-labelledby="studio-attr-h"
         data-testid="studio-attribution"
+        data-tour="studio-attribution"
       >
         <div className="flex flex-col gap-1">
           <h2 id="studio-attr-h" className="text-sm font-semibold">

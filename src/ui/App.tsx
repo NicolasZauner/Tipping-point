@@ -1,4 +1,4 @@
-import { Monitor, Moon, Sun } from "lucide-react";
+import { Compass, Monitor, Moon, Presentation, Sun } from "lucide-react";
 import { useEffect } from "react";
 import { Route, Router, Switch, useLocation } from "wouter";
 import { useHashLocation } from "wouter/use-hash-location";
@@ -17,6 +17,11 @@ import { StudioScreen } from "./studio/StudioScreen";
 import { PolicyScreen } from "./policy/PolicyScreen";
 import { QualityScreen } from "./quality/QualityScreen";
 import { useStudio } from "./state/studio";
+import { useTour } from "./state/tour";
+import { Tour } from "./tour/Tour";
+import { Palette } from "./shell/Palette";
+import { AboutScreen } from "./screens/AboutScreen";
+import { BacktestScreen } from "./screens/BacktestScreen";
 import { applyTheme, useApp, type Theme } from "./state/app";
 
 const NAV = [
@@ -27,9 +32,11 @@ const NAV = [
   { path: "/policy", key: "nav.policy" },
   { path: "/tco", key: "nav.tco" },
   { path: "/segments", key: "nav.segments" },
+  { path: "/backtest", key: "nav.backtest" },
   { path: "/mapper", key: "nav.mapper" },
   { path: "/checks", key: "nav.checks" },
   { path: "/quality", key: "nav.quality" },
+  { path: "/about", key: "nav.about" },
 ] as const satisfies readonly { path: string; key: Key }[];
 
 const THEMES: Theme[] = ["system", "light", "dark"];
@@ -81,6 +88,35 @@ function CustomDetail({ go }: { go: (p: string) => void }) {
   );
 }
 
+function TourButtons() {
+  const t = useT();
+  const { start, presenter, setPresenter } = useTour();
+  return (
+    <>
+      <button
+        type="button"
+        onClick={start}
+        className="inline-flex h-9 items-center gap-1.5 rounded-md border border-line px-2.5 text-sm text-muted hover:text-fg"
+        data-testid="tour-start"
+      >
+        <Compass size={14} aria-hidden />
+        <span className="sr-only sm:not-sr-only">{t("tour.start")}</span>
+      </button>
+      <button
+        type="button"
+        onClick={() => setPresenter(!presenter)}
+        aria-pressed={presenter}
+        className={`hidden h-9 w-9 items-center justify-center rounded-md border text-muted hover:text-fg sm:inline-flex ${presenter ? "border-accent text-accent" : "border-line"}`}
+        aria-label={t("tour.presenter")}
+        title={t("tour.presenter")}
+        data-testid="presenter"
+      >
+        <Presentation size={16} aria-hidden />
+      </button>
+    </>
+  );
+}
+
 function ThemeToggle() {
   const t = useT();
   const { theme, setTheme } = useApp();
@@ -126,8 +162,12 @@ function Shell() {
           <div className="flex flex-wrap items-center gap-2">
             <ScenarioSelect />
             <Copilot go={(p) => navigate(p)} />
-            <TraceDrawer />
-            <ThemeToggle />
+            <Palette nav={NAV} navigate={(p) => navigate(p)} />
+            <TourButtons />
+            <span data-chrome className="contents">
+              <TraceDrawer />
+              <ThemeToggle />
+            </span>
             <button
               type="button"
               id="lang-toggle"
@@ -192,12 +232,17 @@ function Shell() {
           <Route path="/segments" component={SegmentsScreen} />
           <Route path="/mapper" component={MapperScreen} />
           <Route path="/checks" component={ChecksScreen} />
+          <Route path="/about" component={AboutScreen} />
+          <Route path="/backtest" component={BacktestScreen} />
           <Route>
             <OverviewScreen go={(p) => navigate(p)} />
           </Route>
         </Switch>
       </main>
-      <footer className="border-t border-line pt-4 text-xs text-muted">{t("app.footer")}</footer>
+      <footer className="border-t border-line pt-4 text-xs text-muted" data-chrome>
+        {t("app.footer")}
+      </footer>
+      <Tour navigate={navigate} />
     </div>
   );
 }

@@ -96,7 +96,17 @@ test("adopter groups say plainly that the survey is from 2023", async ({ page })
   await expect(page.getByTestId("survey-vintage")).toContainText("EAFO Consumer Monitor 2023");
 });
 
-for (const route of ["overview", "market", "tipping", "studio", "policy", "quality", "tco", "segments"])
+for (const route of [
+  "overview",
+  "market",
+  "tipping",
+  "studio",
+  "policy",
+  "quality",
+  "about",
+  "tco",
+  "segments",
+])
   for (const scheme of ["light", "dark"] as const)
     test(`no serious accessibility findings on ${route} (${scheme})`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme });

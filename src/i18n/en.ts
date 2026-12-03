@@ -624,6 +624,114 @@ export const en = {
   "quality.A7.what": "A one-page brief per market in four fixed sections.",
   "quality.A7.guard": "Download is blocked while any number doesn't match the data.",
   "quality.A7.set": "{n} briefs, one per market.",
+  "nav.about": "About",
+  "tour.start": "Tour",
+  "tour.presenter": "Presenter mode",
+  "tour.step": "{n} of {total}",
+  "tour.close": "End the tour",
+  "tour.back": "Back",
+  "tour.next": "Next",
+  "tour.done": "Done",
+  "tour.overview.title": "Six markets, one question",
+  "tour.overview.body":
+    "When does a battery-electric car become the better deal, and how fast do buyers follow? The map shows the BEV share of new cars: observed to 2026, the model's forecast after. Press play to watch 2018 to 2035.",
+  "tour.market.title": "One market up close",
+  "tour.market.body":
+    "Germany's split by powertrain. Everything after 2026 comes from the model: total cost of ownership against petrol, five adopter groups, and carmakers pricing for the EU CO2 targets. Every input has a source in the assumptions workbook.",
+  "tour.outside.title": "How we compare",
+  "tour.outside.body":
+    "Other published forecasts next to ours. On BEV plus plug-in hybrids we're close to BloombergNEF; on BEVs alone we're more cautious, because our plug-in hybrids keep growing. A gap is a question to look into, not an error.",
+  "tour.tipping.title": "The tipping point",
+  "tour.tipping.body":
+    "Each curve is one adopter group: how much more a BEV may cost before its buyers still take it. The line is what the BEV costs this year. As it slides left, group after group tips. Drag it to ask what if.",
+  "tour.tco.title": "Why the line moves",
+  "tour.tco.body":
+    "The cost of owning each powertrain for a company buyer: price after grants, energy, tax, insurance, upkeep and resale. Company-car tax rules are often what tips a market first.",
+  "tour.studio.title": "Your own scenario",
+  "tour.studio.body":
+    "Add lever changes, such as a grant, a price cut or a fuel shock, and see what moves in each market. The bars split the change into what each lever brings, so they add up to the total.",
+  "tour.copilot.title": "Ask in plain words",
+  "tour.copilot.body":
+    "The copilot turns a question like 'What if BEVs got 15% cheaper from 2028 in Germany?' into lever changes. Code checks them, you confirm them, then Claude runs the model and answers. Every number it writes must come from the model. Inside claude.ai it takes about a minute.",
+  "tour.policy.title": "Read a policy text",
+  "tour.policy.body":
+    "Paste a grant or tax text in any of the six languages. Claude pulls out the programme and quotes the words behind each field; code checks the quotes are really there before you confirm.",
+  "tour.trust.title": "Why you can trust it",
+  "tour.trust.body":
+    "The backtest shows how the model did on years it hadn't seen: fitted on data to 2023, it calls Germany's 2024 dip after the bonus ended. The AI quality page scores each AI feature on test cases. AI drafts, the model computes, a person confirms.",
+  "palette.open": "Search",
+  "palette.kbd": "Ctrl K",
+  "palette.title": "Go to or do",
+  "palette.help": "Type to filter, arrow keys to move, Enter to run.",
+  "palette.placeholder": "Screen, market, scenario or action…",
+  "palette.none": "Nothing matches.",
+  "palette.screens": "Screen",
+  "palette.markets": "Market",
+  "palette.scenarios": "Scenario",
+  "palette.actions": "Action",
+  "palette.tour": "Start the tour",
+  "palette.presenter": "Presenter mode on or off",
+  "palette.lang": "Deutsch / English",
+  "palette.theme": "Theme: {theme}",
+  "about.title": "About Tipping Point",
+  "about.lead":
+    "A forecast of new-car registrations by powertrain in Germany, France, Spain, Italy, the Netherlands and Belgium to 2040, built for an OEM market planner.",
+  "about.tour": "Take the three-minute tour",
+  "about.what.title": "What it answers",
+  "about.what.body":
+    "When does a battery-electric car become the better deal for each kind of buyer, and how fast does the market follow? It shows the BEV, plug-in hybrid, full hybrid and petrol or diesel share of new cars in each market, under the base and five scenarios, and lets you build your own.",
+  "about.how.title": "How it works",
+  "about.how.body":
+    "For every class, buyer type and year, the model compares the total cost of owning each powertrain with a petrol car. Five adopter groups, sized from the 2023 EAFO consumer survey, accept different cost ratios. Sales move towards what buyers prefer at a pace fitted on 2019 to 2026, faster as BEVs become common, and carmakers price for the EU CO2 targets while they're above them. The parameters are fitted on registrations and tested on years the fit didn't see.",
+  "about.ai.title": "What the AI does",
+  "about.ai.body":
+    "AI drafts, the model computes, a person confirms. Claude turns questions and policy texts into proposed lever changes, explains charts and drafts briefs. Code checks everything it proposes, you confirm each change, and every number in its text must come from the model, or it is marked. Without Claude, everything except the AI features works the same.",
+  "about.data.title": "Where the numbers come from",
+  "about.data.body":
+    "Registrations from ACEA (2026: January to October, provisional). Taxes and grants from national authorities and trade bodies; reference-car prices are documented assumptions with ranges; energy prices from the EU Weekly Oil Bulletin and Eurostat, charging points from ACEA, CO2 rules from EUR-Lex and the EEA. Money is in real 2025 euros. Every value carries its source, date, confidence and range in the assumptions workbook.",
+  "about.limits.title": "What it can't tell you",
+  "about.limits.body":
+    "The adopter groups rest on a 2023 survey. Company-car tax rules are one value for all years, which is the likely reason plug-in hybrids keep growing in Germany and Belgium. Carmakers price for the CO2 target of each year without looking ahead. 2026 is ten months of data. The eval texts for the policy reader are paraphrased, not quoted. These are listed as flags in the model assumptions.",
+  "about.credits.title": "Who made it",
+  "about.credits.body":
+    "Built by Nicolas Zauner for the IESE Data & AI Club Industry Fellowship, 2026. Inspired by models I built in consulting; nothing here comes from them. Thanks to Maurice Graessner and to the industry experts who shared their time and asked not to be named.",
+  "about.version": "Version {version}",
+  "nav.backtest": "Backtest",
+  "bt.title": "Backtest",
+  "bt.lead":
+    "How the model did on years it hadn't seen. It is refitted on data up to each year from 2021 to 2025 and forecasts one and two years ahead, fed the prices, grants and taxes that actually happened. Two simple rules are the yardstick: carry last year's share forward, or extend the last three years' trend.",
+  "bt.pts": "{value} pts",
+  "bt.kpi.model": "Model, mean error",
+  "bt.kpi.modelNote": "BEV, PHEV and hybrid shares, all markets, origins 2021 to 2025",
+  "bt.kpi.last": "Last year carried forward",
+  "bt.kpi.lastNote": "The simplest rule, same years",
+  "bt.kpi.recent": "Model, origins 2023 to 2025",
+  "bt.kpi.recentNote":
+    "Fits on five or more years, the regime the forecast runs in; last year carried forward: {last} pts",
+  "bt.chart.title": "{market}: BEV share, forecast one year ahead",
+  "bt.chart.sub":
+    "Each dashed point is a forecast made with data to the year before; the solid line is what happened (2026: January to October).",
+  "bt.chart.aria":
+    "BEV share in {market}, actual against one-year-ahead forecasts from the model and from last year's value.",
+  "bt.series.actual": "Actual",
+  "bt.series.model": "Model",
+  "bt.series.last": "Last year's value",
+  "bt.col.year": "Year",
+  "bt.col.miss": "Miss",
+  "bt.cliff.title": "Germany's bonus cliff, predicted from 2023",
+  "bt.cliff.lead":
+    "The model fitted on data to 2023, told only the policy: the BEV bonus ends on 17 December 2023. It calls the 2024 dip that carrying the last value forward misses.",
+  "bt.cliff.model": "Model",
+  "bt.oos.title": "2026, out of sample",
+  "bt.oos.lead":
+    "Fitted on data to 2025, forecasting 2026 before the year's data came in. It runs low in Germany and France, where 2026 grew faster than anything before.",
+  "bt.markets.title": "Mean error by market, BEV, PHEV and hybrid shares (points)",
+  "bt.col.model": "Model, all",
+  "bt.col.last": "Last value, all",
+  "bt.col.recentModel": "Model, 2023+",
+  "bt.col.recentLast": "Last value, 2023+",
+  "bt.markets.note":
+    "Germany's full-period error is above the simple rule because forecasts made in 2021 and 2022, on three or four years of subsidy-boom data, overshot 2023 and 2024; from 2023 on the model beats it. The early years stay in the table.",
   "tco.title": "TCO lab",
   "tco.lead":
     "What a car costs over the holding period, part by part, for one market, class and buyer. The ratio to the petrol car is what drives the forecast: below 1, the alternative costs less.",

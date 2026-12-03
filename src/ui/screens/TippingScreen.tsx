@@ -224,6 +224,7 @@ export function TippingScreen() {
 
       <ChartFrame
         id="tip-chart"
+        tour="tip-chart"
         title={t("tip.chart.title", { year: shownYear })}
         subtitle={t("tip.chart.sub")}
         table={{

@@ -185,6 +185,7 @@ export function MarketScreen() {
 
         <Tabs.Content value="shares" className="outline-none">
           <ChartFrame
+            tour="market-chart"
             id="chart-shares"
             title={t("market.chart.shares", { market: name })}
             subtitle={t("market.chart.sharesSub")}

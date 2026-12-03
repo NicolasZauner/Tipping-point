@@ -140,6 +140,7 @@ export function ChartFrame({
   children,
   id,
   explain,
+  tour,
 }: {
   title: string;
   subtitle?: ReactNode;
@@ -150,6 +151,8 @@ export function ChartFrame({
   id?: string;
   /** What A6 reads; by default the chart's own table. */
   explain?: ExplainData;
+  /** Anchor for the guided tour. */
+  tour?: string;
 }) {
   const t = useT();
   const [view, setView] = useState<"chart" | "table">("chart");
@@ -166,6 +169,7 @@ export function ChartFrame({
       aria-labelledby={hid}
       className="flex min-w-0 flex-col gap-3 rounded-xl border border-line bg-surface p-4 sm:p-5"
       data-testid={id}
+      data-tour={tour}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">

@@ -252,7 +252,12 @@ export function TimeChart({
                   strokeWidth={1}
                   strokeDasharray="5 4"
                 />
-                <text x={4} y={y(refValue.value) - 6} className="fill-[var(--fg)] text-[10px]">
+                <text
+                  x={iw - 4}
+                  y={y(refValue.value) - 6}
+                  textAnchor="end"
+                  className="fill-[var(--fg)] text-[10px]"
+                >
                   {refValue.label}
                 </text>
               </g>
@@ -280,9 +285,9 @@ export function TimeChart({
                   strokeDasharray="2 3"
                 />
                 <text
-                  x={x(a.year) - 4}
+                  x={x(a.year) < 90 ? x(a.year) + 4 : x(a.year) - 4}
                   y={10}
-                  textAnchor="end"
+                  textAnchor={x(a.year) < 90 ? "start" : "end"}
                   className="fill-[var(--fg)] text-[10px]"
                 >
                   {a.label}
@@ -305,19 +310,23 @@ export function TimeChart({
                 </text>
               );
             })}
-            {lines
-              .filter((l) => l.values[lastIdx] !== null && l.values[lastIdx] !== undefined)
-              .map((l) => (
-                <text
-                  key={l.id}
-                  x={iw + 6}
-                  y={y(l.values[lastIdx] ?? 0)}
-                  dy="0.32em"
-                  className="fill-[var(--fg)] text-[11px]"
-                >
-                  {l.label}
-                </text>
-              ))}
+            {spread(
+              lines
+                .filter((l) => l.values[lastIdx] !== null && l.values[lastIdx] !== undefined)
+                .map((l) => ({ id: l.id, label: l.label, y: y(l.values[lastIdx] ?? 0) })),
+              13,
+              ih,
+            ).map((l) => (
+              <text
+                key={l.id}
+                x={iw + 6}
+                y={l.y}
+                dy="0.32em"
+                className="fill-[var(--fg)] text-[11px]"
+              >
+                {l.label}
+              </text>
+            ))}
             {idx >= 0 ? (
               <line
                 x1={x(years[idx] ?? 0)}
@@ -343,4 +352,25 @@ export function TimeChart({
       </div>
     </div>
   );
+}
+
+/** Pushes direct labels apart so none sit closer than `gap` px, keeping them inside [0, max]. */
+export function spread<T extends { y: number }>(items: T[], gap: number, max: number): T[] {
+  const out = [...items].sort((a, b) => a.y - b.y).map((i) => ({ ...i }));
+  for (let pass = 0; pass < 20; pass++) {
+    let moved = false;
+    for (let i = 1; i < out.length; i++) {
+      const a = out[i - 1] as T;
+      const b = out[i] as T;
+      const overlap = gap - (b.y - a.y);
+      if (overlap > 0.01) {
+        a.y -= overlap / 2;
+        b.y += overlap / 2;
+        moved = true;
+      }
+    }
+    for (const o of out) o.y = Math.min(max, Math.max(0, o.y));
+    if (!moved) break;
+  }
+  return out;
 }

@@ -115,6 +115,7 @@ export function Copilot({ go }: { go: (path: string) => void }) {
           type="button"
           className="inline-flex h-9 items-center gap-1.5 rounded-md border border-line px-2.5 text-sm text-fg hover:bg-surface-2"
           data-testid="copilot-open"
+          data-tour="copilot"
         >
           <Sparkles size={14} aria-hidden className="text-accent" />
           {t("copilot.open")}

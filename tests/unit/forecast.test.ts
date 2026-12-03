@@ -3,6 +3,8 @@ import { loadInputs } from "../../src/data/inputs";
 import { MARKETS, POWERTRAINS } from "../../src/domain/types";
 import { forecast, marketForecast, scenarioDiff } from "../../src/model/forecast";
 import { observedShares } from "../../src/model/market";
+import { APP_VERSION } from "../../src/version";
+import pkg from "../../package.json";
 
 const inp = loadInputs();
 const base = forecast(inp, "base");
@@ -60,5 +62,22 @@ describe("forecast facade", () => {
     expect(marketForecast(inp, "IT", scenarioDiff(inp, "S6"))).toEqual(
       marketForecast(inp, "IT", scenarioDiff(inp, "S6")),
     );
+  });
+});
+
+describe("release", () => {
+  it("the version shown in the app is package.json's", () => {
+    expect(APP_VERSION).toBe(pkg.version);
+  });
+});
+
+describe("chart labels", () => {
+  it("spread keeps direct labels apart and inside the plot", async () => {
+    const { spread } = await import("../../src/ui/charts/TimeChart");
+    const out = spread([{ y: 100 }, { y: 104 }, { y: 2 }], 13, 200);
+    const ys = out.map((o) => o.y).sort((a, b) => a - b);
+    for (let i = 1; i < ys.length; i++)
+      expect((ys[i] ?? 0) - (ys[i - 1] ?? 0)).toBeGreaterThanOrEqual(12.9);
+    expect(Math.min(...ys)).toBeGreaterThanOrEqual(0);
   });
 });

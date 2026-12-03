@@ -170,3 +170,11 @@ code {
     forced-color-adjust: none;
   }
 }
+
+/* Presenter mode: larger type, and chrome a projector doesn't need (footnotes, trace, theme). */
+html[data-presenter] {
+  font-size: 118.75%;
+}
+html[data-presenter] [data-chrome] {
+  display: none !important;
+}

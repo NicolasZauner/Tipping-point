@@ -143,6 +143,7 @@ export function TcoLabScreen() {
 
       <div className="grid gap-6 xl:grid-cols-2">
         <ChartFrame
+          tour="tco-chart"
           id="chart-tco"
           title={t("tco.chart.components")}
           subtitle={t("tco.chart.componentsSub", { years: holding, year: shownYear })}

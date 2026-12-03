@@ -638,6 +638,114 @@ export const de: Record<Key, string> = {
   "quality.A7.what": "Ein einseitiger Bericht je Markt in vier festen Abschnitten.",
   "quality.A7.guard": "Der Download ist gesperrt, solange eine Zahl nicht zu den Daten passt.",
   "quality.A7.set": "{n} Berichte, einer je Markt.",
+  "nav.about": "Über",
+  "tour.start": "Tour",
+  "tour.presenter": "Präsentationsmodus",
+  "tour.step": "{n} von {total}",
+  "tour.close": "Tour beenden",
+  "tour.back": "Zurück",
+  "tour.next": "Weiter",
+  "tour.done": "Fertig",
+  "tour.overview.title": "Sechs Märkte, eine Frage",
+  "tour.overview.body":
+    "Wann wird ein batterieelektrisches Auto das bessere Geschäft, und wie schnell folgen die Käufer? Die Karte zeigt den BEV-Anteil an den Neuzulassungen: beobachtet bis 2026, danach die Prognose des Modells. Mit Play laufen 2018 bis 2035 ab.",
+  "tour.market.title": "Ein Markt im Detail",
+  "tour.market.body":
+    "Deutschlands Aufteilung nach Antrieb. Alles nach 2026 kommt aus dem Modell: Gesamtkosten gegenüber dem Benziner, fünf Adoptergruppen und Hersteller, die für die EU-CO2-Ziele bepreisen. Jeder Eingangswert hat eine Quelle in der Annahmen-Arbeitsmappe.",
+  "tour.outside.title": "Wie wir im Vergleich liegen",
+  "tour.outside.body":
+    "Andere veröffentlichte Prognosen neben unserer. Bei BEV plus Plug-in-Hybriden liegen wir nah an BloombergNEF; bei BEV allein sind wir vorsichtiger, weil unsere Plug-in-Hybride weiter wachsen. Eine Abweichung ist eine Frage, kein Fehler.",
+  "tour.tipping.title": "Der Kipppunkt",
+  "tour.tipping.body":
+    "Jede Kurve ist eine Adoptergruppe: wie viel mehr ein BEV kosten darf, damit ihre Käufer es noch nehmen. Die Linie zeigt, was das BEV in diesem Jahr kostet. Wandert sie nach links, kippt eine Gruppe nach der anderen. Ziehen Sie sie für ein Was-wäre-wenn.",
+  "tour.tco.title": "Warum sich die Linie bewegt",
+  "tour.tco.body":
+    "Die Kosten jedes Antriebs für einen Dienstwagenkäufer: Preis nach Förderung, Energie, Steuer, Versicherung, Wartung und Wiederverkauf. Oft sind es die Dienstwagenregeln, die einen Markt zuerst kippen lassen.",
+  "tour.studio.title": "Ihr eigenes Szenario",
+  "tour.studio.body":
+    "Fügen Sie Hebeländerungen hinzu, etwa eine Förderung, eine Preissenkung oder einen Kraftstoffschock, und sehen Sie, was sich in jedem Markt bewegt. Die Balken teilen die Änderung auf die Hebel auf, sodass sie die Summe ergeben.",
+  "tour.copilot.title": "In eigenen Worten fragen",
+  "tour.copilot.body":
+    "Der Copilot macht aus einer Frage wie „Was, wenn BEV in Deutschland ab 2028 15 % günstiger würden?“ Hebeländerungen. Der Code prüft sie, Sie bestätigen, dann rechnet Claude das Modell und antwortet. Jede Zahl muss aus dem Modell stammen. In claude.ai dauert das etwa eine Minute.",
+  "tour.policy.title": "Einen Fördertext lesen",
+  "tour.policy.body":
+    "Fügen Sie einen Förder- oder Steuertext in einer der sechs Sprachen ein. Claude zieht das Programm heraus und zitiert die Worte hinter jedem Feld; der Code prüft, dass die Zitate wirklich dastehen, bevor Sie bestätigen.",
+  "tour.trust.title": "Warum Sie ihm trauen können",
+  "tour.trust.body":
+    "Der Backtest zeigt, wie das Modell in Jahren lag, die es nicht kannte: Kalibriert auf Daten bis 2023, sagt es Deutschlands Einbruch 2024 nach dem Ende des Bonus voraus. Die Seite KI-Qualität bewertet jede KI-Funktion an Testfällen. Die KI entwirft, das Modell rechnet, ein Mensch bestätigt.",
+  "palette.open": "Suchen",
+  "palette.kbd": "Strg K",
+  "palette.title": "Gehe zu oder tue",
+  "palette.help": "Tippen zum Filtern, Pfeiltasten zum Wählen, Enter zum Ausführen.",
+  "palette.placeholder": "Seite, Markt, Szenario oder Aktion…",
+  "palette.none": "Kein Treffer.",
+  "palette.screens": "Seite",
+  "palette.markets": "Markt",
+  "palette.scenarios": "Szenario",
+  "palette.actions": "Aktion",
+  "palette.tour": "Tour starten",
+  "palette.presenter": "Präsentationsmodus an oder aus",
+  "palette.lang": "Deutsch / English",
+  "palette.theme": "Design: {theme}",
+  "about.title": "Über Tipping Point",
+  "about.lead":
+    "Eine Prognose der Neuzulassungen nach Antrieb in Deutschland, Frankreich, Spanien, Italien, den Niederlanden und Belgien bis 2040, gebaut für die Marktplanung eines Herstellers.",
+  "about.tour": "Die Drei-Minuten-Tour starten",
+  "about.what.title": "Was es beantwortet",
+  "about.what.body":
+    "Wann wird ein batterieelektrisches Auto für jede Käufergruppe das bessere Geschäft, und wie schnell folgt der Markt? Es zeigt den Anteil von BEV, Plug-in-Hybriden, Vollhybriden und Benzinern oder Dieseln an den Neuzulassungen jedes Marktes, in der Basis und fünf Szenarien, und lässt Sie eigene bauen.",
+  "about.how.title": "Wie es funktioniert",
+  "about.how.body":
+    "Für jede Klasse, Käufergruppe und jedes Jahr vergleicht das Modell die Gesamtkosten jedes Antriebs mit einem Benziner. Fünf Adoptergruppen, gewichtet nach der EAFO-Verbraucherbefragung 2023, akzeptieren unterschiedliche Kostenverhältnisse. Der Absatz bewegt sich auf das zu, was die Käufer bevorzugen, in einem auf 2019 bis 2026 kalibrierten Tempo, schneller, je verbreiteter BEV sind, und die Hersteller bepreisen die EU-CO2-Ziele, solange sie darüber liegen. Die Parameter sind auf Zulassungen kalibriert und an Jahren getestet, die die Kalibrierung nicht kannte.",
+  "about.ai.title": "Was die KI tut",
+  "about.ai.body":
+    "Die KI entwirft, das Modell rechnet, ein Mensch bestätigt. Claude macht aus Fragen und Fördertexten vorgeschlagene Hebeländerungen, erklärt Grafiken und entwirft Berichte. Der Code prüft alles, was es vorschlägt, Sie bestätigen jede Änderung, und jede Zahl in seinem Text muss aus dem Modell stammen, sonst wird sie markiert. Ohne Claude funktioniert alles außer den KI-Funktionen genauso.",
+  "about.data.title": "Woher die Zahlen kommen",
+  "about.data.body":
+    "Zulassungen von ACEA (2026: Januar bis Oktober, vorläufig). Steuern und Förderungen von nationalen Behörden und Verbänden; Preise der Referenzfahrzeuge sind dokumentierte Annahmen mit Spannweiten; Energiepreise aus dem EU Weekly Oil Bulletin und von Eurostat, Ladepunkte von ACEA, CO2-Regeln aus EUR-Lex und von der EEA. Geld ist in realen Euro von 2025. Jeder Wert trägt Quelle, Datum, Sicherheit und Spannweite in der Annahmen-Arbeitsmappe.",
+  "about.limits.title": "Was es nicht sagen kann",
+  "about.limits.body":
+    "Die Adoptergruppen beruhen auf einer Befragung von 2023. Dienstwagenregeln sind ein Wert für alle Jahre; das ist wohl der Grund, warum Plug-in-Hybride in Deutschland und Belgien weiter wachsen. Die Hersteller bepreisen das CO2-Ziel jedes Jahres, ohne vorauszuschauen. 2026 sind zehn Monate Daten. Die Testtexte für den Förderleser sind umschrieben, nicht zitiert. All das steht als Hinweis in den Modellannahmen.",
+  "about.credits.title": "Wer es gebaut hat",
+  "about.credits.body":
+    "Gebaut von Nicolas Zauner für das Industry Fellowship des IESE Data & AI Club, 2026. Inspiriert von Modellen, die ich in der Beratung gebaut habe; nichts hier stammt daraus. Dank an Maurice Graessner und an die Branchenexperten, die ihre Zeit geteilt haben und nicht genannt werden möchten.",
+  "about.version": "Version {version}",
+  "nav.backtest": "Backtest",
+  "bt.title": "Backtest",
+  "bt.lead":
+    "Wie das Modell in Jahren lag, die es nicht kannte. Es wird auf Daten bis zu jedem Jahr von 2021 bis 2025 neu kalibriert und prognostiziert ein und zwei Jahre voraus, mit den Preisen, Förderungen und Steuern, die tatsächlich galten. Zwei einfache Regeln sind der Maßstab: den Vorjahresanteil fortschreiben oder den Trend der letzten drei Jahre verlängern.",
+  "bt.pts": "{value} Pkt.",
+  "bt.kpi.model": "Modell, mittlerer Fehler",
+  "bt.kpi.modelNote": "Anteile von BEV, PHEV und Hybrid, alle Märkte, Startjahre 2021 bis 2025",
+  "bt.kpi.last": "Vorjahr fortgeschrieben",
+  "bt.kpi.lastNote": "Die einfachste Regel, gleiche Jahre",
+  "bt.kpi.recent": "Modell, Startjahre 2023 bis 2025",
+  "bt.kpi.recentNote":
+    "Kalibriert auf fünf oder mehr Jahre, so wie die Prognose läuft; Vorjahr fortgeschrieben: {last} Pkt.",
+  "bt.chart.title": "{market}: BEV-Anteil, ein Jahr voraus prognostiziert",
+  "bt.chart.sub":
+    "Jeder gestrichelte Punkt ist eine Prognose mit Daten bis zum Vorjahr; die durchgezogene Linie ist das, was geschah (2026: Januar bis Oktober).",
+  "bt.chart.aria":
+    "BEV-Anteil in {market}, tatsächlich gegenüber Ein-Jahres-Prognosen des Modells und des Vorjahreswerts.",
+  "bt.series.actual": "Tatsächlich",
+  "bt.series.model": "Modell",
+  "bt.series.last": "Vorjahreswert",
+  "bt.col.year": "Jahr",
+  "bt.col.miss": "Abweichung",
+  "bt.cliff.title": "Deutschlands Förderklippe, vorhergesagt aus 2023",
+  "bt.cliff.lead":
+    "Das Modell, kalibriert auf Daten bis 2023, kennt nur die Politik: Der Umweltbonus endet am 17. Dezember 2023. Es sagt den Einbruch 2024 voraus, den das Fortschreiben des Vorjahres verpasst.",
+  "bt.cliff.model": "Modell",
+  "bt.oos.title": "2026, außerhalb der Stichprobe",
+  "bt.oos.lead":
+    "Kalibriert auf Daten bis 2025, prognostiziert 2026, bevor die Daten des Jahres kamen. In Deutschland und Frankreich liegt es zu tief; dort wuchs 2026 schneller als je zuvor.",
+  "bt.markets.title": "Mittlerer Fehler je Markt, Anteile von BEV, PHEV und Hybrid (Punkte)",
+  "bt.col.model": "Modell, alle",
+  "bt.col.last": "Vorjahr, alle",
+  "bt.col.recentModel": "Modell, ab 2023",
+  "bt.col.recentLast": "Vorjahr, ab 2023",
+  "bt.markets.note":
+    "Deutschlands Fehler über den ganzen Zeitraum liegt über der einfachen Regel, weil Prognosen aus 2021 und 2022, auf drei oder vier Jahren Förderboom-Daten, 2023 und 2024 überschätzten; ab 2023 schlägt das Modell sie. Die frühen Jahre bleiben in der Tabelle.",
   "tco.title": "TCO-Labor",
   "tco.lead":
     "Was ein Auto über die Haltedauer kostet, Posten für Posten, für einen Markt, eine Klasse und einen Käufer. Das Verhältnis zum Benziner treibt die Prognose: unter 1 ist die Alternative günstiger.",
