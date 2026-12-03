@@ -14,6 +14,8 @@ import { SegmentsScreen } from "./screens/SegmentsScreen";
 import { TcoLabScreen } from "./screens/TcoLabScreen";
 import { TippingScreen } from "./screens/TippingScreen";
 import { StudioScreen } from "./studio/StudioScreen";
+import { PolicyScreen } from "./policy/PolicyScreen";
+import { QualityScreen } from "./quality/QualityScreen";
 import { useStudio } from "./state/studio";
 import { applyTheme, useApp, type Theme } from "./state/app";
 
@@ -22,10 +24,12 @@ const NAV = [
   { path: "/market", key: "nav.market" },
   { path: "/tipping", key: "nav.tipping" },
   { path: "/studio", key: "nav.studio" },
+  { path: "/policy", key: "nav.policy" },
   { path: "/tco", key: "nav.tco" },
   { path: "/segments", key: "nav.segments" },
   { path: "/mapper", key: "nav.mapper" },
   { path: "/checks", key: "nav.checks" },
+  { path: "/quality", key: "nav.quality" },
 ] as const satisfies readonly { path: string; key: Key }[];
 
 const THEMES: Theme[] = ["system", "light", "dark"];
@@ -180,6 +184,10 @@ function Shell() {
           <Route path="/studio">
             <StudioScreen go={(p) => navigate(p)} />
           </Route>
+          <Route path="/policy">
+            <PolicyScreen go={(p) => navigate(p)} />
+          </Route>
+          <Route path="/quality" component={QualityScreen} />
           <Route path="/tco" component={TcoLabScreen} />
           <Route path="/segments" component={SegmentsScreen} />
           <Route path="/mapper" component={MapperScreen} />

@@ -58,6 +58,45 @@
         options,
       );
     }
+    if (prompt.includes("You read car-purchase incentive and car tax texts")) {
+      const m = /<text>\n([\s\S]*?)\n<\/text>/.exec(prompt);
+      const text = m ? m[1] : "";
+      const pick = (re) => (re.exec(text) || [""])[0];
+      const amountPassage =
+        window.__fakeMode === "bad_passage"
+          ? "una ayuda de 9.000 euros"
+          : pick(/una ayuda de [\d.]+ euros/) || text.slice(0, 30);
+      return reply(
+        JSON.stringify({
+          programmes: [
+            {
+              market: "ES",
+              name: "Plan Auto+",
+              kind: "grant",
+              start: "2026-01-01",
+              end: "2026-12-31",
+              powertrains: ["BEV"],
+              buyerTypes: ["private-home", "private-no-home"],
+              amount: { type: "fixed", value: 4000 },
+              priceCap: { value: 45000, basis: "net" },
+              conditions: [],
+              passages: {
+                market: pick(/Plan Auto\+/) || text.slice(0, 20),
+                kind: pick(/recibirán una ayuda/) || text.slice(0, 20),
+                start: pick(/1 de enero de 2026/) || text.slice(0, 20),
+                end: pick(/31 de diciembre de 2026/) || text.slice(0, 20),
+                powertrains: pick(/turismo eléctrico de batería/) || text.slice(0, 20),
+                buyerTypes: pick(/Los particulares/) || text.slice(0, 20),
+                amount: amountPassage,
+                priceCap: pick(/45.000 euros sin IVA/) || text.slice(0, 20),
+              },
+              confidence: { market: "high", amount: "high", priceCap: "medium" },
+            },
+          ],
+        }),
+        options,
+      );
+    }
     if (prompt.includes("You explain one chart")) {
       const extra = window.__fakeMode === "bad_numbers" ? " It peaks at 99.9%." : "";
       return reply(

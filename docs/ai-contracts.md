@@ -268,3 +268,28 @@ with the trace linked), or `override` (a person typed it).
   same sections by code and has zero escapes in every market and both languages (unit test).
 - Number guard: a percentage inside a data string ("BEV price ±15%") now also allows that
   percentage in the answer.
+
+## Implementation notes (day 6, 3 Dec 2026)
+
+- **A3** (`src/ai/a3/reader.ts`, `src/ui/policy/PolicyScreen.tsx`). Schema as above. Code checks
+  per field: the passage must be found in the paste (`passageValid`), and market, kind, dates,
+  powertrains, amount and price cap need one whenever they hold a value; dates must be real and in
+  order; grants €0 to €15,000, percentages 0 to 100, price caps €10,000 to €150,000; the market
+  must fit the text's language (stop-word count) or a country the text names. A flagged field
+  can't be ticked until the planner edits it. "Add to the studio" needs every key field ticked.
+  Grants become `grant-extra` changes per powertrain and class (classes over the cap left out,
+  percentages turned into euros on the class price, tiers at their lowest value), scoped to the
+  buyer types named, over the years the programme runs from 2026; programmes that ended before
+  2026 and taxes produce no levers, with a note saying why. Overlap with a curated grant is shown,
+  because `grant-extra` adds on top.
+- **Eval sets** (`src/ai/a3/evals.ts`, `src/ai/evals/`). A1 15 questions, A3 20 texts, A4 4 lists,
+  A6 20 charts built from the base forecast, A7 6 briefs: 65 calls. Each set except A4 and A7 has
+  a planted instruction. Deviation: the six per-market A3 texts are written in the style of the
+  official programmes from the curated, sourced grants, not copied from the legal texts; v1.1
+  swaps in real excerpts. Answer keys are tested against their own scorers (a perfect answer
+  scores 100%).
+- **AI quality page** (`src/ui/quality/QualityScreen.tsx`): per feature, what it does, its
+  guardrail, the set, the target, the last result with a Wilson 95% interval, extras (passages
+  found, planted instructions ignored, volumes reconciled), the date, case-by-case detail and a
+  person's accurate / not accurate verdict for each A6 and A7 answer. Runs and verdicts are kept in
+  this browser (storage guards). A2 and A5 show as not in this build.

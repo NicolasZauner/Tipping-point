@@ -11,6 +11,7 @@ const CHECK_KEYS: Record<string, Key> = {
   numbers: "trace.check.numbers",
   levers: "trace.check.levers",
   tools: "trace.check.tools",
+  passages: "trace.check.passages",
 };
 
 function Block({ title, children }: { title: string; children: string }) {
